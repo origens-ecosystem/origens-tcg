@@ -1,0 +1,60 @@
+import type { IconName } from "@/lib/interfaces/ui";
+
+export const TAB_ICONS: Record<string, IconName> = {
+  index: "home",
+  scan: "scan",
+  collections: "collections",
+  "buy-and-sell": "store",
+  search: "search",
+};
+
+export const SCAN_TAB_PATHNAME = "/scan";
+
+export const SHEET_ROUTE_PATTERN = /^\/(card\/|trade-offer\/|sent-trade-offer\/|unmatched-card$|collection-new$|collection-edit$|collection-csv-import$|storage-name$|storage-series$|storage-plan$|storage-bulk-size$|preset-description$|sorter-name$|sorter-wifi$|share-link$|settings\/invite-member$|settings\/webhook-edit$|settings\/api-key-new$|settings\/raspberry-pi-link$|settings\/raspberry-pi-rename$|settings\/stats-sync-key-new$|settings\/stats-sync-connect$|settings\/sound-clip-name$|settings\/sound-rule$|settings\/led-rule$|settings\/notification-rule$|settings\/change-email$|settings\/change-password$|business\/intake-new$|business\/intake-accept$|business\/intake-transfer$|business\/pick-new$|business\/substitute$|business\/shop-catalog-link$|business\/reprice$)/;
+export const UNFRAMED_STACK_ROUTE_NAMES = new Set([
+  "(tabs)",
+  "card/[scanId]",
+  "unmatched-card",
+  "collection-new",
+  "collection-edit",
+  "collection-csv-import",
+  "storage-name",
+  "storage-series",
+  "storage-plan",
+  "storage-bulk-size",
+  "preset-description",
+  "sorter-name",
+  "sorter-wifi",
+  "settings/invite-member",
+  "settings/webhook-edit",
+  "settings/api-key-new",
+  "settings/stats-sync-key-new",
+  "settings/stats-sync-connect",
+  "settings/sound-clip-name",
+  "settings/sound-rule",
+  "settings/led-rule",
+  "settings/notification-rule",
+  "settings/change-email",
+  "settings/change-password",
+  "business/intake-new",
+  "business/intake-accept",
+  "business/intake-transfer",
+  "business/pick-new",
+  "business/substitute",
+  "business/shop-catalog-link",
+  "share-link",
+  "trade-offer/[guid]",
+  "sent-trade-offer/[guid]",
+  "storage-card-scan",
+  "trade/scan",
+  "batch-scan",
+  "desktop-camera/[guid]",
+]);
+
+export const ANDROID_TAB_SYMBOLS = {
+  index: "home",
+  scan: "document_scanner",
+  collections: "collections_bookmark",
+  "buy-and-sell": "storefront",
+  search: "search",
+} as const;

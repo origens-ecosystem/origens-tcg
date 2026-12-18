@@ -1,0 +1,47 @@
+# Weekly version updates, one grouped pull request per ecosystem. Security
+# updates for every ecosystem are switched on in the repository settings
+# (.github/repo-settings.sh) and need no entry here.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Runtime + dev pins (requirements.txt, requirements-dev.txt). Dependabot also
+  # reads training/requirements.txt; torchvision there must match the training
+  # box's preinstalled torch (CI does not exercise it), so it is never bumped.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+      include: scope
+    ignore:
+      - dependency-name: torchvision
+    groups:
+      dependencies:
+        update-types: [minor, patch]
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      dependencies:
+        update-types: [minor, patch]
+        patterns: ["*"]

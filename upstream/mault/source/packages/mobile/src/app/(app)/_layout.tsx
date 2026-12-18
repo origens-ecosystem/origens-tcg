@@ -1,0 +1,146 @@
+import { Stack } from "expo-router";
+import { View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { AppTopBar } from "@/components/app-top-bar";
+import { GradientBurst } from "@/components/ui/gradient-burst";
+import { OrgAccessLocked } from "@/features/org/components/org-access-locked";
+import { ScanGiftRevealAnnouncer } from "@/features/scanner/components/scan-gift-reveal-announcer";
+import { useConnectivityAnnouncements } from "@/hooks/use-connectivity-announcements";
+import { useActiveOrgId } from "@/hooks/use-org";
+import { useShellPanelStyle } from "@/hooks/use-shell-panel-style";
+import { useTheme } from "@/hooks/use-theme";
+import { useOrgAccessLock } from "@/lib/api/org-access-lock";
+import { UNFRAMED_STACK_ROUTE_NAMES } from "@/lib/constants/nav";
+
+export const unstable_settings = { initialRouteName: "(tabs)" };
+
+export default function AppLayout() {
+  const colors = useTheme();
+  const insets = useSafeAreaInsets();
+  const accessLock = useOrgAccessLock(useActiveOrgId());
+  useConnectivityAnnouncements();
+  const panelStyle = useShellPanelStyle(insets.bottom);
+  const modalStyle = { backgroundColor: colors.background };
+  const sheetOptions = {
+    presentation: "formSheet" as const,
+    headerShown: false,
+    sheetAllowedDetents: [1],
+    sheetGrabberVisible: true,
+    contentStyle: { ...modalStyle, bottom: 0 },
+  };
+  const showsShellChrome = !!accessLock;
+
+  return (
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: showsShellChrome ? colors.shell : colors.background,
+        paddingTop: showsShellChrome ? insets.top : 0,
+      }}
+    >
+      {showsShellChrome ? <GradientBurst /> : null}
+      {showsShellChrome ? <AppTopBar /> : null}
+      {accessLock ? (
+        <View style={panelStyle}>
+          <OrgAccessLocked lock={accessLock} />
+        </View>
+      ) : null}
+      <View style={{ flex: 1, display: accessLock ? "none" : "flex" }}>
+        <Stack
+          screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "transparent" } }}
+          screenLayout={({ route, children }) =>
+            UNFRAMED_STACK_ROUTE_NAMES.has(route.name) ? (
+              children
+            ) : (
+              <View collapsable={false} style={panelStyle}>
+                {children}
+              </View>
+            )
+          }
+        >
+          <Stack.Screen name="(tabs)" options={{ contentStyle: { backgroundColor: "transparent" } }} />
+          <Stack.Screen name="menu" />
+          <Stack.Screen name="collection/[guid]" />
+          <Stack.Screen name="card/[scanId]" options={sheetOptions} />
+          <Stack.Screen name="review-grid" />
+          <Stack.Screen name="unmatched/[guid]" />
+          <Stack.Screen name="unmatched-card" options={sheetOptions} />
+          <Stack.Screen name="rules/index" />
+          <Stack.Screen name="rules/[binNumber]" />
+          <Stack.Screen name="rules/mode" />
+          <Stack.Screen name="rules/game-bins" />
+          <Stack.Screen name="rules/repack" />
+          <Stack.Screen name="rules/stages" />
+          <Stack.Screen name="rules/history" />
+          <Stack.Screen name="rules/fill" />
+          <Stack.Screen name="stats" />
+          <Stack.Screen name="machines" />
+          <Stack.Screen name="whats-new" />
+          <Stack.Screen name="validate-matches" />
+          <Stack.Screen name="collection-new" options={sheetOptions} />
+          <Stack.Screen name="collection-edit" options={sheetOptions} />
+          <Stack.Screen name="collection-csv-import" options={sheetOptions} />
+          <Stack.Screen name="storage-name" options={sheetOptions} />
+          <Stack.Screen name="storage-series" options={sheetOptions} />
+          <Stack.Screen name="storage-plan" options={sheetOptions} />
+          <Stack.Screen name="storage-bulk-size" options={sheetOptions} />
+          <Stack.Screen name="preset-description" options={sheetOptions} />
+          <Stack.Screen name="sorter-name" options={sheetOptions} />
+          <Stack.Screen name="sorter-wifi" options={sheetOptions} />
+          <Stack.Screen name="share-link" options={sheetOptions} />
+          <Stack.Screen name="settings/invite-member" options={sheetOptions} />
+          <Stack.Screen name="settings/webhook-edit" options={sheetOptions} />
+          <Stack.Screen name="settings/api-key-new" options={sheetOptions} />
+          <Stack.Screen name="settings/raspberry-pi-link" options={sheetOptions} />
+          <Stack.Screen name="settings/raspberry-pi-rename" options={sheetOptions} />
+          <Stack.Screen name="settings/stats-sync-key-new" options={sheetOptions} />
+          <Stack.Screen name="settings/stats-sync-connect" options={sheetOptions} />
+          <Stack.Screen name="settings/sound-clip-name" options={sheetOptions} />
+          <Stack.Screen name="settings/sound-rule" options={sheetOptions} />
+          <Stack.Screen name="settings/led-rule" options={sheetOptions} />
+          <Stack.Screen name="settings/notification-rule" options={sheetOptions} />
+          <Stack.Screen name="settings/change-email" options={sheetOptions} />
+          <Stack.Screen name="settings/change-password" options={sheetOptions} />
+          <Stack.Screen name="trade-offer/[guid]" options={sheetOptions} />
+          <Stack.Screen name="sent-trade-offer/[guid]" options={sheetOptions} />
+          <Stack.Screen name="settings/delete-account" />
+          <Stack.Screen name="organization-new" />
+          <Stack.Screen name="setup-guide" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="storage-pick-list" />
+          <Stack.Screen name="business/index" />
+          <Stack.Screen name="business/shop-catalog-edit" />
+          <Stack.Screen name="business/shop-catalog-link" options={sheetOptions} />
+          <Stack.Screen name="business/reprice" options={sheetOptions} />
+          <Stack.Screen name="business/intake/[guid]" />
+          <Stack.Screen name="business/order/[guid]" />
+          <Stack.Screen name="business/pick" />
+          <Stack.Screen name="business/intake-new" options={sheetOptions} />
+          <Stack.Screen name="business/intake-accept" options={sheetOptions} />
+          <Stack.Screen name="business/intake-transfer" options={sheetOptions} />
+          <Stack.Screen name="business/pick-new" options={sheetOptions} />
+          <Stack.Screen name="business/substitute" options={sheetOptions} />
+          <Stack.Screen name="batch-scan" options={{ contentStyle: { backgroundColor: colors.background } }} />
+          <Stack.Screen
+            name="storage-card-scan"
+            options={{ contentStyle: { backgroundColor: colors.background } }}
+          />
+          <Stack.Screen name="shared-link" />
+          <Stack.Screen name="add-card" />
+          <Stack.Screen name="in-person-trade" />
+          <Stack.Screen name="trade/index" />
+          <Stack.Screen name="trade/browse" />
+          <Stack.Screen name="trade/collection" />
+          <Stack.Screen
+            name="trade/scan"
+            options={{ contentStyle: { backgroundColor: colors.background } }}
+          />
+          <Stack.Screen
+            name="desktop-camera/[guid]"
+            options={{ gestureEnabled: false, contentStyle: { backgroundColor: colors.background } }}
+          />
+        </Stack>
+      </View>
+      <ScanGiftRevealAnnouncer />
+    </View>
+  );
+}

@@ -1,0 +1,38 @@
+import { and, eq } from "drizzle-orm";
+import { Hono } from "hono";
+import { authQuery } from "../../db";
+import { webhookEndpoints } from "../../db/schema";
+import { WEBHOOK_MANAGER_ROLES } from "../../lib/constants/webhooks";
+import { rejectAccountChangesWhileImpersonating, requireAuth, requireOrg, type AppEnv } from "../../middleware/auth";
+
+export const deleteWebhookRoute = new Hono<AppEnv>().delete(
+  "/:guid",
+  requireAuth,
+  rejectAccountChangesWhileImpersonating,
+  requireOrg,
+  async (c) => {
+    const orgId = c.get("orgId");
+    if (!WEBHOOK_MANAGER_ROLES.includes(c.get("orgRole"))) {
+      return c.json({
+        success: false,
+        message: "Only organization owners and admins can delete webhooks.",
+      });
+    }
+    const deleted = await authQuery(c.get("jwtClaims"), (tx) =>
+      tx
+        .delete(webhookEndpoints)
+        .where(
+          and(
+            eq(webhookEndpoints.guid, c.req.param("guid")),
+            eq(webhookEndpoints.orgId, orgId),
+          ),
+        )
+        .returning({ id: webhookEndpoints.id }),
+    );
+    return c.json(
+      deleted.length === 0
+        ? { success: false, message: "Webhook not found." }
+        : { success: true, message: "Webhook deleted." },
+    );
+  },
+);

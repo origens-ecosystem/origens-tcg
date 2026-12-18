@@ -1,0 +1,121 @@
+import { sql } from "drizzle-orm";
+import { collectionCards } from "../../db/schema";
+import type { ScannedCardSqlColumns } from "../interfaces/card-prices";
+
+export const CARD_PRICE_COLUMNS = {
+  price: "price",
+  priceFoil: "price_foil",
+  priceEur: "price_eur",
+  priceEurFoil: "price_eur_foil",
+  priceCardKingdom: "price_card_kingdom",
+  priceCardKingdomFoil: "price_card_kingdom_foil",
+} as const;
+
+export const CARD_PRICE_DETAIL_KEYS = [
+  "priceRange",
+  "priceRangeFoil",
+  "cardmarketPrice",
+  "cardmarketPriceFoil",
+  "cardKingdomPrice",
+  "cardKingdomPriceFoil",
+  "finishPrices",
+  "stampPrices",
+  "priceByCondition",
+  "priceFoilByCondition",
+  "listingCountByCondition",
+  "listingCountFoilByCondition",
+  "foilOnlyFoilType",
+] as const;
+
+export const SHARE_LINK_HIDDEN_PRICE_KEYS: ReadonlySet<string> = new Set([
+  ...Object.keys(CARD_PRICE_COLUMNS),
+  ...CARD_PRICE_DETAIL_KEYS.filter((key) => key !== "foilOnlyFoilType"),
+  "pricesAtScan",
+  "acquisitionCost",
+  "acquisitionCurrency",
+  "sellPrice",
+]);
+
+export const SHARE_LINK_HIDDEN_SCAN_KEYS: ReadonlySet<string> = new Set([
+  "scanImageUrl",
+  "backScanImageUrl",
+  "capturedImageUrl",
+  "capturedBackImageUrl",
+  "capturedImageKey",
+  "capturedBackImageKey",
+  "capturedImageDataUrl",
+  "capturedBackImageDataUrl",
+  "imageDataUrl",
+]);
+
+export const CARD_PRICE_REFRESH_BATCH_SIZE = 1000;
+export const CARD_PRICE_REFRESH_PROGRESS_LOG_EVERY_BATCHES = 20;
+
+export const COLLECTION_CARD_SQL_COLUMNS: ScannedCardSqlColumns = {
+  savedPrices: {
+    price: collectionCards.cardSavedPrice,
+    priceFoil: collectionCards.cardSavedPriceFoil,
+    priceEur: collectionCards.cardSavedPriceEur,
+    priceEurFoil: collectionCards.cardSavedPriceEurFoil,
+    priceCardKingdom: collectionCards.cardSavedPriceCardKingdom,
+    priceCardKingdomFoil: collectionCards.cardSavedPriceCardKingdomFoil,
+  },
+  cardLang: collectionCards.cardLang,
+  isFoil: collectionCards.isFoil,
+  foilType: collectionCards.foilType,
+  stamp: collectionCards.stamp,
+  condition: collectionCards.condition,
+  cardId: collectionCards.cardId,
+  collectionId: collectionCards.collectionId,
+};
+
+function scannedCardSqlColumnsOfAlias(alias: string): ScannedCardSqlColumns {
+  const column = (name: string) => sql.raw(`${alias}.${name}`);
+  return {
+    savedPrices: {
+      price: column("card_saved_price"),
+      priceFoil: column("card_saved_price_foil"),
+      priceEur: column("card_saved_price_eur"),
+      priceEurFoil: column("card_saved_price_eur_foil"),
+      priceCardKingdom: column("card_saved_price_card_kingdom"),
+      priceCardKingdomFoil: column("card_saved_price_card_kingdom_foil"),
+    },
+    cardLang: column("card_lang"),
+    isFoil: column("is_foil"),
+    foilType: column("foil_type"),
+    stamp: column("stamp"),
+    condition: column("condition"),
+    cardId: column("card_id"),
+    collectionId: column("collection_id"),
+  };
+}
+
+export const CC_ALIAS_SQL_COLUMNS = scannedCardSqlColumnsOfAlias("cc");
+
+export const STORED_SCANNED_PRICE_ALIAS = "stored_scanned_price";
+
+export const INVENTORY_GROUP_ALIAS = "ig";
+
+export const INVENTORY_PRICE_DETAIL_KEYS = ["finishPrices", "stampPrices"] as const;
+
+export const INVENTORY_GROUP_SQL_COLUMNS = scannedCardSqlColumnsOfAlias(INVENTORY_GROUP_ALIAS);
+
+export const STATS_CARD_ROW_ALIAS = "stats_row";
+
+export const STATS_CARD_ROW_SQL_COLUMNS = scannedCardSqlColumnsOfAlias(STATS_CARD_ROW_ALIAS);
+
+export const INVENTORY_GROUP_KEY_COLUMNS = [
+  "collection_id",
+  "card_id",
+  "card_lang",
+  "is_foil",
+  "foil_type",
+  "stamp",
+  "condition",
+  "card_saved_price",
+  "card_saved_price_foil",
+  "card_saved_price_eur",
+  "card_saved_price_eur_foil",
+  "card_saved_price_card_kingdom",
+  "card_saved_price_card_kingdom_foil",
+] as const;

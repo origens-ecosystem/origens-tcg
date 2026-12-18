@@ -1,0 +1,72 @@
+import {
+  canManageOrgSettings,
+  toCorrectionAutoCloseSeconds,
+  toConditionMultipliers,
+  toPriceSource,
+  type OrgSettings,
+} from "@magic-vault/shared";
+import { eq } from "drizzle-orm";
+import { Hono } from "hono";
+import { authQuery } from "../../db";
+import { orgSettings } from "../../db/schema";
+import { isFeatureEnabled } from "../../lib/feature-flags";
+import {
+  isPlatformStaff,
+  requireAuth,
+  requireOrg,
+  type AppEnv,
+} from "../../middleware/auth";
+import { revalidateWithEtag } from "../../middleware/etag";
+
+export const getOrgSettingsRoute = new Hono<AppEnv>().get(
+  "/",
+  requireAuth,
+  requireOrg,
+  revalidateWithEtag,
+  async (c) => {
+    const orgId = c.get("orgId");
+    const isCorrectionConfirmationEnabled = isFeatureEnabled(
+      "cardCorrectionConfirmation",
+      { orgId, isStaff: await isPlatformStaff(c.get("userId")) },
+    );
+    const result = await authQuery(c.get("jwtClaims"), async (tx) => {
+      const row = await tx.query.orgSettings.findFirst({
+        where: eq(orgSettings.orgId, orgId),
+      });
+
+      return {
+        success: true,
+        message: "Loaded.",
+        data: {
+          primaryColor: row?.primaryColor ?? null,
+          scannerLayout:
+            (row?.scannerLayout as OrgSettings["scannerLayout"]) ?? "horizontal",
+          discordNotifyOnScan: row?.discordNotifyOnScan ?? false,
+          discordScanUseThreads: row?.discordScanUseThreads ?? true,
+          sessionWrappedEnabled: row?.sessionWrappedEnabled ?? true,
+          ocrEnabled: row?.ocrEnabled ?? false,
+          highAccuracyScans: row?.highAccuracyScans ?? false,
+          foilDetectionEnabled: row?.foilDetectionEnabled ?? false,
+          foilStarDetectionEnabled: row?.foilStarDetectionEnabled ?? false,
+          correctionBinPrompt: row?.correctionBinPrompt ?? true,
+          ...(isCorrectionConfirmationEnabled && {
+            confirmCardCorrections: row?.confirmCardCorrections ?? true,
+          }),
+          pauseScanningOnDeploy: row?.pauseScanningOnDeploy ?? true,
+          leaderboardOptIn: row?.leaderboardOptIn ?? false,
+          unmatchedCardsInGrid: row?.unmatchedCardsInGrid ?? false,
+          correctionAutoCloseSeconds: toCorrectionAutoCloseSeconds(
+            row?.correctionAutoCloseSeconds,
+          ),
+          priceSource: toPriceSource(row?.priceSource),
+          conditionMultipliers: toConditionMultipliers(
+            row?.conditionMultipliers,
+          ),
+          discordGuildId: row?.discordGuildId ?? null,
+          canManageOrgSettings: canManageOrgSettings(c.get("orgRole")),
+        } satisfies OrgSettings,
+      };
+    });
+    return c.json(result);
+  },
+);

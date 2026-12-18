@@ -1,0 +1,67 @@
+export const AUDIT_ENTITY_TYPES = [
+  "organization",
+  "collection",
+  "storageLocation",
+  "collectionCard",
+  "feederConfig",
+  "moduleConfig",
+  "binHeight",
+  "binRoute",
+  "binSet",
+  "ledRule",
+  "orgProfile",
+] as const;
+
+export const ORG_CUSTOM_DOMAIN_AUDIT_ACTIONS = {
+  added: "orgProfile.customDomainAdded",
+  removed: "orgProfile.customDomainRemoved",
+  storefrontCatalogChanged: "orgProfile.storefrontCatalogChanged",
+  subdomainChanged: "orgProfile.subdomainChanged",
+} as const;
+
+export const AUDIT_ACTOR_KINDS = ["user", "automatic", "customer", "apiKey", "unknown"] as const;
+
+export const CARD_AUDIT_ACTION_PREFIX = "card.";
+
+export const AUDIT_LOG_INSERT_CHUNK_SIZE = 1000;
+
+export const CARD_SELL_PRICE_CHANGED_ACTION = "card.sellPriceChanged";
+
+export const AUDIT_ACTIONS_READ_BY_OTHER_FEATURES: readonly string[] = [
+  CARD_SELL_PRICE_CHANGED_ACTION,
+  "catalog.updated",
+  "order.sortPresetCreated",
+  "order.sorterPickCreated",
+];
+
+export const SHARE_LINK_AUDIT_ACTIONS = {
+  created: "shareLink.created",
+  revoked: "shareLink.revoked",
+} as const;
+
+export const CARD_SHARE_LINK_AUDIT_ACTIONS = {
+  created: "card.shareLinkCreated",
+  revoked: "card.shareLinkRevoked",
+} as const;
+
+export const CONFIG_AUDIT_ACTIONS = {
+  feederConfig: { updated: "feederConfig.updated", reverted: "feederConfig.reverted" },
+  moduleConfig: { updated: "moduleConfig.updated", reverted: "moduleConfig.reverted" },
+  binHeight: { updated: "binHeight.updated", reverted: "binHeight.reverted" },
+  binRoute: { updated: "binRoute.updated", reverted: "binRoute.reverted" },
+  binSet: { saved: "binSet.saved" },
+  ledRule: {
+    created: "ledRule.created",
+    updated: "ledRule.updated",
+    deleted: "ledRule.deleted",
+    reordered: "ledRule.reordered",
+  },
+} as const;
+
+export const CONFIG_HISTORY_LIMITS = {
+  feederConfig: 20,
+  moduleConfig: 30,
+  binHeight: 30,
+  binRoute: 30,
+  binSet: 20,
+} as const;

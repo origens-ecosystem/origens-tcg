@@ -1,0 +1,308 @@
+import {
+  DEFAULT_SCAN_RULE_FIELD_LABELS,
+  SCAN_RULE_COLLECTION_COPY_FIELDS,
+  SCAN_RULE_COLLECTION_NAME_COPIES_FIELD,
+  SCAN_RULE_COLLECTION_PRINTING_COPIES_FIELD,
+  SCAN_RULE_COLLECTOR_NUMBER_FIELD,
+  SCAN_RULE_COLLECTOR_NUMBER_GAME_KEYS,
+  SCAN_RULE_COLLECTOR_NUMBER_OPERATORS,
+  SCAN_RULE_FOIL_FIELD,
+  SCAN_RULE_FOIL_OPERATORS,
+  SCAN_RULE_FOIL_TYPE_FIELD,
+  SCAN_RULE_FOIL_TYPE_OPERATORS,
+  SCAN_RULE_FOIL_VALUE,
+  SCAN_RULE_GAME_FIELD,
+  SCAN_RULE_LANGUAGE_FIELD,
+  SCAN_RULE_LANGUAGE_OPERATORS,
+  SCAN_RULE_STAMP_FIELD,
+  SCAN_RULE_STAMP_OPTIONS_BY_GAME_KEY,
+  SCAN_RULE_GAME_OPERATORS,
+  SCAN_RULE_MARKET_VALUE_EUR_FIELD,
+  SCAN_RULE_MARKET_VALUE_USD_FIELD,
+  SCAN_RULE_MATCH_PERCENT_FIELD,
+  SCAN_RULE_NUMERIC_OPERATORS,
+  SCAN_RULE_NON_FOIL_VALUE,
+  SCAN_RULE_FIELDS,
+  SCAN_RULE_ROOT,
+} from "./constants/scan-rule-fields.constant";
+import type {
+  CardLanguageRuleFieldOptions,
+  CollectionCopyCounts,
+  ScanRuleFieldLabels,
+  ScanRuleState,
+} from "./interfaces/scan-rule-fields.interface";
+import type {
+  BinConfig,
+  BinRuleGroup,
+  ConditionField,
+  FieldMeta,
+  FieldOption,
+} from "./interfaces/sort-bins.interface";
+import { isRuleGroup } from "./interfaces/sort-bins.interface";
+import type { PlayingCard } from "./interfaces/card.interface";
+import { cardPriceFor } from "./price-source";
+import {
+  CARD_LANGUAGES,
+  LANGUAGE_LABELS,
+} from "./constants/card-language.constant";
+
+export function cardMatchPercent(card: object): number | null {
+  const { distance, confidence } = card as {
+    distance?: unknown;
+    confidence?: unknown;
+  };
+  if (typeof distance !== "number") return null;
+  const score = typeof confidence === "number" ? confidence : 1 - distance;
+  return Math.max(0, Math.min(100, score * 100));
+}
+
+export function cardCollectorNumber(card: object): number | null {
+  const { collectorNumber } = card as { collectorNumber?: unknown };
+  if (typeof collectorNumber !== "string") return null;
+  const digits = collectorNumber.match(/(\d+)\D*$/)?.[1];
+  return digits ? Number(digits) : null;
+}
+
+export function isScanRuleField(
+  field: ConditionField,
+  fieldDefinitions: FieldMeta[],
+): boolean {
+  const meta = fieldDefinitions.find((f) => f.field === field);
+  return (
+    SCAN_RULE_FIELDS.includes(field) &&
+    !!meta?.path.startsWith(`${SCAN_RULE_ROOT}.`)
+  );
+}
+
+export function scanRuleFieldDefinitions(
+  foilTypes: string[],
+  gameKey?: string | null,
+  labels: ScanRuleFieldLabels = DEFAULT_SCAN_RULE_FIELD_LABELS,
+  matchedGameOptions: FieldOption[] = [],
+): FieldMeta[] {
+  const fields: FieldMeta[] = [
+    {
+      field: SCAN_RULE_FOIL_FIELD,
+      label: labels.foil,
+      type: "enum",
+      path: `${SCAN_RULE_ROOT}.foil`,
+      operators: SCAN_RULE_FOIL_OPERATORS,
+      options: [
+        { value: SCAN_RULE_FOIL_VALUE, label: labels.foilOption },
+        { value: SCAN_RULE_NON_FOIL_VALUE, label: labels.nonFoilOption },
+      ],
+    },
+    {
+      field: SCAN_RULE_MATCH_PERCENT_FIELD,
+      label: labels.matchPercent,
+      type: "numeric",
+      path: `${SCAN_RULE_ROOT}.matchPercent`,
+      operators: SCAN_RULE_NUMERIC_OPERATORS,
+    },
+    {
+      field: SCAN_RULE_MARKET_VALUE_USD_FIELD,
+      label: labels.marketValueUsd,
+      type: "numeric",
+      path: `${SCAN_RULE_ROOT}.marketValueUsd`,
+      operators: SCAN_RULE_NUMERIC_OPERATORS,
+    },
+    {
+      field: SCAN_RULE_MARKET_VALUE_EUR_FIELD,
+      label: labels.marketValueEur,
+      type: "numeric",
+      path: `${SCAN_RULE_ROOT}.marketValueEur`,
+      operators: SCAN_RULE_NUMERIC_OPERATORS,
+    },
+  ];
+  if (foilTypes.length > 0) {
+    fields.push({
+      field: SCAN_RULE_FOIL_TYPE_FIELD,
+      label: labels.foilType,
+      type: "enum",
+      path: `${SCAN_RULE_ROOT}.foilType`,
+      operators: SCAN_RULE_FOIL_TYPE_OPERATORS,
+      options: foilTypes.map((type) => ({ value: type, label: type })),
+    });
+  }
+  if (gameKey && SCAN_RULE_COLLECTOR_NUMBER_GAME_KEYS.includes(gameKey)) {
+    fields.push({
+      field: SCAN_RULE_COLLECTOR_NUMBER_FIELD,
+      label: labels.collectorNumber,
+      type: "numeric",
+      path: `${SCAN_RULE_ROOT}.collectorNumber`,
+      operators: SCAN_RULE_COLLECTOR_NUMBER_OPERATORS,
+    });
+  }
+  const stampOptions = gameKey
+    ? (SCAN_RULE_STAMP_OPTIONS_BY_GAME_KEY[gameKey] ?? [])
+    : [];
+  if (stampOptions.length > 0) {
+    fields.push({
+      field: SCAN_RULE_STAMP_FIELD,
+      label: labels.stamp ?? DEFAULT_SCAN_RULE_FIELD_LABELS.stamp,
+      type: "enum",
+      path: `${SCAN_RULE_ROOT}.stamp`,
+      operators: SCAN_RULE_FOIL_TYPE_OPERATORS,
+      options: stampOptions.map((stamp) => ({ value: stamp, label: stamp })),
+    });
+  }
+  if (matchedGameOptions.length > 0) {
+    fields.push({
+      field: SCAN_RULE_GAME_FIELD,
+      label: labels.game ?? DEFAULT_SCAN_RULE_FIELD_LABELS.game,
+      type: "enum",
+      path: `${SCAN_RULE_ROOT}.game`,
+      operators: SCAN_RULE_GAME_OPERATORS,
+      options: matchedGameOptions,
+    });
+  }
+  return fields;
+}
+
+export function withScanRuleFields(
+  fieldDefinitions: FieldMeta[],
+  foilTypes: string[],
+  gameKey?: string | null,
+  labels?: ScanRuleFieldLabels,
+  matchedGameOptions: FieldOption[] = [],
+): FieldMeta[] {
+  const taken = new Set(fieldDefinitions.map((f) => f.field));
+  return [
+    ...fieldDefinitions,
+    ...scanRuleFieldDefinitions(
+      foilTypes,
+      gameKey,
+      labels,
+      matchedGameOptions,
+    ).filter(
+      (f) => !taken.has(f.field),
+    ),
+  ];
+}
+
+export function collectionCopyRuleFieldDefinitions(
+  labels: Partial<ScanRuleFieldLabels> = {},
+): FieldMeta[] {
+  return [
+    {
+      field: SCAN_RULE_COLLECTION_NAME_COPIES_FIELD,
+      label:
+        labels.collectionNameCopies ??
+        DEFAULT_SCAN_RULE_FIELD_LABELS.collectionNameCopies,
+      type: "numeric",
+      path: `${SCAN_RULE_ROOT}.collectionNameCopies`,
+      operators: SCAN_RULE_COLLECTOR_NUMBER_OPERATORS,
+    },
+    {
+      field: SCAN_RULE_COLLECTION_PRINTING_COPIES_FIELD,
+      label:
+        labels.collectionPrintingCopies ??
+        DEFAULT_SCAN_RULE_FIELD_LABELS.collectionPrintingCopies,
+      type: "numeric",
+      path: `${SCAN_RULE_ROOT}.collectionPrintingCopies`,
+      operators: SCAN_RULE_COLLECTOR_NUMBER_OPERATORS,
+    },
+  ];
+}
+
+export function withCollectionCopyRuleFields(
+  fieldDefinitions: FieldMeta[],
+  labels?: Partial<ScanRuleFieldLabels>,
+): FieldMeta[] {
+  const taken = new Set(fieldDefinitions.map((f) => f.field));
+  return [
+    ...fieldDefinitions,
+    ...collectionCopyRuleFieldDefinitions(labels).filter(
+      (f) => !taken.has(f.field),
+    ),
+  ];
+}
+
+export function cardLanguageRuleFieldDefinition({
+  gameLanguages = [],
+  label = DEFAULT_SCAN_RULE_FIELD_LABELS.language,
+  unavailableReason,
+}: CardLanguageRuleFieldOptions = {}): FieldMeta {
+  const languages = gameLanguages.length > 0 ? gameLanguages : CARD_LANGUAGES;
+  return {
+    field: SCAN_RULE_LANGUAGE_FIELD,
+    label,
+    type: "enum",
+    path: `${SCAN_RULE_ROOT}.language`,
+    operators: SCAN_RULE_LANGUAGE_OPERATORS,
+    options: languages.map((language) => ({
+      value: language,
+      label: LANGUAGE_LABELS[language] ?? language,
+    })),
+    ...(unavailableReason ? { unavailableReason } : {}),
+  };
+}
+
+export function withCardLanguageRuleField(
+  fieldDefinitions: FieldMeta[],
+  options?: CardLanguageRuleFieldOptions,
+): FieldMeta[] {
+  if (fieldDefinitions.some((f) => f.field === SCAN_RULE_LANGUAGE_FIELD)) {
+    return fieldDefinitions;
+  }
+  return [...fieldDefinitions, cardLanguageRuleFieldDefinition(options)];
+}
+
+function ruleGroupUsesCollectionCopies(group: BinRuleGroup): boolean {
+  return group.conditions.some((item) =>
+    isRuleGroup(item)
+      ? ruleGroupUsesCollectionCopies(item)
+      : SCAN_RULE_COLLECTION_COPY_FIELDS.includes(item.field),
+  );
+}
+
+export function usesCollectionCopyRules(
+  configs: Pick<BinConfig, "rules" | "isDisabled">[],
+): boolean {
+  return configs.some(
+    (config) => !config.isDisabled && ruleGroupUsesCollectionCopies(config.rules),
+  );
+}
+
+export function withCollectionCopies<T extends object>(
+  ruleCard: T,
+  counts: CollectionCopyCounts | null,
+): T {
+  const scan = (ruleCard as Record<string, unknown>)[SCAN_RULE_ROOT];
+  if (!scan || typeof scan !== "object") return ruleCard;
+  return {
+    ...ruleCard,
+    [SCAN_RULE_ROOT]: {
+      ...scan,
+      collectionPrintingCopies: counts?.printing ?? null,
+      collectionNameCopies: counts?.name ?? null,
+    },
+  };
+}
+
+export function toRuleCard<T extends object>(card: T, scan: ScanRuleState): T {
+  return {
+    ...card,
+    [SCAN_RULE_ROOT]: {
+      foil: scan.isFoil ? SCAN_RULE_FOIL_VALUE : SCAN_RULE_NON_FOIL_VALUE,
+      foilType: scan.isFoil ? (scan.foilType ?? "") : "",
+      stamp: scan.stamp ?? "",
+      matchPercent: cardMatchPercent(card),
+      marketValueUsd: cardPriceFor(
+        card as PlayingCard,
+        { isFoil: scan.isFoil, foilType: scan.foilType, stamp: scan.stamp },
+        "tcgplayer",
+      ),
+      marketValueEur: cardPriceFor(
+        card as PlayingCard,
+        { isFoil: scan.isFoil, foilType: scan.foilType, stamp: scan.stamp },
+        "cardmarket",
+      ),
+      collectorNumber: cardCollectorNumber(card),
+      game: (card as { gameKey?: unknown }).gameKey ?? "",
+      language: (card as { lang?: unknown }).lang ?? "",
+      collectionPrintingCopies: scan.collectionCopies?.printing ?? null,
+      collectionNameCopies: scan.collectionCopies?.name ?? null,
+    },
+  };
+}

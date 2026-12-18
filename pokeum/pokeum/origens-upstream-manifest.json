@@ -1,0 +1,2097 @@
+{
+  "id": "pokeum",
+  "url": "https://github.com/TBLgGamin/pokeum.git",
+  "priority": "P0",
+  "purpose": "VISUAL_RECOGNITION",
+  "repository": "C:\\Users\\Lenovo\\ORIGENS_TCG\\upstream\\pokeum\\repository.git",
+  "source_snapshot": "C:\\Users\\Lenovo\\ORIGENS_TCG\\upstream\\pokeum\\source",
+  "result": "SOURCE_SNAPSHOT_PASS",
+  "source_files": 241,
+  "source_bytes": 1302654,
+  "license_files": [
+    {
+      "path": "LICENSE",
+      "git_object": "785519b4b8be0ccb31184d41ec681ce914058e71",
+      "sha256": "9456aa236b4565d1b7947edd83cd044c74a5d2cd9df6937792f37432f3d566a5",
+      "bytes": 1066,
+      "classification": "LICENSE"
+    }
+  ],
+  "dependency_manifests": [
+    {
+      "path": "frontend/package-lock.json",
+      "git_object": "9eeb6e2f2577ce939afcebc76d5d73d85daff867",
+      "sha256": "d2e922e69bd1be6dbdc7b0a888819dffbe281ae77d05b91e4a9e1755746ba575",
+      "bytes": 301183,
+      "classification": "DEPENDENCY_MANIFEST"
+    },
+    {
+      "path": "frontend/package.json",
+      "git_object": "b9b42642b65006575a499e8c0914c2b94c83127a",
+      "sha256": "fb6a6dfb2f377df28aa9b61e1768ccf9587d9488dc9bfc87d0a9a61f071585d5",
+      "bytes": 993,
+      "classification": "DEPENDENCY_MANIFEST"
+    },
+    {
+      "path": "pyproject.toml",
+      "git_object": "dbbed58318fbd089a3cc499efc2ff59c5e9ea95d",
+      "sha256": "81720ec84de407ce6433d1e123aa88b2c452fa261dfcb01924525c647f64ba75",
+      "bytes": 2165,
+      "classification": "DEPENDENCY_MANIFEST"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "git_object": "44922cab128b0fcd16209703c3f10a1996a8e5c9",
+      "sha256": "8227d4a358ac04b26148b0b1042968ecda28feeb7893833b835ae53397764cb0",
+      "bytes": 878,
+      "classification": "DEPENDENCY_MANIFEST"
+    },
+    {
+      "path": "requirements.txt",
+      "git_object": "2362ef247cb0f5d7c03ba77114fa1f5ae5b00754",
+      "sha256": "3b26b6acf2efe08009ce32091dab990bb3b4c88c5f5c53a245f86602b6a1f256",
+      "bytes": 1759,
+      "classification": "DEPENDENCY_MANIFEST"
+    },
+    {
+      "path": "training/requirements.txt",
+      "git_object": "a08f7d5f9836cf574d6aa67b461d298768e1de4c",
+      "sha256": "5081c760b268973706f8fcbb5f27720187374a90d584d99adbc09fc52569918d",
+      "bytes": 786,
+      "classification": "DEPENDENCY_MANIFEST"
+    }
+  ],
+  "excluded_files": [
+    {
+      "path": ".agents/git-hooks/pre-commit",
+      "git_object": "74bf3e557890561d900a10e3150a930d5bb3b278",
+      "reason": "NON_ALLOWLISTED_FILE"
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "git_object": "f9f0bc11f34b53157487fa9d29ed940da49b7ba4",
+      "reason": "NON_ALLOWLISTED_FILE"
+    },
+    {
+      "path": ".secrets.baseline",
+      "git_object": "b6ecbeba81bd5d54bda0db15ec5d4a091f09fb34",
+      "reason": "NON_ALLOWLISTED_FILE"
+    },
+    {
+      "path": "docs/brand/png/pokeum-horizontal-dark.png",
+      "git_object": "eac876ba06d47e3f76405e1f73545286f52d71a5",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/png/pokeum-horizontal.png",
+      "git_object": "a14a8b986f25f083e3f5dc0fc2e1eb974273356c",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/png/pokeum-stacked-dark.png",
+      "git_object": "aaf17d00377d56273be089a155a97ce093aec7bc",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/png/pokeum-stacked.png",
+      "git_object": "9d0c8c6e61b9b6d8c4ddf0ae31a546644c522f14",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/png/pokeum-symbol-black.png",
+      "git_object": "a12b7308d7a89f156f2295919b1439e9ac3fafe9",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/png/pokeum-symbol-dark.png",
+      "git_object": "6fc8b25111f479adc2fbe2d59edd975a486bb749",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/png/pokeum-symbol-white.png",
+      "git_object": "794f2bb1660adffccbee2ae37fe6f03495e068e0",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/png/pokeum-symbol.png",
+      "git_object": "d9f6fd7798d7e2c3340239255302c3e85fb894e9",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-horizontal-black.svg",
+      "git_object": "147f98403a2877064a92eb3d19ff95a511c46a33",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-horizontal-dark.svg",
+      "git_object": "c1458c0631ce48f18d4ff93b518696ea665eb9fe",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-horizontal-violet.svg",
+      "git_object": "cb8c06f6b5d1b2753e1e9879834976835f72c8a6",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-horizontal-white.svg",
+      "git_object": "908616f37264f4e8283d191f46fc19604ad5928f",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-horizontal.svg",
+      "git_object": "4b4ba1a4296a92319e5bcc80fef15f1a9e3530e1",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-stacked-black.svg",
+      "git_object": "3b8a31e0042fbede1616c6e79c3e944cda8a5920",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-stacked-dark.svg",
+      "git_object": "126fefc1fcce09efd9c37cb985cd8a0f8968cd16",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-stacked-violet.svg",
+      "git_object": "de5885e494dbc908396cf481c6b8f7d43b645d7f",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-stacked-white.svg",
+      "git_object": "e9f790f3ce1cf264e324cee91e66ac77de2fbd9a",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-stacked.svg",
+      "git_object": "05b3b407d6a5ff85358bc37431a0aab7af03e768",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-symbol-black.svg",
+      "git_object": "5db342ee17f58c05cc743aaade16d8226588f006",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-symbol-dark.svg",
+      "git_object": "e3450b79b22594a2f731e57ae55c9f026652823d",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-symbol-small-dark.svg",
+      "git_object": "59d367491977ef92381a9b1973d947d3e3a53623",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-symbol-small.svg",
+      "git_object": "f74c471db06c1b12ac2e6b933348f4778bdea2eb",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-symbol-white.svg",
+      "git_object": "44309b8c51bc8a815bea72b27dd1eda897aeead2",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-symbol.svg",
+      "git_object": "e86d440a842463b3aee1e6097a7c4849cf80db29",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-wordmark-black.svg",
+      "git_object": "9ad9db750c69376780563e0a08fc590837e43add",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-wordmark-dark.svg",
+      "git_object": "9c8ae489072268f7a84478481df3110f32849b9f",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-wordmark-violet.svg",
+      "git_object": "03afb87f639e4a941071b4c00f3c552eb34db565",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-wordmark-white.svg",
+      "git_object": "f3893a3032d9a2c600e6d3fa9ab3b3f53529f515",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/svg/pokeum-wordmark.svg",
+      "git_object": "18023cda96aad1b320113650d799b62d8b2d494a",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/web/apple-touch-icon.png",
+      "git_object": "f1e12fee44d495b5fd53624d0514878638f6c324",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/web/dark/pokeum-symbol-dark-app-icon.svg",
+      "git_object": "88845e568a4738f343e5e59e64c7782d1d56cdb6",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/web/favicon-16.png",
+      "git_object": "30dffaa6a4b8311ee6d3043cc61e3a830f8662aa",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/web/favicon-32.png",
+      "git_object": "585174bafd7bd12e2f2aa21288f371862099d343",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/web/favicon-48.png",
+      "git_object": "bbc266bba56da98de7a443fc67b026d2dfdb84db",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/web/favicon.ico",
+      "git_object": "33918479ad751a375c9da36e986a1d945bde0883",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/web/favicon.svg",
+      "git_object": "585f3bc2b59168acda8e3955e47ae8cf6ffe43d4",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/web/icon-192.png",
+      "git_object": "c892418ff12ef57fce02fd07401fe81631b00aa6",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/web/icon-512.png",
+      "git_object": "4afceb2cfb5898d5c1b0bb51e558a1e9ebabb9c0",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/web/maskable-512.png",
+      "git_object": "fbcd8bee9006e2fa8abc7c7f58617cbd008a16dc",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/web/pokeum-symbol-app-icon.svg",
+      "git_object": "81ffd4d69fe4d6c7eff1e41032fd61b53f127109",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/web/pokeum-symbol-favicon.svg",
+      "git_object": "314bcf83427970337493cae59152802d0ad32e2d",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/brand/web/pokeum-symbol-square.svg",
+      "git_object": "2cf9725c0b26d2046391941a7a04841edbe51b1f",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/media/pokeum-hero.png",
+      "git_object": "f970613d2197abee6b98422f4b0c39ce9c2f998e",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "docs/media/social-preview.jpg",
+      "git_object": "6059ef027fef4984640756313c495368bfee8494",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/public/apple-touch-icon-152x152.png",
+      "git_object": "065c594ecf6696879e9d2bd241ac0769ced97a25",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/public/apple-touch-icon-167x167.png",
+      "git_object": "d22732fec9b23d0150fc8a2cf287fe47efbe9b37",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/public/apple-touch-icon-180x180.png",
+      "git_object": "f1e12fee44d495b5fd53624d0514878638f6c324",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/public/favicon-16x16.png",
+      "git_object": "30dffaa6a4b8311ee6d3043cc61e3a830f8662aa",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/public/favicon-32x32.png",
+      "git_object": "585174bafd7bd12e2f2aa21288f371862099d343",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/public/favicon.ico",
+      "git_object": "33918479ad751a375c9da36e986a1d945bde0883",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/public/favicon.svg",
+      "git_object": "585f3bc2b59168acda8e3955e47ae8cf6ffe43d4",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/public/logo.svg",
+      "git_object": "81ffd4d69fe4d6c7eff1e41032fd61b53f127109",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/public/maskable-icon-512x512.png",
+      "git_object": "fbcd8bee9006e2fa8abc7c7f58617cbd008a16dc",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/public/og-image-square.png",
+      "git_object": "652795c5daa89f15f5f2deb0be945626fd7f4874",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/public/og-image.jpg",
+      "git_object": "bfce12f36d5bb6e31751b803263358f4c6a2b529",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/public/pwa-192x192.png",
+      "git_object": "c892418ff12ef57fce02fd07401fe81631b00aa6",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/public/pwa-512x512.png",
+      "git_object": "4afceb2cfb5898d5c1b0bb51e558a1e9ebabb9c0",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/public/pwa-64x64.png",
+      "git_object": "a465da5f2ea09a6b4578888d97f6a4933d060248",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/src/assets/brand/pokeum-horizontal-dark.svg",
+      "git_object": "c1458c0631ce48f18d4ff93b518696ea665eb9fe",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/src/assets/brand/pokeum-horizontal.svg",
+      "git_object": "4b4ba1a4296a92319e5bcc80fef15f1a9e3530e1",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/src/assets/brand/pokeum-symbol-dark.svg",
+      "git_object": "e3450b79b22594a2f731e57ae55c9f026652823d",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/src/assets/brand/pokeum-symbol.svg",
+      "git_object": "e86d440a842463b3aee1e6097a7c4849cf80db29",
+      "reason": "BINARY_OR_ASSET_EXCLUDED"
+    },
+    {
+      "path": "frontend/tsconfig.node.tsbuildinfo",
+      "git_object": "c1363bf725c6106a7b382d750133b76ab8e1f9b0",
+      "reason": "NON_ALLOWLISTED_FILE"
+    }
+  ],
+  "file_manifest": [
+    {
+      "path": "LICENSE",
+      "git_object": "785519b4b8be0ccb31184d41ec681ce914058e71",
+      "sha256": "9456aa236b4565d1b7947edd83cd044c74a5d2cd9df6937792f37432f3d566a5",
+      "bytes": 1066,
+      "classification": "LICENSE"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "git_object": "9eeb6e2f2577ce939afcebc76d5d73d85daff867",
+      "sha256": "d2e922e69bd1be6dbdc7b0a888819dffbe281ae77d05b91e4a9e1755746ba575",
+      "bytes": 301183,
+      "classification": "DEPENDENCY_MANIFEST"
+    },
+    {
+      "path": "frontend/package.json",
+      "git_object": "b9b42642b65006575a499e8c0914c2b94c83127a",
+      "sha256": "fb6a6dfb2f377df28aa9b61e1768ccf9587d9488dc9bfc87d0a9a61f071585d5",
+      "bytes": 993,
+      "classification": "DEPENDENCY_MANIFEST"
+    },
+    {
+      "path": "pyproject.toml",
+      "git_object": "dbbed58318fbd089a3cc499efc2ff59c5e9ea95d",
+      "sha256": "81720ec84de407ce6433d1e123aa88b2c452fa261dfcb01924525c647f64ba75",
+      "bytes": 2165,
+      "classification": "DEPENDENCY_MANIFEST"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "git_object": "44922cab128b0fcd16209703c3f10a1996a8e5c9",
+      "sha256": "8227d4a358ac04b26148b0b1042968ecda28feeb7893833b835ae53397764cb0",
+      "bytes": 878,
+      "classification": "DEPENDENCY_MANIFEST"
+    },
+    {
+      "path": "requirements.txt",
+      "git_object": "2362ef247cb0f5d7c03ba77114fa1f5ae5b00754",
+      "sha256": "3b26b6acf2efe08009ce32091dab990bb3b4c88c5f5c53a245f86602b6a1f256",
+      "bytes": 1759,
+      "classification": "DEPENDENCY_MANIFEST"
+    },
+    {
+      "path": "training/requirements.txt",
+      "git_object": "a08f7d5f9836cf574d6aa67b461d298768e1de4c",
+      "sha256": "5081c760b268973706f8fcbb5f27720187374a90d584d99adbc09fc52569918d",
+      "bytes": 786,
+      "classification": "DEPENDENCY_MANIFEST"
+    },
+    {
+      "path": ".agents/rules/config.md",
+      "git_object": "5c84fd65c754011b85b63d3fe993f9356cbad501",
+      "sha256": "dfd7efed103c2daf64a4306fdb98cbcd2686bab1521a66ea502e97d704bba77f",
+      "bytes": 758,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".agents/rules/conventions.md",
+      "git_object": "d5215848ca32d663fbb25fd19fa62dfa0b932c3b",
+      "sha256": "f160b358e7a549792631891c5b818a124e8a311a364d467a4f8b4de41f22c3c5",
+      "bytes": 877,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".agents/rules/tests.md",
+      "git_object": "f5cbb0adb2e56115522c15e2ebdaa51421a5f352",
+      "sha256": "aab15c371c261be26aac6e4e52e57225a5f942e4266bfa796c7c47f1fa480ad9",
+      "bytes": 528,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".agents/rules/workflow.md",
+      "git_object": "0d13d1aab87039bf6e1dadc1849b170c2fc48dcb",
+      "sha256": "6952f7805911141e1597e48f47eaadfb64fe25544b2c40b1f07b683d63e3b33d",
+      "bytes": 3658,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".agents/skills/new-setting/SKILL.md",
+      "git_object": "4f9873710d2556293a1c1936b1601f9789b6d8ef",
+      "sha256": "9384a1963800fd62aa6dc18ef116ffe087af1a532ed74ae451392fa4aab46240",
+      "bytes": 1449,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".agents/skills/openwiki-init/SKILL.md",
+      "git_object": "ec7f29fbd4bce8d8b3042dc74d6dfe69d525bc24",
+      "sha256": "20dd42bcbde504ff248c4557c22c07c3c05fe0f95deddd2130b0d98e7575e0a7",
+      "bytes": 4048,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".agents/skills/openwiki-review/SKILL.md",
+      "git_object": "a4522526dbe50ca16f96485467514f04c97db8d6",
+      "sha256": "0a78a67f2144ed849cb0915cd17d8b9cfe7d95b616ee6df8df7cb86f3c3c11f1",
+      "bytes": 4289,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".agents/skills/openwiki-update/SKILL.md",
+      "git_object": "f32eef22692a06b166ce3ca392226857ca121480",
+      "sha256": "68dd8273769fd88783c6e44a32801ae8b89ec6876f3f916974027a3093e6e4ca",
+      "bytes": 4267,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".agents/skills/openwiki/SKILL.md",
+      "git_object": "8ed7b762200d5775592b7a49612268ac1347b6bc",
+      "sha256": "e4f091098834b5fad28db691b88be2181eb1193eab25ae54aa1a6965f802d60c",
+      "bytes": 8358,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".agents/skills/openwiki/references/discipline.md",
+      "git_object": "aa9dcd73df7ea089557fe9aa25b9a63c374216f2",
+      "sha256": "ff94c7792aba2098cf7b8f480b5064dca1f5242628ca6fb08fe19ba3dc9a306f",
+      "bytes": 4065,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".agents/skills/openwiki/references/structure.md",
+      "git_object": "0fd04b26a3b558b723f04c03d14c82b12d4f6b3e",
+      "sha256": "2326d3608329565929f5351a4f403cc7dff117a71cd8add51267f7de538a4629",
+      "bytes": 7204,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".agents/skills/runbook-add/SKILL.md",
+      "git_object": "dad708eede9527ab10a37fa094c227455ec186e9",
+      "sha256": "139639365abc2fe8322397d371556f01306553e297f3e8c9d380c76801bf83d0",
+      "bytes": 2681,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".agents/skills/ship/SKILL.md",
+      "git_object": "ce26b1404258a55b08e9377fc6f3731bcdc20161",
+      "sha256": "89ec632294162338b5d15501ff3041099f9c66a8364d4796ce7e5ad79f5c4e9a",
+      "bytes": 4869,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".agents/skills/tune/SKILL.md",
+      "git_object": "a8c99c386c933c6761bff1751a8ee91781330853",
+      "sha256": "62a8ee59b30d51ab78423bee8844d6e0472ae361d1edeebdbeb6d96a58c54c6b",
+      "bytes": 3254,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".agents/skills/verify/SKILL.md",
+      "git_object": "038fd2f452e318fd0218ad921d61518acd717e4a",
+      "sha256": "771bbc227e766640ba0d25bfe1f7e98aebbc510f7653a125cf18501c7bece9e8",
+      "bytes": 1770,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "git_object": "54c1d7a2d581001fe0f822e648da4cd3cc09622d",
+      "sha256": "84fd66ca419298acd991c6f9711fcd456d3b9a12cc2032cdd1a5cb43ebe329fc",
+      "bytes": 691,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "AGENTS.md",
+      "git_object": "8c28098ae7a462b760b6f2585d3d9820696ba1c7",
+      "sha256": "d4e5e275e7cf43e39f8b5abd909f88d57a29b1b177f481644ba6b4de6e601858",
+      "bytes": 3666,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "CLAUDE.md",
+      "git_object": "f2f6e2e3fa56bb5f375ca8b0bf847dc0320583d3",
+      "sha256": "c0edb4f06844581e42638677c63632a84b0b922234365bc23773244629aebfe9",
+      "bytes": 63,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "git_object": "f75060da0937e2581ea84cabac61412c16590bf3",
+      "sha256": "29dcca47e367e518cfeca2b7b0e38d89f347f6a204f7692e593e1260279c3b9b",
+      "bytes": 5292,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "git_object": "25df0fc821d0944fed73f3faea6fe3548e482694",
+      "sha256": "72b5ce2425fdc1aecc1983266e4e00bd077daed995b82defb4e04d2108fad363",
+      "bytes": 3910,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "README.md",
+      "git_object": "9525adbf0234b4a6cea9259b15fac8e8119d3b26",
+      "sha256": "2bb2011ce810db6cae67ec534d9a066876509e0bba63c374cacf0672922ae326",
+      "bytes": 10210,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "SECURITY.md",
+      "git_object": "597d93207a431ce86788b2cb6510bdb3809e3492",
+      "sha256": "081e919565eb6974b4756221c0e7953f5ea09cecffdf0992fe9f6f4a14c84bac",
+      "bytes": 650,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "docs/brand/README.md",
+      "git_object": "f08f341afe2e700b5a89436473bd5393bb5e6da4",
+      "sha256": "4963c15b226fc0cd2cba4b8bac920f1f1b89326ec30e9ea401d72c3cdc653b3b",
+      "bytes": 4911,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "docs/brand/guidelines.md",
+      "git_object": "dc8dfd7eefc5f98d46c4d5bf4281fb48fbe3408a",
+      "sha256": "fb4851624baa06fc5e5f1f8be7247dd3817ee69ce42f54dbd5ac12e826aced77",
+      "bytes": 3538,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "docs/photo-acquisition.md",
+      "git_object": "daba3a537eb088b88f529853b82aeeee49559fc1",
+      "sha256": "c141fa3fab16e21bf78c9a809f992212cdf4f46b124fa058609804639f7b011d",
+      "bytes": 18940,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "docs/real-photo-data.md",
+      "git_object": "f0c44473e6e7d9e39ebe0c04c2bf481a9f6bb1a6",
+      "sha256": "e933dab4a643dc7781c739ed80b62aba453dff40ea03064342d5dd7d20bc6417",
+      "bytes": 7855,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "openwiki/quickstart.md",
+      "git_object": "4fadafbbe39e46d47625fc3042da6778ebf79b53",
+      "sha256": "36789a88144672a323ba8bc7bda8668d2a60fd1fc70dec0fc17d2e210dd01d95",
+      "bytes": 7859,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "openwiki/recognition-pipeline.md",
+      "git_object": "9a956b097dd4c7d0237d5a3452fc897a16cbe6ab",
+      "sha256": "b101d0140c331677d5d6f7e1a6cf33f54d05efd817ded11b588006af239d1207",
+      "bytes": 23024,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "openwiki/reference-data.md",
+      "git_object": "9e34709ad997d33a263aa8158a17833e2d0a695e",
+      "sha256": "b4eca960cb22996f125ed25312925498ca6585685737a04dd8205c7263aee8a4",
+      "bytes": 8783,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "openwiki/scan-frontend.md",
+      "git_object": "7dda9b525da28468fb7cbbf2a63acf9cb26d5d03",
+      "sha256": "8f629ef761f4cbe4bc845b353049e4b4a9fd8e4dd4e3ebebfc8f89fdd7bbd227",
+      "bytes": 16158,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "openwiki/service-and-cli.md",
+      "git_object": "0cc4fdb90fc61ffe352bb00d6083d4188e99ef63",
+      "sha256": "82428c1cc7c38e74d00cd8eea7e31fd3a600157bd2d127390a9fd4e2f9389a01",
+      "bytes": 12437,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "openwiki/training.md",
+      "git_object": "3bda962614461ed7b69c21d687f15faa26611de6",
+      "sha256": "17fac48d5c867f4e1ae8d1da77f2969b3b931d0b9967b38464bc25a85eb668a1",
+      "bytes": 8853,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "openwiki/troubleshooting.md",
+      "git_object": "ac552acb453a36d1c439bf074dca3d6bf94e8094",
+      "sha256": "2ebbef25c46b5907c485a2c7d72e800be67564da6b3ba72ebefaae7d85e2d035",
+      "bytes": 3617,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "openwiki/workflow.md",
+      "git_object": "416c48c77dc71b234154d5e8a03235b4868fa6fb",
+      "sha256": "c38ad65f5f37b8377cc12de36866610f8daac80175be124e551c2611b5aad415",
+      "bytes": 11607,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "training/README.md",
+      "git_object": "be5c3decdd4174c12f3a09056c82d593b3da894a",
+      "sha256": "8005081ed1a1bc5f1797de3eccc868e28617764f5bb283d4e9f920160d57c4ab",
+      "bytes": 6108,
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": ".agents/git-hooks/pre_commit.py",
+      "git_object": "a5a56bbda4b6ae9d78bd8a6e34d133cd166f1e1b",
+      "sha256": "8a6f8315455387a29b8407fd00cd9f77a9b3b94ef3688c25d7155ef816c77550",
+      "bytes": 8807,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": ".agents/skills/openwiki/scripts/openwiki-meta.mjs",
+      "git_object": "5ad7ef51bd56d2928c0b0af1cf950ebd3498906b",
+      "sha256": "216837795d6832f3014d5ee9d75d3bafd33e53cdb7bd4896b18d1c7bb0ef4018",
+      "bytes": 25344,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": ".editorconfig",
+      "git_object": "a995be542f39243b376db2110915657883cdaa22",
+      "sha256": "cabf43cc0abf838837ce389a617681dca58aa53dd9f6b0599506c561936affed",
+      "bytes": 311,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": ".env.example",
+      "git_object": "dfcc20bba545b1707d7e26c1fc38cc82559947a6",
+      "sha256": "a5a124c91740cbcec1147b156a8e2d1f973ccccc882be52a1a28b7a2e792e621",
+      "bytes": 2490,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": ".gitattributes",
+      "git_object": "1b8e4d0059d46333ac64fad76c95da8530896c51",
+      "sha256": "a9b6be202c957494f5e9153ff83264581b765528fac017cfef1b07db7ade6571",
+      "bytes": 451,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "git_object": "22a04bec0302deb2f4969e5d316cefd787ad985d",
+      "sha256": "bac01640e1a66bd48b6c50dc9e9f88d64b8dc85904c893d45bff432bb7cc60eb",
+      "bytes": 1280,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "git_object": "45a93b33309d8e739049d338b3115815dd271583",
+      "sha256": "121070ff74feff8415281b43adc2d3cf702fd8d3e56202451bc861a2dfec8781",
+      "bytes": 181,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "git_object": "8ea9f3564bbc9598e026f890333ed0afe0d11cbf",
+      "sha256": "026b18963ba8481899e152fecafb58f90fc89e6d9e510295d76c5f08ccc1b646",
+      "bytes": 514,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "git_object": "ffdca07e825d5c8a0900707f68958559cb2fb282",
+      "sha256": "a3f2ff395233b896842f18e9db27f30b14b5ff06105d740793e538975e6c9e8f",
+      "bytes": 1247,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": ".github/repo-settings.sh",
+      "git_object": "627aa1ddf30cfbb80e24c31a43918d69f843d801",
+      "sha256": "f891a2fbffc23e41fb080b5958106bf33f7eadecdbd878e57fb6e05f77049f34",
+      "bytes": 4062,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "git_object": "4832f1d8ff252614f92437dc46277334368b593d",
+      "sha256": "b7fe5302589d0a3115920f045874c257b530be8fcff2c0274ed78a3d8477c332",
+      "bytes": 2394,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "git_object": "981e4256af5c52b2192a3d6748d8db26dee704e9",
+      "sha256": "4b3f9cfd00372f97ce77c2af8135b8c199c94ff8a62bf3ebf66bc9ac59df5cd4",
+      "bytes": 3615,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": ".gitignore",
+      "git_object": "daeefb6f973a7926b66a10aeee3297a77f07e967",
+      "sha256": "5dd1f8da2910db48605ec4f1ea43cba8b847dc4ddc29b8cd1acc5f47497670ba",
+      "bytes": 886,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "git_object": "79335443d29916b617d59768c951c0eba2687495",
+      "sha256": "a8973e4f99a8c7471ce566dd8e85245b97946111b5d78fc4c38733e5aedb5819",
+      "bytes": 1577,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/__init__.py",
+      "git_object": "9a700b8f8c459f7a3468e7f7e74fae89a2010bc8",
+      "sha256": "312aef0e7e1f2104cd4f0e64f669dc604fe638acac2e321867b503ab0481aa61",
+      "bytes": 241,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/api/__init__.py",
+      "git_object": "1dee34ba0e33cbe80bbcd312da6a550542f432bf",
+      "sha256": "d18d1477db141d20b2b94790c2439c4e29de95594e303483c21d37778e8bcdf4",
+      "bytes": 23,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/api/routes.py",
+      "git_object": "3dbce7d9d8af9cc782ebd67e48d702a4953cb765",
+      "sha256": "d555a6d67104f6656624e893b9ac45844ed05fd4d6a4e0b98585650f7d00f4aa",
+      "bytes": 10058,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/api/schemas.py",
+      "git_object": "e816e5d1508802b0b094712b137046c6b89579b4",
+      "sha256": "004e493e5bb0894d981014d9bbe5b87dba14f501a54ef78b7403f786af42e86f",
+      "bytes": 2057,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/api/server.py",
+      "git_object": "4985a988e008340e9ac98cf9f2ffc8639fe3c8f4",
+      "sha256": "ab3f1092497aa09c296d5dbee53669eb68d25cdbb4acd6314874b8d2cb0cf1bb",
+      "bytes": 2601,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/api/static.py",
+      "git_object": "1e8e9ba4e191604d074a121bdec80849bfca6892",
+      "sha256": "a837586a9ee154d1ad056d7e4be10dd19c0c74280738d902cd2543820f166f63",
+      "bytes": 2446,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/cli.py",
+      "git_object": "cdfb0a9dbd9e89cc15479262b82bb98939e1394c",
+      "sha256": "09770737a71d494a90b71cefa5b8b6868c383bdb079d410a57fa9095cb77d5b1",
+      "bytes": 9026,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/core/__init__.py",
+      "git_object": "5d9827b02e131ffe337759a98ab6056ab875b282",
+      "sha256": "d6145cb3f2d2aada849f2904f14552ad4bb4068870ef7245671c805057cc9b5b",
+      "bytes": 189,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/core/config.py",
+      "git_object": "b707f4298add38da344ce3fc14a3ea91843791c3",
+      "sha256": "fb6600a6b0f59489e4a477e087d0e70ce07891f0ab36b39b876a832fc7ab8d81",
+      "bytes": 3529,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/core/constants.py",
+      "git_object": "dc479e5c24c19cc198546c8089dd67c653f38ef9",
+      "sha256": "4d14cb1abf241f8d56db06e230da925058a13de9451f96c55824a8f18de0e954",
+      "bytes": 16551,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/core/logging_config.py",
+      "git_object": "b979285519928b2d5e750406b70f05cd6a1f7be7",
+      "sha256": "7cd8479ea639229b8642c41b7c75b8165636749f0ad462ec2c87549e9b632baa",
+      "bytes": 3537,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/models.py",
+      "git_object": "3909f7584cc76dab1dcb93721717cd6a485d5a8a",
+      "sha256": "106398da2f09b53dec08fe2d96fefce579b36fb19fc548cf578ee191a6980738",
+      "bytes": 9089,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/recognize/__init__.py",
+      "git_object": "08ba4beef6a8c452affee9b9c52bfcfaa469f2af",
+      "sha256": "eb87db773b4b9132a8fbc26f155b37b97d09fccdc54a89f7b7a073d4c5200d4e",
+      "bytes": 29,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/recognize/bench.py",
+      "git_object": "d9a97239f09f8cc51ffa1f9bb5425ca17f8c7942",
+      "sha256": "11cf756a2771ddf3136abcc9049cf9a452b4c4c6143a8eeeb1e8f9411204a952",
+      "bytes": 2675,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/recognize/eval.py",
+      "git_object": "a4c403db6bef68df68a3eb9a66c127cf61cc3afe",
+      "sha256": "801959903a4e79dfd51a6bd83ff577ced2db2275be485701d82124a07ad25526",
+      "bytes": 6309,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/recognize/factory.py",
+      "git_object": "8b2814208ec28d099e1729e029ea20c668280cd6",
+      "sha256": "ccefbaf3083fb7769cbd04a399e18293975e9caef485cccfafdcc2b24ec43c1d",
+      "bytes": 4478,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/recognize/fusion.py",
+      "git_object": "a4553dd7c3d7a1904fe05039abfdcf9ee5610a97",
+      "sha256": "cb818bc311ebbb325b2166b8cd199bf098716631aacdd9d689dbf3522d364f32",
+      "bytes": 7649,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/recognize/pipeline.py",
+      "git_object": "9fe2ae3c3929c5cfdccfdbeeb5c3e8914336ddfd",
+      "sha256": "141ccaba73e22f366859b80ecb4a8f5982f5734ebb9668b052d2dc49194d3de8",
+      "bytes": 28438,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/recognize/rerank.py",
+      "git_object": "7d2bce3805864ef53a3a90631f01610e4b6e5795",
+      "sha256": "be7d00d3a23d4a4a82457fe153e50bc34381f9af7823ad4f70ce2616ed860028",
+      "bytes": 7739,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/recognize/temporal.py",
+      "git_object": "c702d2c4990fb90e9b197f044b8b57174f7164a9",
+      "sha256": "b4261898f501b5756dcdd371c8eff23c1ebc24d23746aeb9b5e808713981f7a6",
+      "bytes": 3599,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/recognize/webcam.py",
+      "git_object": "c3e33a279950a064a6e596789100ae83146a3997",
+      "sha256": "069737990245506011f4efcbe37e4106ecaa6d8bb544bb7be698192094bce4c9",
+      "bytes": 2789,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/reference/__init__.py",
+      "git_object": "7fbaab19d46305155891b5d83462337e9d34478e",
+      "sha256": "b87aea7c3ffa64d734009dcf96afe4b8c7e08252c73d00fcc4b2ae607ce354eb",
+      "bytes": 29,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/reference/images.py",
+      "git_object": "22fac48ac7548bad9e4f87e6c6335f029d27b95a",
+      "sha256": "952d0023f10bcf72bef3b476bb7fd4cfa8fc4a881d3d68d777c98a6318791a0e",
+      "bytes": 3195,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/reference/index.py",
+      "git_object": "2a3d96644ec0865a9547c58096bad0f36400d526",
+      "sha256": "6ecad1e1613c169838c46e34808690648be3d5995cae4f53b4c775ab1a128ad4",
+      "bytes": 11385,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/reference/store.py",
+      "git_object": "163cb49de5ebc53f7b111075435ea8ea9a4e15f4",
+      "sha256": "342a70a8a9e1f6bc03d09d4172f9cc3939c7a31884d2ddba5b49474aedb2e55e",
+      "bytes": 21833,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/reference/sync.py",
+      "git_object": "76a9f767c6909e547ba028fd69bf881ab7e08e80",
+      "sha256": "10df6e6724d1ed17f5c838b12cbd8640e2b2e871654e397096fe7afb68b1a6b9",
+      "bytes": 7834,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/reference/tcgdex.py",
+      "git_object": "85460b013f02a7409694a51c0c1747a2cac6cd29",
+      "sha256": "bb78d584624dd32795fa1d8bb5e5ce431332515597714624339a9eefa6897ce6",
+      "bytes": 8226,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/signals/__init__.py",
+      "git_object": "df811f170daf5c824af6491d1e554242cfa665e4",
+      "sha256": "07f30f7cd2b86677dda6a211ba3a3eee254ce6e4e192afecef53a22b1b4c1ee0",
+      "bytes": 27,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/signals/base.py",
+      "git_object": "a44dacb02143806ea38465f2b25b9772f6cb968f",
+      "sha256": "f583d7491e9b60c15ec2eb5c50aa2e6fa83ed88a0d4a1b0eb8ed9f9fa3eb76b3",
+      "bytes": 1433,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/signals/embedding.py",
+      "git_object": "fe8489f442f6c865e9ce2bc4a0364dd1fe7216a1",
+      "sha256": "f592ed6119c065d6495cb64d41d5f7040d1077531e5cc9d13762b1de72194229",
+      "bytes": 11056,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/signals/hashes.py",
+      "git_object": "0abfdf4991d43480a86ec5fa5075eda5f496449e",
+      "sha256": "6f558abf1de9201edacefc4afd37c3f47ac6296e3d11eee3f6ae6b294736a94e",
+      "bytes": 7409,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/signals/name.py",
+      "git_object": "f8cce15e1b4b7dd869bb8cd0f5d50d86d84c4bc1",
+      "sha256": "16751b14c6e65ddaa48c19dc1f6508c9c4ec15d884daf79990c61bd1b8bdeeb6",
+      "bytes": 7267,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/signals/ocr.py",
+      "git_object": "84fe38edde5024da22b185e3f3eac21acdf3befc",
+      "sha256": "d7aeeb0305218e2a4225bddcfa2bf9c018a08abf3f0674abf24d8eb5ab18eb4a",
+      "bytes": 6384,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/signals/symbol.py",
+      "git_object": "0c20be935a3d4406f16b825827ba63c19271d7cc",
+      "sha256": "6dfcd25a1497f3f3f8f8b5d3095e7684b31e174deab95bb282d9611dc699e81c",
+      "bytes": 2926,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/variants/__init__.py",
+      "git_object": "3afe2b597c6112bcefa938038cf20e3ff41a5dd9",
+      "sha256": "014fc5799d0c2bbde787ec541183ee0adb1c2c4c211a1356f04b2b76f7ca7911",
+      "bytes": 28,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/variants/assess.py",
+      "git_object": "079da428dd856e777b12678993700b98d97b6867",
+      "sha256": "59471e1628bbb3ad32ec7c8a79e1109cd33fb4cd0ab39393785421072f8e57bc",
+      "bytes": 1271,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/variants/features.py",
+      "git_object": "9b10423fd4a3a5e1552d5d651860b1a0650c3434",
+      "sha256": "9f1bc08f0c4989d39cff2d8bbc18c1342ab5587b0138199fa1eb395f67c9a032",
+      "bytes": 1936,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/variants/reverse_holo.py",
+      "git_object": "f4dbd6bcdb9dff7774b18a534b5cf3e8cac36130",
+      "sha256": "dff1cb729d05e3f45e90eaabb48fce6187a33f6648e292c77fa4411ccdcac9f7",
+      "bytes": 1646,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/variants/stamps.py",
+      "git_object": "5bf6e07b4806926de9bf5f085facf87bf06a864d",
+      "sha256": "24964df2cfd3b97c986632f50838be04f72bbf7acbe30df643c71bb652e00318",
+      "bytes": 1483,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/variants/wotc.py",
+      "git_object": "18c03017cb8ace4528b41eb0c9665cb6d450ad9d",
+      "sha256": "59ef2cd728d8c3583e5ca3ad454c2dd4e7ff6bcb0cf832c48ce9a12b296810bb",
+      "bytes": 2506,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/vision/__init__.py",
+      "git_object": "920385e04e6b2c557858e7fcc091caf7ea695945",
+      "sha256": "1cd3c1e895a67d15fe7cb9c5ca335cadda26820dfaa1742d21630b3f513d1b6c",
+      "bytes": 26,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/vision/detect.py",
+      "git_object": "ccf067bbd69dbcafa5012a6e340e572c874a73be",
+      "sha256": "377b0cf908b8f0cb5da9c49b77ba50b61e301ce6adedbe86bbbc507630c9a3d3",
+      "bytes": 4015,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/vision/geometry.py",
+      "git_object": "a1512094d642794713d01506633625db6cd12770",
+      "sha256": "f07ed6263f1f6ada6d60ead4521efd946bfec4f04f48bd134173c3fcf22454b0",
+      "bytes": 5265,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/vision/imaging.py",
+      "git_object": "8a7e286291c9b76d9a1290b06c8b956939aa0f16",
+      "sha256": "ad24acdde5666623128ffd10fc278dbedd52ec4696a392688c742bb02a0a5259",
+      "bytes": 2735,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/vision/rectify.py",
+      "git_object": "f8eb9935293953f0403d6bdcb83983b509cf7d95",
+      "sha256": "6add43ce9368af5d7f71677c7f48028d230fbcb7e183af15709bc4d4e369531d",
+      "bytes": 6062,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/vision/refine.py",
+      "git_object": "8821f342152b9ee375e33d3b3a67883fab83d37f",
+      "sha256": "8fcd28537db1e3caaca579f42b3fedf3bb5c8302ccc6814a60fed833f2e623b1",
+      "bytes": 5251,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "app/vision/regions.py",
+      "git_object": "598cbe14c9ab57709db09f0a136f82bef705e396",
+      "sha256": "2a014db6eb5453c06e588375589954e4eecd9a7f4fa5171ff1a6a255aa5b91db",
+      "bytes": 2907,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/components.json",
+      "git_object": "2ba7e8da7c65385d9a5bb40795dba72891151b0b",
+      "sha256": "db5efeb10b79661328bff0dd67c96eff23aff13228e24e1229874579e290ba04",
+      "bytes": 430,
+      "classification": "STRUCTURED_DATA_OR_CONFIG"
+    },
+    {
+      "path": "frontend/index.html",
+      "git_object": "115142acd83015c02ff77227570a7dd7e9acde5b",
+      "sha256": "1185a29620779804a8bc4a3841d7318f3ca545ac6c6c3d3f75a4a10cc0f1cfaf",
+      "bytes": 2081,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/scripts/generate-brand-assets.mjs",
+      "git_object": "71df09f92e17854fbfe64b24b17f4c74c04afeef",
+      "sha256": "e97297d1b6d3229c45b8031b87e4b12230ee97e6532885fab1673df768f744db",
+      "bytes": 17086,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/App.test.ts",
+      "git_object": "c445015c97e5775341f4a5324611a7825f91a7c4",
+      "sha256": "b5ae4ebd84499e40ec51f96278b57143afa796cee0e5dd10956a945754eeeac0",
+      "bytes": 9433,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/App.vue",
+      "git_object": "4d457217caa565b6dfa9dde3a5e4b6b77903e25f",
+      "sha256": "bb1f80637aeb28d192bd9adf59aa44ef6ca171539823f20f9d119e859ab7b040",
+      "bytes": 886,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/AppHeader.vue",
+      "git_object": "8a44b4938bcb6a80f0a7494e9310ba52134f712b",
+      "sha256": "5919c618c3f46c6088502efaf9495bb9b3b4a80cd19d65ac2baf42f7860720ef",
+      "bytes": 3536,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/BrandLogo.vue",
+      "git_object": "82a3b45e142b7b822234149f29fc08202c194a99",
+      "sha256": "42cde40dccb0ea6c0bbc504f8712a7b06c22548fb050ee17b60fb5468be53ef3",
+      "bytes": 1347,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/CardArt.vue",
+      "git_object": "66e40463ca79dbfef6dda544cb5874ff931d85e7",
+      "sha256": "496717b8bdb54ee82e54fad5d42627aaa2d67335b4fd10e4e87db9023fc2a4fa",
+      "bytes": 1065,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/collection/CollectionView.vue",
+      "git_object": "230a1a08bb89b0c55e05c1fa3faec521a532d499",
+      "sha256": "1628e1e6d414c407b27922633738144840fafe8b5e599998a79c1ba85ab6acb9",
+      "bytes": 5807,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/scan/MatchSheet.vue",
+      "git_object": "423c500dbb3be1b5a5ae8055b479fd1aba24362d",
+      "sha256": "b13716493bc96737eea86e8c20c7148aa7eef42dddbba2bdf1a95b2cfbf5cf4b",
+      "bytes": 5537,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/scan/ScanFrame.vue",
+      "git_object": "083028716d4a29dd10a084615fffa431474923a7",
+      "sha256": "61b335ce8c7a7255da55ce7928b4c2e97ed5d852854c4565f7d1e8e987c969b7",
+      "bytes": 1150,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/scan/ScanView.vue",
+      "git_object": "6cbd121a1fdd81de333c09165b354e48570fe31a",
+      "sha256": "9eb8d87018c6dbb11133548c8f6cbd6e486e2d762f2c0e2b641098608596d71d",
+      "bytes": 7652,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/scan/ShutterButton.vue",
+      "git_object": "7c0f0c9da558cde6725b655de4782138427f7e51",
+      "sha256": "e5b9283fa8f7e07ffd49de590925d78e6f71c7ca91a2e332fab99625f6cd351f",
+      "bytes": 1077,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/button/Button.vue",
+      "git_object": "ca8a8c3e54f23d682891b6a757c82b48e7861f32",
+      "sha256": "71624c30869211d60a791c5a7f0b30f10f60f69a8c83fb77dd920ecb7ae4c8c0",
+      "bytes": 730,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/button/index.ts",
+      "git_object": "7980ed829f80339749107405284e06a0e03e55c0",
+      "sha256": "09c25bb0d2f3b7625805aec72453221615504af8faaf7cce9a30981c6bc7a1d2",
+      "bytes": 2173,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/dropdown-menu/DropdownMenu.vue",
+      "git_object": "e3852f30a2af9b03b80fe1429c026f68f2f79023",
+      "sha256": "43773d932c5cc77c04071ed4fec9a5c6a562f5e1f15cd6ded4240eeb8f86222b",
+      "bytes": 516,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/dropdown-menu/DropdownMenuCheckboxItem.vue",
+      "git_object": "1a44d93a26ef1d35f4e0a9c7c30d1faf7da2cd0f",
+      "sha256": "975b13dbd9046bce23aa657dfc932af29adc2604b7652781c15913cd329211e4",
+      "bytes": 1485,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/dropdown-menu/DropdownMenuContent.vue",
+      "git_object": "938cd7095f91aaf07e440cc314f33bd92b021cf4",
+      "sha256": "bfccc5a4e935c037ea03736c89a03f90b83ffb7001eec2d57dbd1de735b0f010",
+      "bytes": 1659,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/dropdown-menu/DropdownMenuGroup.vue",
+      "git_object": "d22b02475fba948500c027082e4e6f43e97e8362",
+      "sha256": "2afe28da865a2cb8bb05a46163489e54de8b50eec192e94ca7a817a68230e476",
+      "bytes": 318,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/dropdown-menu/DropdownMenuItem.vue",
+      "git_object": "d00d1367a5c5ca11be77930d8978647ced291a3a",
+      "sha256": "eadcb5728c277d441b2c604025fb1cf04e750317f3adafa44caa14f78bad97f0",
+      "bytes": 1526,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/dropdown-menu/DropdownMenuLabel.vue",
+      "git_object": "a866300675d22cf147c7034797eccc04e7170f23",
+      "sha256": "7aaf0adb5f01c720f1ac26f27a2091954c0d4d4819946de37e6137fa98e0cd45",
+      "bytes": 781,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/dropdown-menu/DropdownMenuRadioGroup.vue",
+      "git_object": "eb8f848e8d198698ea5489b091fc45ba0bb9e4b1",
+      "sha256": "cf7518381c9437e4104ff22fdaf09ccdde0cb07247855da9836e592a3269c2b5",
+      "bytes": 533,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/dropdown-menu/DropdownMenuRadioItem.vue",
+      "git_object": "788df940a2be558f4afca125ae6cd26d0047419d",
+      "sha256": "bf8841119cb27fc9d7d398c4dea0854d46bc22643bd791c735f20b4cd3ea59a7",
+      "bytes": 1477,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/dropdown-menu/DropdownMenuSeparator.vue",
+      "git_object": "6128e18b0879311639f1b817a8e649067887ce4c",
+      "sha256": "6ebc077b2a87756671b9eb8051f9d44169e6dbacea06a82cfde8eb4918416c39",
+      "bytes": 597,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/dropdown-menu/DropdownMenuShortcut.vue",
+      "git_object": "4c3a78c47ebab8eb099e12ae5c86eb167809db1a",
+      "sha256": "5876a9e0fcab004a66b6f48da2055dad4ea25ea0eed1539d18e8482d029a5ff3",
+      "bytes": 369,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/dropdown-menu/DropdownMenuSub.vue",
+      "git_object": "fba0ca599e9b577c756a3a346e2f8583c9db8c31",
+      "sha256": "c97e5db5c943936a2ad118257d19090c5beeddb8749e750f479a76a32bc1b32e",
+      "bytes": 513,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/dropdown-menu/DropdownMenuSubContent.vue",
+      "git_object": "2b891992f568b4c118cd22eec01ad03f3d523e8e",
+      "sha256": "6a9c9b475c9f0844a6b8eb89edcff8422e5a439e0048295003751a61279c5545",
+      "bytes": 1356,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/dropdown-menu/DropdownMenuSubTrigger.vue",
+      "git_object": "f636c3e9f08ab8837a48789a492dbdbec12f0724",
+      "sha256": "0cbdd5dfc4f0897a837f3d80c2ea145de194862f0a33d8c81564acc817f486ef",
+      "bytes": 1506,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/dropdown-menu/DropdownMenuTrigger.vue",
+      "git_object": "53b4bd91660b5023747543c5bf32e4e877da95d2",
+      "sha256": "28c64b64fad0c89403d288a801bf8304ac33a283e4b2c8f434e26614e002d181",
+      "bytes": 415,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/dropdown-menu/index.ts",
+      "git_object": "9e57848a27c6ab951f2750e4d60c29978ec3f309",
+      "sha256": "bc31c0da4040c1d4026d204198b304d54ab28a8d0ae62cf7618f5159f7cbc898",
+      "bytes": 1113,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/empty/Empty.vue",
+      "git_object": "a8e06a221b5d6055be9cf2193f5d35b34e8c9f05",
+      "sha256": "4dda3b732f3b8d440dcd6117984408f76d3b1cf07b146554429ac5dee48aec8a",
+      "bytes": 446,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/empty/EmptyContent.vue",
+      "git_object": "c22d4d1cc81375c3e3a71f4c0a4004cbc12e1669",
+      "sha256": "a291057a88437868e67fa15d2b2a94c235d966ac115bf175663e9ddd3fd4670d",
+      "bytes": 407,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/empty/EmptyDescription.vue",
+      "git_object": "22c560792c640a307fc5faa592bf941c9cedf2b3",
+      "sha256": "e486baf17efb59e85c8d6ce7c9071a49d1f4065b44a8af04d09b84ab6ead4e40",
+      "bytes": 433,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/empty/EmptyHeader.vue",
+      "git_object": "7ce4807e9de3a63185fe8ab95c67bcabf4f5c202",
+      "sha256": "4f4b6bf856be1769f56b1fae002ec4aafbc82a64b096e3bbea6d0e6a7262229d",
+      "bytes": 357,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/empty/EmptyMedia.vue",
+      "git_object": "e960090bf26f71e3e6b31e9f9882c3d6df7216c4",
+      "sha256": "fc175bbae9684bc11cd82b42347e1b51addaa512d7cecf6a3fc1d582db6cc463",
+      "bytes": 475,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/empty/EmptyTitle.vue",
+      "git_object": "bf4e10a5f1d6ebaa346bf41264861a5c94d4ee3f",
+      "sha256": "c3607b04ad868f28df3170ebf01e60d9c7e379185423b642acdc87f78eb2c150",
+      "bytes": 325,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/empty/index.ts",
+      "git_object": "debe4694c89514a7ce4e710a8ef0c7921b86fad3",
+      "sha256": "17c372a5d411effb061647431962ada41d6557650fe8d2190867e300f7bb9fae",
+      "bytes": 971,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/input/Input.vue",
+      "git_object": "32c5095fb15c0126baca8baf5500b5e977a59893",
+      "sha256": "44fe1656f0ccaaa2b1615786ca02613844348de6cf9c9f67e5318f1990ddcd75",
+      "bytes": 1359,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/input/index.ts",
+      "git_object": "110f0460ea2668450134aa8b137c963ce0effce8",
+      "sha256": "dec84e8e1cd5e152ae456e00a217b167ec403c0eccaead46b755c2c6afda5712",
+      "bytes": 48,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/item/Item.vue",
+      "git_object": "baee0bf97a390448e6e49ce2028046b6b97d306e",
+      "sha256": "1d82cc1619848866b8ef373552ed45451cce02c16fe345c51185d23edb6f6303",
+      "bytes": 721,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/item/ItemActions.vue",
+      "git_object": "6753b7b463f626693ec1117172e48d56ed45d7fe",
+      "sha256": "cbe502af0d874430782c180d9fcf299aae56c503efb9d0a5f31f779b78a811d6",
+      "bytes": 315,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/item/ItemContent.vue",
+      "git_object": "78428d29482c3215d1c842fab0075537934d02f4",
+      "sha256": "b34d00adc8f7bc3483c2fe31da280aa1248cb3a689bb21811d122aa88a5f4641",
+      "bytes": 394,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/item/ItemDescription.vue",
+      "git_object": "b86160dbbf7d3f26e1e172f4c1030aeccebe5d40",
+      "sha256": "3e4e5c344e263509e92fa99063ce96288f71c60fbb2dbb411937b61430aac495",
+      "bytes": 488,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/item/ItemFooter.vue",
+      "git_object": "e5ebba4d0fb452d210b157be4f356897330a5995",
+      "sha256": "585aa71b6c39b1de77f51059a1ce9fe16b97e648606f312fb7273319bd29fc67",
+      "bytes": 353,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/item/ItemGroup.vue",
+      "git_object": "020ba01f8c069f634be205709ca435fc067401fd",
+      "sha256": "4f44f4e6dd455d5f0bfa326234639ce9bb9748ec60ff2132fad8fb2112658b82",
+      "bytes": 336,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/item/ItemHeader.vue",
+      "git_object": "ce9340257ebbdd6d09bff075dd5c708d8f59784c",
+      "sha256": "a2b4e7a06fbbef32fb9f6a8cb892c5eafaedb03bc788caea506fedeca6249ba4",
+      "bytes": 353,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/item/ItemMedia.vue",
+      "git_object": "835606db2c901abb213b08261758fecd7cd42525",
+      "sha256": "7fd7554a8b7f959180a66fb8ba514b02c4dbe935e60653018a5e6819b582562d",
+      "bytes": 477,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/item/ItemSeparator.vue",
+      "git_object": "3d2d3ab8f084d17f8ddd8c2b450809799fcf3578",
+      "sha256": "ff7ffe7229f1c5c8a95b006115f93514aab0df06e87628653fb41d66fcfdf9b7",
+      "bytes": 432,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/item/ItemTitle.vue",
+      "git_object": "5195b905869569b1559f957d74712b5a8da1a384",
+      "sha256": "a7ea3eff6040fc8c2f146a884df81c95b453f4c94e103dfbfe43f9c5b9461ab7",
+      "bytes": 389,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/item/index.ts",
+      "git_object": "6cb03f1acb3c67ad4a92cf5f6da28066d53ea7f8",
+      "sha256": "c91a66199934216d2233de867560b6450757a949f863294381307e8b27447937",
+      "bytes": 2021,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/separator/Separator.vue",
+      "git_object": "0ac978618dc17a4b9d539ef7d1afb5d4b3409f2e",
+      "sha256": "0ee9fd9ffb3dce1ed2d4bd667b77f0403f1c04710f28aafdaa76c05779c54ee3",
+      "bytes": 775,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/separator/index.ts",
+      "git_object": "aae7f1a62243f5c99b2fa188bc3fed000547aad6",
+      "sha256": "2c78890627e0fcbd03be022a6d468e000a8c0c72fde0c9422a3c1358ae7f941c",
+      "bytes": 56,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/sheet/Sheet.vue",
+      "git_object": "ecdbffe0c561eea93e63263bfd765e363a84638d",
+      "sha256": "fe5991c7247423006a0f71efd0eaa3b078680205171b0842c5aa7f13d1e6bb05",
+      "bytes": 451,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/sheet/SheetClose.vue",
+      "git_object": "cc1574196e050f67af2502ece74c2c007614f416",
+      "sha256": "0526a4c0ae29bd676b78222c83806f9a51b73a33c1bab1003b5f53cee749ba1c",
+      "bytes": 280,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/sheet/SheetContent.vue",
+      "git_object": "503f3b1ea7fccc6634ba184d37a764e65f7dcaf0",
+      "sha256": "1376279514e51a32c79700c8081541fc6dd388965a1a14448865127199bfa1ae",
+      "bytes": 2733,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/sheet/SheetDescription.vue",
+      "git_object": "18373bc85d6d562331f5ed3cdfa3cf950c94db53",
+      "sha256": "cb0c5ad2d46dbeb025f7dd261341708557529f315d4fea9219f3eaaaa56b38fd",
+      "bytes": 607,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/sheet/SheetFooter.vue",
+      "git_object": "0825fdc6840fd582a0c674b4578ac9d59155f958",
+      "sha256": "c1ea1f3a5d8b137c9e3666eb1f0f6ef662e15a78710080fcbba2f0d1e03fc6e1",
+      "bytes": 320,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/sheet/SheetHeader.vue",
+      "git_object": "d28c1fe4b82ffb1418c37631df15dbd3bb438377",
+      "sha256": "1faf4cac0825797acaac2b8bb0115614a61d4076e5ada37921c6503755b8e12a",
+      "bytes": 314,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/sheet/SheetOverlay.vue",
+      "git_object": "9a2bd350a730f08ece870d49d44e3b48c3b6adb5",
+      "sha256": "ca73b8473e571c46ae4b6137fe367bb52b89dddcc0dbde3fa35eba5de38d78b1",
+      "bytes": 830,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/sheet/SheetTitle.vue",
+      "git_object": "ddc40cd3fa6b19108ab594d06650e2a1602f0ffc",
+      "sha256": "63df42ca868d83438849515acb1eeed1551149ba4300da5a054d5832c2c18fe6",
+      "bytes": 571,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/sheet/SheetTrigger.vue",
+      "git_object": "a57258ef7227260e572c8ef8f5d040e0c7a0f879",
+      "sha256": "d75d426871db99a82b99231cbefc23996b36840cc45441e53475f1614e0cf05f",
+      "bytes": 292,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/ui/sheet/index.ts",
+      "git_object": "b94a071f22f39cefd08961748d066eea15cfc0ad",
+      "sha256": "17fcdf56719bfb26d99c0d8f964d7785686b4493ee78ba8670fc404b9f868046",
+      "bytes": 478,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/components/upload/UploadView.vue",
+      "git_object": "00748d46b2dfe85cee8b5c3e64d9b5583c601ae1",
+      "sha256": "50fd9e996a7c3d2f0aa100f07c76e6217cd5aee7cfe92470566b89f43d42e205",
+      "bytes": 3526,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/composables/useAutoCapture.test.ts",
+      "git_object": "26e279e12f5e4ca485f7fb0d259391aaebdcb00f",
+      "sha256": "f12834c1dfe4b0079b759163a3135cf49293dd05ed6227ee4d779f8899513823",
+      "bytes": 3984,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/composables/useAutoCapture.ts",
+      "git_object": "ebf4f74e7b3cef4450e3ca92ce04e94f8438c4fb",
+      "sha256": "4a67f7bb119e97830ff423f1801482cb687da535e87e7885d1c310c801df4fbc",
+      "bytes": 5939,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/composables/useCamera.ts",
+      "git_object": "b8d1a8e2346c3b18dd7064a200c766a36daf7b01",
+      "sha256": "c7dd164271c3abfa30073b0e516f0813005dddbdd8d02ceb20e56e995209690c",
+      "bytes": 2085,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/composables/useCollection.test.ts",
+      "git_object": "1fd60fcd7b8da303638e935ab7594f3815f90f60",
+      "sha256": "8825e8598b6cbf539c61502556b77b0727a4961f3208efebf1cc70aac74e57dd",
+      "bytes": 2999,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/composables/useCollection.ts",
+      "git_object": "45d300c8ca5fe2b961660bd09a32054473265058",
+      "sha256": "335613c4111d64b717483b67ae09748885d555f7065b7760a2b6ba4e59ab2fc6",
+      "bytes": 3819,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/composables/useScanSession.test.ts",
+      "git_object": "23bff831abe9e724209966dd67870ea3a6a3a61f",
+      "sha256": "a1b57898c1e1400f99326a6a3ffe23428b9dfb23d22cbd71389d50f041b9a638",
+      "bytes": 6987,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/composables/useScanSession.ts",
+      "git_object": "520002a431504e512b89e411f9abfcff5c660f31",
+      "sha256": "b5e62ca06c17c200e3e7478bce115ab9fcebf462174c912253f4eaf6f2fc4daa",
+      "bytes": 6456,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/composables/useView.ts",
+      "git_object": "1757b52747a2ff7e53cb5f36cf2453e6a621761c",
+      "sha256": "a43b9e13f47a3082318a72f68b24ed7e7d85d8e12156bde289f2c3c93d332d03",
+      "bytes": 914,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/index.css",
+      "git_object": "1a212fc0ca249a6421fce87b01ed6bc6c28a172c",
+      "sha256": "38c1911d0f24e609e8be576e0890b9edd9003201af2fa96102374d7ebe0c4d9b",
+      "bytes": 4340,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/lib/api.ts",
+      "git_object": "86a96e75ba1b9bc9fa4a546745e508db98d94557",
+      "sha256": "2c1e3c59a8f1102c76c6f8330e70ee37086fa2edc7990bde53d8e10f172ab77a",
+      "bytes": 4628,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/lib/capture.ts",
+      "git_object": "f2a756a398fa7dc3c35e171a01c4c7a0473ec583",
+      "sha256": "408cc35ed2082e62a1a0e92ae2fcdd3d353baca3a7d6e15f801a68b13268310a",
+      "bytes": 1589,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/lib/collection.ts",
+      "git_object": "4142b45ef6408f8f33811c61f6de037e589a3692",
+      "sha256": "48c7038db4fcc1fc5a5d7372131e4b82919f2d1ac2e6823c13d34b9036f1c870",
+      "bytes": 2409,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/lib/copy.test.ts",
+      "git_object": "16262ee07d156aa9c76ff0d297315d631293ed7f",
+      "sha256": "aafa50af4c8f248ae10ba57b235fbb238a214328cd95a6d9711ecc0dbb0a4685",
+      "bytes": 2624,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/lib/copy.ts",
+      "git_object": "ce13017d8f61f9268bc9d426583e63f2bf95926d",
+      "sha256": "2e517e32be908c4dfce5ef13847394f4f6d8fa1a8498a088a9713818a913d42f",
+      "bytes": 1721,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/lib/exporters.test.ts",
+      "git_object": "b015874451d61f8f5604331c1b3da0be6d2e1431",
+      "sha256": "66533c8002f2396588bb04e254a00b7de1a408508ea1b51807f36cd60712c50f",
+      "bytes": 2060,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/lib/exporters.ts",
+      "git_object": "10e0436d98b58fe8b6c09b0ccd18c573699de05d",
+      "sha256": "b5a2e7498aa29ee1d7568191a6aec889626573d1c4bb9dc8ce61de93e56f2b63",
+      "bytes": 5035,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/lib/haptics.ts",
+      "git_object": "dfbe1427095adb3d8f8b30fd5b4877ee378678fd",
+      "sha256": "668f454812b228924b306e7e2e7648e09d7035208d9c76c37920b55071a9a042",
+      "bytes": 193,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/lib/image.ts",
+      "git_object": "fea90e2074edd4071143bef8033b4250fc95ca92",
+      "sha256": "18de38e37a59a7fad009d9c0e5aaff6aea2c4fee7f3ec37a17840c9035a8a53f",
+      "bytes": 3646,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/lib/quality.test.ts",
+      "git_object": "58b3d40f83666fe17cd5f1c1ed41992789766538",
+      "sha256": "de06fa015731e949f1198bf4b9f8d74691131ee6cb6c25baa53807496f259d0f",
+      "bytes": 2179,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/lib/quality.ts",
+      "git_object": "bc298328a8da6fc77f96506bde598fc1e8f56cca",
+      "sha256": "b1be80c01a09b2917ba39d68c1e6644b3e88bb88cd49be698b5b999b439d35d3",
+      "bytes": 6955,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/main.ts",
+      "git_object": "2557910aee106f166aa6d12beee3ec2c6394dbcc",
+      "sha256": "f24dfe7fd461a7fe909959ae325afad226ad111c9ea4790bab674c3bb582ba1e",
+      "bytes": 341,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/src/vite-env.d.ts",
+      "git_object": "c31244a9f1cbea3621191972480852d44e191124",
+      "sha256": "0568536106b8adc01634c8e3ad62233e2f332df975ce33758f31a5ccc3c44484",
+      "bytes": 297,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/tsconfig.app.json",
+      "git_object": "3d6368cd4ef1072da0d7f3a76412e11b7f3950ee",
+      "sha256": "fac3f7b05090be7559bc959acd97a50c2e78ca07449b3231b3bc9769c4e8e8dd",
+      "bytes": 599,
+      "classification": "STRUCTURED_DATA_OR_CONFIG"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "git_object": "2b78387c740eba2c027dcaea9c6e0e575a618261",
+      "sha256": "3727519fb7bc2436eea9fa91a34e05e77e89036122e1e84b9b72bb0040055c81",
+      "bytes": 201,
+      "classification": "STRUCTURED_DATA_OR_CONFIG"
+    },
+    {
+      "path": "frontend/tsconfig.node.json",
+      "git_object": "2c52a80ec366eba7243d037cf32be6ede96bdf5f",
+      "sha256": "9b4f21f7b0ae7ee1fe987ccfb52a1d7c6f699859510cea9c45ea3ec1b9bda60c",
+      "bytes": 379,
+      "classification": "STRUCTURED_DATA_OR_CONFIG"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "git_object": "20e0d3dc15df0ce356dc9e9e6e92899a4f441c13",
+      "sha256": "c611b5851fe92c0f7212cd24b57d3aa443900cbac8712a59fc2d7e9c57decb72",
+      "bytes": 3710,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "frontend/vitest.config.ts",
+      "git_object": "f4c31b2705288b6031e96f0d7e4b1032da2b1b97",
+      "sha256": "06df717519dc8da412f28770896a15b89d44b0963ba0beb5a9789f539e8179f1",
+      "bytes": 724,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "main.py",
+      "git_object": "b06b864bed144752f674ff238938cfb6b5973bfb",
+      "sha256": "03f625bf362f7b233578f258babc592709e2873768c6d849f89175b3f971c5c8",
+      "bytes": 664,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "openwiki/.last-update.json",
+      "git_object": "0f4abd095e2b21d230ed4e285dbda12b3aabf823",
+      "sha256": "0ec4bc9fcaddd28e6d63163cdab1eeba9cd65a89a0dab664b54d9592493c1020",
+      "bytes": 232,
+      "classification": "STRUCTURED_DATA_OR_CONFIG"
+    },
+    {
+      "path": "scripts/acquire_photos.py",
+      "git_object": "e2f6ee943369fbafe9d8818cd714698a0ab53554",
+      "sha256": "eccd29d2bab592e4125aa62a62cb8d0784a9fb98deb5f41d66017986b5ebafe4",
+      "bytes": 62831,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "scripts/annotate_photos.py",
+      "git_object": "14bf968ed388bdcc704a323e73f22e9057b76e3b",
+      "sha256": "e1a6c6177bebfe890117af84614747f2db53f8a6e63714c9f649dbd73488f4d5",
+      "bytes": 43745,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "scripts/bakeoff.py",
+      "git_object": "fb32c01f5572efdb384024f945d6b08ab7517788",
+      "sha256": "f3e03ff1a8b66b82b38841c68d1f73005a349940a10f85fc32f98a8aa80297dc",
+      "bytes": 6870,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "scripts/claude-headroom.ps1",
+      "git_object": "89048d870a84634c7ab7bc852bf48a834a9ed5a1",
+      "sha256": "e18ce3a0945a7767fe0979826b3e8912672ee15d07e260858e62db13f625150c",
+      "bytes": 961,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "scripts/claude-headroom.sh",
+      "git_object": "06054b1f5904728e9de17934155fabd1b718f595",
+      "sha256": "d02292c0d1550485e0e5e2b0dbeb9272a09abb6234a4fedb378f4fd52ebe8636",
+      "bytes": 872,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "scripts/export_embedder.py",
+      "git_object": "0621028e69bca2b0ff97b35bd360b427e147c63b",
+      "sha256": "cb3a22ada80205b4754046fa2ff37fefbd8a8c0ed85c65d690aea9d5fd1e3025",
+      "bytes": 3747,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "scripts/fresh-start.ps1",
+      "git_object": "7b6f9372c4cf5778275d27ce46d6b15245e11892",
+      "sha256": "ab4e80304ad686229b78ac7ab499f7d269cc447ecde5012df36ed06705f0a707",
+      "bytes": 2142,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "scripts/fresh-start.sh",
+      "git_object": "7224dbd4b4fbb585e0317eb691d08a5b3deaecef",
+      "sha256": "88b6b4c19feeb4266f307201f7af95a3e48fe95348e13cf0a2db230ffeeacb08",
+      "bytes": 1943,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "scripts/make_synthetic_eval.py",
+      "git_object": "c48d2cb812ce0227acad7bb32f85f1a29a82a79a",
+      "sha256": "fdaf5aedcab244d0c961963f4482c20684ad6d212675e9c0614fa3face3bdf08",
+      "bytes": 6998,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/__init__.py",
+      "git_object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/conftest.py",
+      "git_object": "e43ec7fcea3dac97c8ff12f2d05882d5d796c400",
+      "sha256": "b67c58121098f22b9db5aa604acf33fa701254e9a2052b4233897fc94c2efca7",
+      "bytes": 273,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_api.py",
+      "git_object": "ea236e9f54f540bca075c4fc46d896e190af8e61",
+      "sha256": "2c98757d9340ba478dd0879b811e73c489a174d05bdd323fadf07558785fd42e",
+      "bytes": 8223,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_config.py",
+      "git_object": "00f8274636596769f84e424c15e76c45de27400e",
+      "sha256": "762c5bcc674594115b4fb40cf6f8d574de32a114b88043c61c8ae075767f0099",
+      "bytes": 2219,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_detect.py",
+      "git_object": "ba0532c5e9de57892d6f85a94407410046afcd0a",
+      "sha256": "050e102837a694317c795fa2bb2a60b1b3ba9cc69e33e9f9a3fe3a0b0d91652c",
+      "bytes": 5264,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_embedding.py",
+      "git_object": "4189f2feb0b79a75efa867c0b3bfe2d7ac688dfa",
+      "sha256": "7f45c3ec81eb9d8909aafc06fb386484a884a461833cd367e435eadcc9346206",
+      "bytes": 2980,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_fusion.py",
+      "git_object": "4e26ebf3ec2f2ca911cc884f011d0062da066220",
+      "sha256": "add00fa216a736fe7a0d52d3b4b16f35f255a7cd51591f3b820875014ff0057c",
+      "bytes": 5041,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_geometry.py",
+      "git_object": "bd31e1fe6197319df6e48f063c1f6230bff4f097",
+      "sha256": "5f9acf6e57b172ef3410937755bf31f9523e1f7f9d7fe9bdfd95814e211fca5f",
+      "bytes": 3399,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_hashes.py",
+      "git_object": "4cecd3c289b45702faa09d0fa93bd71e33dee1a7",
+      "sha256": "7b1931895225aeecc27fe7d6b3c6a125da25af06410424c231d09ca3dd545936",
+      "bytes": 1833,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_imaging.py",
+      "git_object": "411189383a921be65b4e3e6430d4cdfbbfe51903",
+      "sha256": "9db3f0545de479a4f1b35522433d5a7f745b885cc4cb776b140ef153fd0487cc",
+      "bytes": 699,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_index.py",
+      "git_object": "0732701147e73ea5b7d40b9988ccdad9d57bc934",
+      "sha256": "f6ad407d24f576885399140b2e05891fe0852b4f1d1b06ae18333d72c585c9b8",
+      "bytes": 3840,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_models.py",
+      "git_object": "15b5f6e685533f43db8679622553c0ad98299a3c",
+      "sha256": "c96541e171b63c96b44f056ba7b53fb8eda341dd257fa9e5202b9d71de7880b2",
+      "bytes": 1944,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_name.py",
+      "git_object": "0974572cecab7861f0d5a0fdab9c1018ef0b6b3e",
+      "sha256": "697d2f6ed5c28d86cd910ac4a5e7f8053a8d82a2e42f8bbdbc2ce110cec05c47",
+      "bytes": 3286,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_ocr_parse.py",
+      "git_object": "83d829dab7c837fc977606bb4fe3295321e30a0f",
+      "sha256": "344ab75c113e773309a89bcff402a98d9cb713f17682b0a0292ae9aea9917958",
+      "bytes": 2364,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_photo_annotate.py",
+      "git_object": "88c1472f91e51bb6dc6f262bcd8f2c4dbdde9113",
+      "sha256": "754f69ba9b3b2df0030880803382024cf99c0597789213da9ff57e119a157e74",
+      "bytes": 10705,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_pipeline.py",
+      "git_object": "4b20312d1d6af7cb88933aa6808661bdfb0e034a",
+      "sha256": "e26b3160f7742b2e5ce6a0c009f390f9ea7555419de837d6c1d65a29724faf4a",
+      "bytes": 13920,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_regions.py",
+      "git_object": "d251a48418c9b7663deedb00f28a4605c3420050",
+      "sha256": "b79ce5b4a2065f86af9c83f941610a4acf6fd320486658c813beda973e97086e",
+      "bytes": 881,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_rerank.py",
+      "git_object": "13a630e627785e145289c765872ffdb0b3f0e51b",
+      "sha256": "f5156f2782ee2b79c3b897c311dcd3aaa7e2f73becd87ff2413875cdc00f867c",
+      "bytes": 5938,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_static.py",
+      "git_object": "a2b5268473b0d73270cec3f913524c43da4d5b9a",
+      "sha256": "5813e1020c4c60140b0eb90ea6254633649bb82337c46dfbc17b907728909dd6",
+      "bytes": 2681,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_store.py",
+      "git_object": "524c49929129ab979e423197423f483e747c2e19",
+      "sha256": "189ee29e4c6a5dacccc112b12069a7e1e33b0e3b8d4d4e8fbd94ab6ed22f1cdd",
+      "bytes": 7590,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_sync.py",
+      "git_object": "15e756c105d86e64895748b5dca00de55fafb57e",
+      "sha256": "01868a5939518587b9f836857d620038593dd7f4dfcf9dca80eea9d7220a0d3c",
+      "bytes": 3133,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_temporal.py",
+      "git_object": "ce16572ae3a596bc5b3677d151b34833eedae47c",
+      "sha256": "e9cca0c6d245913bba8c03d3325318994fbeca335cc01fce186efe45102b5912",
+      "bytes": 2002,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "tests/test_variants.py",
+      "git_object": "0a681da520798ab600f55facf1800e2361ea78c9",
+      "sha256": "f283f4a6bafabcc7abc9422c682e355ed73916ea6e86a6efe05eb125b1d35179",
+      "bytes": 3180,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "todo.txt",
+      "git_object": "d0eb8ae1df782d77aa37287f016728bc0d61139a",
+      "sha256": "8c2e46131d100adc080a237aa96ee5f0a46ce3e310117ea7d2feb56da5bd7b3a",
+      "bytes": 3324,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "training/__init__.py",
+      "git_object": "76a49cb57fe2ea2fcefc76473be46a264c83ecb0",
+      "sha256": "b5885b06872541c8fe896d4fd50eb044449081363ce25a023d92d219920aab24",
+      "bytes": 68,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "training/augment.py",
+      "git_object": "85cd93990b0b39b9aed5993423405e8f970fc654",
+      "sha256": "a8c4f25e9c9315d4830642935e602cd6bfb62b3aaa3a471da4ee9cac135fe771",
+      "bytes": 17942,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "training/backbones.py",
+      "git_object": "ce8d0357329edb267730e1f2681be219d5f98059",
+      "sha256": "993e937d96675e3a0cf4f7efe0098e56eb067b20dbf0ace9b8e9bb547ebaf9bd",
+      "bytes": 3035,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "training/cache.py",
+      "git_object": "7545fcdd39219a9200776d8e998cad5501020419",
+      "sha256": "88a389db1c5312e68bc4fc0f123948cf084cb698446fa98c9fbc14423409b632",
+      "bytes": 3616,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "training/config.py",
+      "git_object": "61548062919f4fa19548a118a8353785c0740619",
+      "sha256": "00c5d439faf5b6a582717df57e8d75d3782d92a76ecab56f8c4e4dff5d6578f3",
+      "bytes": 8619,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "training/dataset.py",
+      "git_object": "07571c6579c0cb4f65c697b7134fa0becc1d6516",
+      "sha256": "aaf856db8ac2d4d8b17544d6149b01f661c3a82467d7b2438e156997178ec395",
+      "bytes": 2827,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "training/deploy.sh",
+      "git_object": "ce26aa9e6527baab2b1f72ac2526acf0750c1723",
+      "sha256": "8b9cb4fa10fc8095cc7d965c0b0a350689b62b1f6ec09520ef500e034aba81f8",
+      "bytes": 1492,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "training/evaluate.py",
+      "git_object": "c927d9d58c778605ec8585f382e2cd3102a4fcd3",
+      "sha256": "ae9474733ed4f9a3032fbd86ef2ea64a6feeebabf11cf8c87b939141ac66c51f",
+      "bytes": 7827,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "training/export_onnx.py",
+      "git_object": "a78f8ee362de17450313f66ce996309e43ad2e00",
+      "sha256": "a2d410d09163a21e62e61414d331c0cd5d19edbc861ba7a4ab419df21cc76d30",
+      "bytes": 6453,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "training/fetch_data.py",
+      "git_object": "8773b7ef3948bbc8ab330764ad04a061469034b9",
+      "sha256": "a0774a7a546dc9114d79595e5dd3ae82f23ef48c78c260fa1018c0b174ecdc7d",
+      "bytes": 7431,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "training/model.py",
+      "git_object": "ab1461b21405a9e6876124a3d62fcce8c1c8ac11",
+      "sha256": "b65ea0ed27e02bf7e37ca881cdeced2af8cb4b3dd9e6c2c6cac76d351ad2c64c",
+      "bytes": 6807,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "training/smoke_test.py",
+      "git_object": "acb5496ad94a04d919fc64362a6a8dc14ccd6bdf",
+      "sha256": "b07347efedadb0d875cac7b59281317afcbef19f78312afd33adbd5dc85eb538",
+      "bytes": 5555,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    },
+    {
+      "path": "training/train.py",
+      "git_object": "3098c8c2c5754b7705ba9015092a1730a7648673",
+      "sha256": "9ab2ed8cacd6cd8ab49d5577a5234154ec9c1aac14aed4f8a29852e730ceb795",
+      "bytes": 12535,
+      "classification": "SOURCE_OR_CONFIGURATION"
+    }
+  ],
+  "errors": [],
+  "commit": "a780a2f6996f7fcc0093f5b3f743c856415ef6c4",
+  "tree": "c0f35f694e5a7a6e924ac07c84a8a0ef8b00d335",
+  "branch": "main",
+  "partial_clone": true,
+  "clone_filter": "blob:none",
+  "history_depth": 1,
+  "tree_entries": 307,
+  "license_review": "FILES_RECOVERED_REVIEW_REQUIRED",
+  "dependency_review": "MANIFESTS_RECOVERED_REVIEW_REQUIRED",
+  "integration_authority": "HOLD",
+  "source_execution": "NOT_EXECUTED"
+}

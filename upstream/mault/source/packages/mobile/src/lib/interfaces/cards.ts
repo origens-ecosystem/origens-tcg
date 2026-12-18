@@ -1,0 +1,417 @@
+import type { ReactNode } from "react";
+import type { ImageProps } from "expo-image";
+import type { CARD_DETAIL_MENU_SHEETS } from "@/lib/constants/cards";
+import type { IconName } from "@/lib/interfaces/ui";
+import type {
+  CardCondition,
+  CardTag,
+  CollectionCardPosition,
+  ExportAdapter,
+  OcrOverlayRegion,
+  PlayingCard,
+  PlayingCardWithDistance,
+  PriceSource,
+  ReviewAutoCheckOutcome,
+  ReviewGridAttributes,
+  ReviewGridCard,
+  ScanImageSide,
+  ScanDraftFormValues,
+  ScannedCard,
+} from "@magic-vault/shared";
+
+export type ReviewLayout = "grid" | "single";
+
+export interface ReviewGridData {
+  cards: ReviewGridCard[];
+  total: number;
+}
+
+export interface ReviewGridTileProps {
+  card: ReviewGridCard;
+  attributes: ReviewGridAttributes;
+  onAccept: () => void;
+  onCorrect: () => void;
+  onPickAttribute: (field: ReviewGridAttributeField) => void;
+  languageError?: string | null;
+  autoCheckOutcome?: ReviewAutoCheckOutcome;
+  isAutoChecking?: boolean;
+  areEditionsEnabled: boolean;
+}
+
+export interface ReviewAutoCheckOptions {
+  cards: ReviewGridCard[];
+  hiddenScanIds: ReadonlySet<string>;
+  remainingTotal: number;
+  loadReviewCardPage?: (page: number) => Promise<ReviewGridCard[]>;
+  onConfirmed: (scanIds: string[]) => void;
+  onFinished: () => void;
+}
+
+export type ReviewGridAttributeField = keyof ReviewGridAttributes;
+
+export interface ReviewGridAttributePicker {
+  card: ReviewGridCard;
+  field: ReviewGridAttributeField;
+}
+
+export interface CardUpdateBody {
+  card?: PlayingCardWithDistance;
+  binNumber?: number;
+  confirmed?: boolean;
+  reviewed?: boolean;
+  isFoil?: boolean;
+  foilType?: string | null;
+  stamp?: string | null;
+  condition?: CardCondition;
+  language?: string;
+}
+
+export interface CardCorrectionSearchProps {
+  collectionGuid: string;
+  initialQuery: string;
+  inline?: boolean;
+  disabled?: boolean;
+  onSelect: (card: PlayingCard) => void;
+}
+
+export interface CardCorrection {
+  correct: (entry: ScannedCard, card: PlayingCard) => Promise<void>;
+  promptAfterScanStateEdit: (editedEntry: ScannedCard) => Promise<void>;
+  isPending: boolean;
+}
+
+export type CardDetailMenuSheet = (typeof CARD_DETAIL_MENU_SHEETS)[number];
+
+export type CardDetailSheet = CardDetailMenuSheet | "actions" | "tags";
+
+export interface MatchesOpenState {
+  scanId: string;
+  isOpen: boolean;
+}
+
+export interface CandidateStripProps {
+  candidates: PlayingCard[];
+  selectedId: string | undefined;
+  selectedLabel: string;
+  thumbWidth: number;
+  onSelect: (card: PlayingCard) => void;
+  disabled?: boolean;
+}
+
+export interface BinLocationDiagramProps {
+  binNumber: number;
+}
+
+export interface CardPurchaseLinksProps {
+  card: PlayingCard;
+}
+
+export interface CardPriceDetailsProps {
+  card: PlayingCard;
+  isFoil: boolean;
+  foilType?: string | null;
+  stamp?: string | null;
+  condition?: CardCondition | null;
+}
+
+export interface PriceHeadline {
+  label: string;
+  price: number | null;
+  foilPrice: number | null;
+  priceAtScan?: number | null;
+  foilPriceAtScan?: number | null;
+  format: (value: number) => string;
+}
+
+export interface PriceTableRow {
+  label: string;
+  values: (number | null)[];
+}
+
+export interface PriceTableData {
+  heading: string;
+  columns: string[];
+  rows: PriceTableRow[];
+  highlightColumn: number;
+  format: (value: number) => string;
+  missingValueLabel?: string;
+}
+
+export interface PriceSourceSection {
+  source: PriceSource;
+  headline: PriceHeadline;
+  table: PriceTableData;
+  extraTables?: PriceTableData[];
+}
+
+export interface ExportSheetProps {
+  visible: boolean;
+  title: string;
+  adapters: ExportAdapter[];
+  loading: boolean;
+  exporting: boolean;
+  failed: boolean;
+  combineDuplicates: boolean;
+  onCombineDuplicatesChange: (value: boolean) => void;
+  onExport: (adapter: ExportAdapter) => void;
+  onClose: () => void;
+}
+
+export interface CardDetailPrefetchTarget {
+  collectionGuid: string;
+  reviewMode: boolean;
+  storageGuid?: string;
+}
+
+export interface CardDetailPrefetchStep {
+  collectionGuid: string;
+  position: CollectionCardPosition;
+  nextScanId: string | null;
+}
+
+export interface OcrRegionCropsProps {
+  imageUrl: string;
+  regions: OcrOverlayRegion[];
+}
+
+export interface CardDetailSkeletonProps {
+  variant: CardDetailSkeletonVariant;
+}
+
+export type CardDetailSkeletonVariant = "copy" | "catalog";
+
+export interface CardDetailStatus {
+  key: string;
+  icon: IconName;
+  label: string;
+  tone: CardDetailStatusTone;
+}
+
+export type CardDetailStatusTone = "warning" | "success" | "info" | "secondary";
+
+export interface CardDetailHeaderThumbnail {
+  imageUrl: string | null;
+  placeholderUrl?: string | null;
+  accessibilityLabel: string;
+  onPress?: () => void;
+}
+
+export interface CardDetailHeaderLocation {
+  icon: IconName;
+  label: string;
+  accessibilityLabel?: string;
+}
+
+export interface CardDetailHeaderProps {
+  name: string;
+  printing?: string | null;
+  subtitle?: string | null;
+  price?: number | null;
+  showsPrice: boolean;
+  location?: CardDetailHeaderLocation | null;
+  statuses: CardDetailStatus[];
+  thumbnail?: CardDetailHeaderThumbnail | null;
+}
+
+export interface CardDetailStatusLineProps {
+  statuses: CardDetailStatus[];
+}
+
+export interface CardAttributeChipProps {
+  label: string;
+  accessibilityLabel: string;
+  icon?: IconName;
+  disabled?: boolean;
+  accessibilityHint?: string;
+  onPress?: () => void;
+}
+
+export interface CardDetailTitleBlockProps {
+  name: string;
+  printing?: string | null;
+  subtitle?: string | null;
+  price?: number | null;
+}
+
+export interface CardImageFrameProps {
+  children?: ReactNode;
+  onPress?: () => void;
+  accessibilityLabel?: string;
+}
+
+export interface CardImageViewerImage {
+  title: string;
+  imageUrl: string | null;
+  placeholderUrl?: string | null;
+  accessibilityLabel: string;
+  onDownload?: () => void;
+}
+
+export interface CardImageViewerProps {
+  visible: boolean;
+  images: CardImageViewerImage[];
+  initialIndex?: number;
+  onClose: () => void;
+}
+
+export interface CardDetailArtProps {
+  card: PlayingCard | undefined;
+  caption?: string;
+  onOpenImage?: (image: CardImageViewerImage) => void;
+}
+
+export interface CardDetailInfoSectionsProps {
+  card: PlayingCard;
+  gameKey?: string | null;
+  lang?: string | null;
+  isFoil: boolean;
+  foilType?: string | null;
+  stamp?: string | null;
+  condition?: CardCondition | null;
+  pricingSection?: ReactNode;
+  afterPriceDetails?: ReactNode;
+}
+
+export interface SkeletonTextLineProps {
+  fontSize: number;
+  lineHeight: number;
+  width: number | `${number}%`;
+}
+
+export interface CardTagToggle {
+  tag: CardTag;
+  enabled: boolean;
+  isUndo?: boolean;
+}
+
+export interface CardReviewAccept {
+  kind: "confirm" | "review";
+  acceptedScanId: string;
+}
+
+export interface CardReviewAcceptState {
+  status: "idle" | "pending" | "success" | "error";
+  variables: CardReviewAccept | undefined;
+}
+
+export interface CardArtImageUrls {
+  normal?: string | null;
+  small?: string | null;
+}
+
+export interface CardArtSources {
+  imageUrl: string | null;
+  placeholderUrl: string | null;
+}
+
+export type CardArtProps = Omit<ImageProps, "source" | "placeholder" | "placeholderContentFit" | "transition"> & {
+  imageUrl: string | null;
+  placeholderUrl?: string | null;
+};
+
+export interface CardThumbnailProps {
+  imageUrl: string | null;
+  placeholderUrl?: string | null;
+  width?: number;
+  accessibilityLabel?: string;
+}
+
+export interface ScanDraftSave {
+  values: ScanDraftFormValues;
+  dirtyFields: Partial<Record<keyof ScanDraftFormValues, boolean>>;
+}
+
+export type { AddCatalogCardInput } from "@magic-vault/shared";
+
+export interface ScanImageShareRequest {
+  collectionGuid: string;
+  scanId: string;
+  side: ScanImageSide;
+  cardName: string | null | undefined;
+}
+
+export interface CardPriceHistoryRequest {
+  gameKey: string;
+  lang: string;
+  cardId: string;
+}
+
+export interface PriceHistorySparklineProps {
+  values: number[];
+  selectedIndex: number;
+  onSelectedIndexChange: (index: number) => void;
+  accessibilityLabel: string;
+  accessibilityValueText: string;
+}
+
+export interface CardPriceHistoryProps {
+  card: PlayingCard;
+  gameKey: string;
+  lang: string;
+  isFoil: boolean;
+}
+
+export interface CardSelectionReference {
+  scanId: string;
+  collectionGuid: string;
+}
+
+export interface CardSelectionState {
+  isSelecting: boolean;
+  references: CardSelectionReference[];
+  selectedCount: number;
+  isSelected: (scanIds: string[]) => boolean;
+  startSelecting: () => void;
+  stopSelecting: () => void;
+  toggle: (references: CardSelectionReference[]) => void;
+  replace: (references: CardSelectionReference[]) => void;
+  clear: () => void;
+}
+
+export interface CardBulkActionsOptions {
+  references: CardSelectionReference[];
+  storageLocationGuid?: string;
+  exportName: string;
+  onFinished: () => void;
+}
+
+export interface CardBulkActionRun {
+  work: () => Promise<unknown>;
+  successMessage: string;
+}
+
+export interface CardSelectionBarProps {
+  selectedCount: number;
+  allSelected: boolean;
+  selectingAll: boolean;
+  actionsDisabled: boolean;
+  onToggleSelectAll: () => void;
+  onOpenActions: () => void;
+}
+
+export interface CardBulkActionsSheetProps {
+  visible: boolean;
+  references: CardSelectionReference[];
+  storageLocationGuid?: string;
+  exportName: string;
+  onClose: () => void;
+  onFinished: () => void;
+}
+
+export type CardBulkActionsPicker = "export" | "foil" | "condition" | "addTag" | "removeTag" | "location" | "collection";
+
+export interface CardActivityTimelineProps {
+  collectionGuid: string;
+  scanId: string;
+}
+
+export interface LanguagePrintingCheckOptions {
+  collectionGuid: string | undefined;
+  scanId: string | undefined;
+  onLanguageAvailable: (language: string) => void;
+}
+
+export interface UnavailableLanguageChoice {
+  scanId: string;
+  language: string;
+}

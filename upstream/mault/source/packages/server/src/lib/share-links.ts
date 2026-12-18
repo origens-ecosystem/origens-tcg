@@ -1,0 +1,349 @@
+import {
+  SHARE_LINK_CREATION_RATE_LIMITED_ERROR_CODE,
+  SHARE_LINK_CREATIONS_PER_SUBJECT_PER_HOUR,
+  SHARE_LINK_LIMIT_REACHED_ERROR_CODE,
+  SHARE_LINKS_PER_SUBJECT_MAX,
+  publicShareLinkPath,
+  shareLinkPath,
+  type PublicShareLinkTarget,
+  type OrgShareLink,
+  type ShareLinkCreateResult,
+  type ShareLinkKind,
+  type ShareLinkPurpose,
+  type ShortenerLink,
+} from "@magic-vault/shared";
+import { and, desc, eq, gt, inArray, isNull, or, sql } from "drizzle-orm";
+import { db, type Transaction } from "../db";
+import { shareLinkAuditEntry } from "./audit/share-link-audit";
+import type { AuditRecorder } from "./interfaces/audit";
+import { collections, shareLinks, storageLocations } from "../db/schema";
+import {
+  CARD_SHARE_LINK_ISSUER,
+  MONITOR_LINK_ISSUER,
+  STORAGE_SHARE_LINK_ISSUER,
+} from "./constants/auth";
+import { ONE_MINUTE_MS } from "./constants/timing";
+import type {
+  IssueShareLinkInput,
+  IssuedShareLink,
+  RevokedShareLink,
+  ShareLinkSigningRow,
+} from "./interfaces/share-tokens";
+import {
+  allowsLongShareLinks,
+  cappedShareLinkLifetime,
+  shareLinkMaxMinutes,
+} from "./share-link-policy";
+import { getShareLinkLengths } from "./share-link-lengths";
+import { signShareToken } from "./share-tokens";
+import { generateShortLinkCode } from "./short-link-codes";
+import { loadOrgPublicOrigin, orgPublicLinkUrl } from "./org-domains";
+import { deleteShortLinks, registerShortLinks } from "./shortener-client";
+
+const ISSUER_BY_KIND: Record<ShareLinkKind, string> = {
+  collection: MONITOR_LINK_ISSUER,
+  storage: STORAGE_SHARE_LINK_ISSUER,
+  card: CARD_SHARE_LINK_ISSUER,
+};
+
+function wholeSeconds(date: Date): Date {
+  return new Date(Math.floor(date.getTime() / 1000) * 1000);
+}
+
+export function signShareLinkRow(row: ShareLinkSigningRow): Promise<string> {
+  return signShareToken({
+    issuer: ISSUER_BY_KIND[row.linkKind as ShareLinkKind],
+    linkGuid: row.guid,
+    subjectGuid: row.subjectGuid,
+    orgId: row.orgId,
+    version: row.subjectVersion,
+    issuedAt: row.issuedAt,
+    expiresAt: row.expiresAt,
+    showsPrices: row.showsPrices,
+    showsScans: row.showsScans,
+    requiresGuestContact: row.requiresGuestContact,
+    requiresGuestAccount: row.requiresGuestAccount,
+    purpose: row.purpose as ShareLinkPurpose,
+  });
+}
+
+export async function signedShareLinkPath(row: ShareLinkSigningRow): Promise<string> {
+  return shareLinkPath(row.linkKind as ShareLinkKind, row.subjectGuid, await signShareLinkRow(row));
+}
+
+async function sharedShareLinkPath(row: ShareLinkSigningRow & { isPublic: boolean }): Promise<string> {
+  return row.isPublic
+    ? publicShareLinkPath(row.linkKind as ShareLinkKind, row.guid)
+    : signedShareLinkPath(row);
+}
+
+export async function shareLinkShortTarget(
+  row: ShareLinkSigningRow & { shortCode: string; isPublic: boolean },
+): Promise<ShortenerLink> {
+  return {
+    code: row.shortCode,
+    targetPath: await sharedShareLinkPath(row),
+    expiresAt: row.linkKind === "card" ? null : row.expiresAt.toISOString(),
+  };
+}
+
+const liveShareLinkConditions = and(isNull(shareLinks.revokedAt), gt(shareLinks.expiresAt, sql`now()`));
+
+export async function findPublicShareLinkTarget(linkGuid: string): Promise<PublicShareLinkTarget | null> {
+  const [row] = await db
+    .select()
+    .from(shareLinks)
+    .where(
+      and(
+        eq(shareLinks.guid, linkGuid),
+        eq(shareLinks.isPublic, true),
+        inArray(shareLinks.linkKind, ["collection", "storage"]),
+        liveShareLinkConditions,
+      ),
+    )
+    .limit(1);
+  if (!row) return null;
+  return {
+    kind: row.linkKind as PublicShareLinkTarget["kind"],
+    subjectGuid: row.subjectGuid,
+    token: await signShareLinkRow(row),
+  };
+}
+
+export async function findPublicShareLinkSignedPath(shortCode: string): Promise<string | null> {
+  const [row] = await db
+    .select()
+    .from(shareLinks)
+    .where(and(eq(shareLinks.shortCode, shortCode), eq(shareLinks.isPublic, true), liveShareLinkConditions))
+    .limit(1);
+  return row ? signedShareLinkPath(row) : null;
+}
+
+export async function issueShareLink(
+  tx: Transaction,
+  audit: AuditRecorder,
+  input: IssueShareLinkInput,
+): Promise<IssuedShareLink> {
+  const issuedAt = wholeSeconds(new Date());
+  const expiresAt = new Date(issuedAt.getTime() + input.expiresInMinutes * ONE_MINUTE_MS);
+  const [row] = await tx
+    .insert(shareLinks)
+    .values({
+      orgId: input.orgId,
+      linkKind: input.kind,
+      collectionId: input.kind === "collection" ? input.subjectId : null,
+      storageLocationId: input.kind === "storage" ? input.subjectId : null,
+      collectionCardId: input.kind === "card" ? input.subjectId : null,
+      subjectGuid: input.subjectGuid,
+      subjectVersion: input.subjectVersion,
+      purpose: input.purpose,
+      showsPrices: input.showsPrices,
+      showsScans: input.showsScans,
+      requiresGuestContact: input.requiresGuestContact,
+      requiresGuestAccount: input.requiresGuestAccount,
+      isPublic: input.isPublic ?? false,
+      issuedAt,
+      expiresAt,
+      createdByUserId: input.createdByUserId,
+      shortCode: generateShortLinkCode(),
+      label: input.label ?? null,
+    })
+    .returning();
+  await audit.record(
+    shareLinkAuditEntry(row, "created", {
+      linkGuid: row.guid,
+      purpose: row.purpose,
+      showsPrices: row.showsPrices,
+      showsScans: row.showsScans,
+      expiresAt: row.expiresAt.toISOString(),
+      ...(row.label ? { label: row.label } : {}),
+      ...(row.isPublic ? { isPublic: true } : {}),
+    }),
+  );
+  await registerShortLinks([await shareLinkShortTarget(row)]);
+  const token = await signShareLinkRow(row);
+  return {
+    guid: row.guid,
+    token,
+    shortCode: row.shortCode,
+    shortUrl: orgPublicLinkUrl(
+      await loadOrgPublicOrigin(tx, input.orgId),
+      row.shortCode,
+      await sharedShareLinkPath(row),
+    ),
+    isPublic: row.isPublic,
+    expiresAt,
+  };
+}
+
+export async function isShareLinkActive(orgId: string, linkGuid: string): Promise<boolean> {
+  const row = await db.query.shareLinks.findFirst({
+    where: (t, { and, eq, isNull }) =>
+      and(eq(t.guid, linkGuid), eq(t.orgId, orgId), isNull(t.revokedAt)),
+    columns: { id: true },
+  });
+  return !!row;
+}
+
+export async function listSubjectShareLinks(
+  tx: Transaction,
+  orgId: string,
+  subjectGuid: string,
+): Promise<OrgShareLink[]> {
+  const rows = await tx
+    .select({
+      link: shareLinks,
+      collectionName: collections.name,
+      locationName: storageLocations.name,
+    })
+    .from(shareLinks)
+    .leftJoin(
+      collections,
+      and(
+        eq(collections.id, shareLinks.collectionId),
+        eq(collections.isDeleted, false),
+        eq(collections.monitorLinkVersion, shareLinks.subjectVersion),
+      ),
+    )
+    .leftJoin(
+      storageLocations,
+      and(
+        eq(storageLocations.id, shareLinks.storageLocationId),
+        eq(storageLocations.isDeleted, false),
+        eq(storageLocations.shareLinkVersion, shareLinks.subjectVersion),
+      ),
+    )
+    .where(
+      and(
+        eq(shareLinks.orgId, orgId),
+        eq(shareLinks.subjectGuid, subjectGuid),
+        isNull(shareLinks.revokedAt),
+        gt(shareLinks.expiresAt, sql`now()`),
+        or(sql`${collections.id} is not null`, sql`${storageLocations.id} is not null`),
+      ),
+    )
+    .orderBy(desc(shareLinks.issuedAt));
+  const allowsLongLinks = await allowsLongShareLinks(tx, orgId);
+  const publicOrigin = await loadOrgPublicOrigin(tx, orgId);
+  const lengths = getShareLinkLengths();
+  const links: OrgShareLink[] = [];
+  for (const { link, collectionName, locationName } of rows) {
+    const purpose = link.purpose as ShareLinkPurpose;
+    const expiresAt = cappedShareLinkLifetime(
+      link.issuedAt,
+      link.expiresAt,
+      shareLinkMaxMinutes(purpose, allowsLongLinks, lengths),
+    )?.expiresAt;
+    if (!expiresAt) continue;
+    const token = await signShareLinkRow(link);
+    links.push({
+      guid: link.guid,
+      kind: link.linkKind as ShareLinkKind,
+      subjectGuid: link.subjectGuid,
+      subjectName: collectionName ?? locationName ?? "",
+      purpose,
+      showsPrices: link.showsPrices,
+      showsScans: link.showsScans,
+      createdAt: link.issuedAt.toISOString(),
+      expiresAt: expiresAt.toISOString(),
+      token,
+      shortCode: link.shortCode,
+      shortUrl: orgPublicLinkUrl(publicOrigin, link.shortCode, await sharedShareLinkPath(link)),
+      ...(link.isPublic ? { isPublic: true } : {}),
+      ...(link.label ? { label: link.label } : {}),
+    });
+  }
+  return links;
+}
+
+const revokedShareLinkColumns = {
+  guid: shareLinks.guid,
+  linkKind: shareLinks.linkKind,
+  subjectGuid: shareLinks.subjectGuid,
+  shortCode: shareLinks.shortCode,
+  collectionId: shareLinks.collectionId,
+  storageLocationId: shareLinks.storageLocationId,
+  collectionCardId: shareLinks.collectionCardId,
+};
+
+export async function revokeShareLink(
+  tx: Transaction,
+  audit: AuditRecorder,
+  orgId: string,
+  linkGuid: string,
+): Promise<RevokedShareLink | null> {
+  const [row] = await tx
+    .update(shareLinks)
+    .set({ revokedAt: new Date() })
+    .where(
+      and(eq(shareLinks.guid, linkGuid), eq(shareLinks.orgId, orgId), isNull(shareLinks.revokedAt)),
+    )
+    .returning(revokedShareLinkColumns);
+  if (!row) return null;
+  await audit.record(shareLinkAuditEntry(row, "revoked", { linkGuid: row.guid }));
+  await deleteShortLinks([row.shortCode]);
+  return { kind: row.linkKind as ShareLinkKind, subjectGuid: row.subjectGuid };
+}
+
+export async function shareLinkCreationRefusal(
+  tx: Transaction,
+  orgId: string,
+  kind: ShareLinkKind,
+  subjectGuid: string,
+): Promise<ShareLinkCreateResult<never> | null> {
+  const [{ liveShareLinks, shareLinksCreatedThisHour }] = await tx
+    .select({
+      liveShareLinks: sql<number>`count(*) FILTER (WHERE ${shareLinks.revokedAt} IS NULL AND ${shareLinks.expiresAt} > now())`.mapWith(Number),
+      shareLinksCreatedThisHour: sql<number>`count(*) FILTER (WHERE ${shareLinks.issuedAt} > now() - interval '1 hour')`.mapWith(Number),
+    })
+    .from(shareLinks)
+    .where(and(eq(shareLinks.orgId, orgId), eq(shareLinks.subjectGuid, subjectGuid)));
+  if (liveShareLinks >= SHARE_LINKS_PER_SUBJECT_MAX[kind]) {
+    return {
+      success: false,
+      errorCode: SHARE_LINK_LIMIT_REACHED_ERROR_CODE,
+      message: `There are already ${SHARE_LINKS_PER_SUBJECT_MAX[kind]} active share links here. Revoke one to create another.`,
+    };
+  }
+  if (shareLinksCreatedThisHour >= SHARE_LINK_CREATIONS_PER_SUBJECT_PER_HOUR) {
+    return {
+      success: false,
+      errorCode: SHARE_LINK_CREATION_RATE_LIMITED_ERROR_CODE,
+      message: `Up to ${SHARE_LINK_CREATIONS_PER_SUBJECT_PER_HOUR} share links can be created here per hour. Try again later.`,
+    };
+  }
+  return null;
+}
+
+export function revokeShareLinksForSubject(
+  tx: Transaction,
+  audit: AuditRecorder,
+  orgId: string,
+  subjectGuid: string,
+): Promise<void> {
+  return revokeShareLinksForSubjects(tx, audit, orgId, [subjectGuid]);
+}
+
+export async function revokeShareLinksForSubjects(
+  tx: Transaction,
+  audit: AuditRecorder,
+  orgId: string,
+  subjectGuids: string[],
+): Promise<void> {
+  if (subjectGuids.length === 0) return;
+  const revoked = await tx
+    .update(shareLinks)
+    .set({ revokedAt: new Date() })
+    .where(
+      and(
+        eq(shareLinks.orgId, orgId),
+        inArray(shareLinks.subjectGuid, subjectGuids),
+        isNull(shareLinks.revokedAt),
+      ),
+    )
+    .returning(revokedShareLinkColumns);
+  await audit.recordMany(
+    revoked.map((row) => shareLinkAuditEntry(row, "revoked", { linkGuid: row.guid })),
+  );
+  await deleteShortLinks(revoked.map((row) => row.shortCode));
+}

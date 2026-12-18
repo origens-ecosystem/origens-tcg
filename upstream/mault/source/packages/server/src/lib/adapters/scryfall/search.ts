@@ -1,0 +1,130 @@
+import type { PlayingCard } from "@magic-vault/shared";
+import type { CardSearchAdapter } from "../../interfaces/card-search";
+import {
+  SCRYFALL_FACE_KEYS_UNUSED_BY_PRICING,
+  SCRYFALL_FOIL_TYPES_BY_FINISH,
+  SCRYFALL_FOIL_TYPES_BY_TCGPLAYER_VARIANT,
+  SCRYFALL_KEYS_UNUSED_BY_PRICING,
+  SCRYFALL_LIST_SET_CODES,
+} from "../../constants/card-search";
+import { sql, type SQL } from "drizzle-orm";
+import { SCRYFALL_DEFAULT_URL } from "../../constants/urls";
+import { scryfallFoilPrintingVariants } from "./foil-printings";
+import { scryfallPrintingMarkGroups } from "../../printing-marks/groups";
+import type {
+  ScryfallApiCard,
+} from "../../interfaces/scryfall";
+
+function withPrintedFields(raw: ScryfallApiCard): ScryfallApiCard {
+  const face = raw.card_faces?.[0];
+  return {
+    ...raw,
+    name: raw.printed_name ?? face?.printed_name ?? face?.name ?? raw.name,
+    type_line: raw.printed_type_line ?? raw.type_line,
+    oracle_text:
+      raw.printed_text ??
+      face?.printed_text ??
+      raw.oracle_text ??
+      face?.oracle_text,
+  };
+}
+
+function parsePrice(value: string | null | undefined): number | null {
+  return value != null ? Number.parseFloat(value) : null;
+}
+
+function foilOnlyFoilTypeOf(raw: ScryfallApiCard): string | undefined {
+  const finishes = raw.finishes ?? [];
+  return finishes.length === 1 ? SCRYFALL_FOIL_TYPES_BY_FINISH[finishes[0]] : undefined;
+}
+
+function textArraySql(values: string[]): SQL {
+  return sql`ARRAY[${sql.join(values.map((value) => sql`${value}`), sql`, `)}]::text[]`;
+}
+
+const KEYS_UNUSED_BY_PRICING_SQL = textArraySql(SCRYFALL_KEYS_UNUSED_BY_PRICING);
+const FACE_KEYS_UNUSED_BY_PRICING_SQL = textArraySql(SCRYFALL_FACE_KEYS_UNUSED_BY_PRICING);
+
+function normalizeScryfallCard(rawInput: ScryfallApiCard): PlayingCard {
+  const raw = withPrintedFields(rawInput);
+  const face = raw.card_faces?.[0];
+  const imageUris = raw.image_uris ?? face?.image_uris;
+  const backFaceImageUris = raw.image_uris
+    ? undefined
+    : raw.card_faces?.[1]?.image_uris;
+
+  return {
+    id: raw.id,
+    name: raw.name,
+    image: imageUris
+      ? { small: imageUris.small, normal: imageUris.normal }
+      : null,
+    backImage: backFaceImageUris
+      ? { small: backFaceImageUris.small, normal: backFaceImageUris.normal }
+      : null,
+    set: raw.set,
+    setName: raw.set_name,
+    collectorNumber: raw.collector_number,
+    rarity: raw.rarity,
+    typeLine: raw.type_line,
+    text: raw.oracle_text,
+    manaCost: raw.mana_cost ?? face?.mana_cost,
+    power: raw.power ?? face?.power,
+    toughness: raw.toughness ?? face?.toughness,
+    colorIdentity: raw.color_identity,
+    artist: raw.artist ?? face?.artist,
+    price: parsePrice(raw.prices.usd),
+    priceFoil: parsePrice(raw.prices.usd_foil ?? raw.prices.usd_etched),
+    sourceUrl: raw.scryfall_uri,
+    tcgplayerId:
+      raw.tcgplayer_id != null ? String(raw.tcgplayer_id) : undefined,
+    cmc: raw.cmc,
+    foilOnlyFoilType: foilOnlyFoilTypeOf(raw),
+    raw,
+  };
+}
+
+export const scryfallAdapter: CardSearchAdapter = {
+  defaultUrl: SCRYFALL_DEFAULT_URL,
+  normalizeStored: (raw) => normalizeScryfallCard(raw as ScryfallApiCard),
+  priceRefreshDataSql: sql`CASE WHEN jsonb_typeof(data->'card_faces') = 'array'
+    THEN jsonb_set(data - ${KEYS_UNUSED_BY_PRICING_SQL}, '{card_faces}', (
+      SELECT jsonb_agg(face - ${FACE_KEYS_UNUSED_BY_PRICING_SQL} ORDER BY position)
+      FROM jsonb_array_elements(data->'card_faces') WITH ORDINALITY AS faces(face, position)
+    ))
+    ELSE data - ${KEYS_UNUSED_BY_PRICING_SQL} END`,
+  rarePrintingSql: sql`((data->>'promo') = 'true' OR lower(set_code) IN (${sql.join(
+    SCRYFALL_LIST_SET_CODES.map((code) => sql`${code}`),
+    sql`, `,
+  )}))`,
+  excludedFromMatchingSql: sql`(data->>'digital') = 'true'`,
+  releasedAtSql: sql`data->>'released_at'`,
+  printingMarkGroups: scryfallPrintingMarkGroups,
+  foilPrintingVariants: scryfallFoilPrintingVariants,
+  sourceListsNonFoilPrinting: (card) =>
+    (card.raw as ScryfallApiCard | undefined)?.finishes?.includes("nonfoil") ?? false,
+  sourceListsOnlyNonFoilPrinting: (card) => {
+    const finishes = (card.raw as ScryfallApiCard | undefined)?.finishes;
+    return !!finishes && finishes.length > 0 && finishes.every((finish) => finish === "nonfoil");
+  },
+  tcgplayer: {
+    categoryId: 1,
+    foilTypeOfVariant: (variant) =>
+      SCRYFALL_FOIL_TYPES_BY_TCGPLAYER_VARIANT[variant] ?? variant,
+    subTypes: () => ({ price: ["Normal"], priceFoil: ["Foil"] }),
+    productIdFromRaw: (card) => (card.raw as ScryfallApiCard).tcgplayer_id,
+    productIdSql: sql`(data->>'tcgplayer_id')`,
+  },
+  cardmarket: {
+    gameId: 1,
+    siteGamePath: "Magic",
+    productIdFromRaw: (card) => {
+      const raw = card.raw as ScryfallApiCard;
+      return raw.cardmarket_id ?? raw.englishPrintingCardmarketId;
+    },
+    productIdSql: sql`coalesce(data->>'cardmarket_id', data->>'englishPrintingCardmarketId')`,
+  },
+  cardkingdom: {
+    scryfallIdFromRaw: (card) => (card.raw as ScryfallApiCard | undefined)?.id,
+  },
+};

@@ -1,0 +1,703 @@
+import type { ReactNode, RefObject } from "react";
+import type { CameraDevice, CameraFrameOutput, CameraOutput } from "react-native-vision-camera";
+import type {
+  PixelSprite,
+  ScanDestination,
+  UnmatchedRetryProgress,
+  StorageLocation,
+  BinConfig,
+  BinSet,
+  CardCondition,
+  CardContour,
+  PersistedScanSettings,
+  CardSearchResult,
+  CardTextSearchResult,
+  MatchedScanDetails,
+  OrderSortProgress,
+  ParsedShareLinkUrl,
+  OrderPickLinkTarget,
+  StorageLabelTarget,
+  PlayingCard,
+  PlayingCardWithDistance,
+  RgbaImage,
+  ScanAttemptResult,
+  ScanOcrMode,
+  ScanRegion,
+  ScannedCard,
+  ScannerControlCommand,
+  ScannerControlCommandProblem,
+  ScanRemovalEntry,
+  ScanSaveState,
+  ScanSessionSummary,
+  SerialCommand,
+  SerialEventReport,
+  UnmatchedCard,
+  UnmatchedScanDetails,
+} from "@magic-vault/shared";
+import type { Image } from "react-native-nitro-image";
+import type { SharedValue } from "react-native-reanimated";
+import type { IconName } from "@/lib/interfaces/ui";
+
+export interface CapturedFrame {
+  image: Image;
+  pixels: RgbaImage;
+  scale: number;
+}
+
+export type Orientation = "upright" | "rotated";
+
+export interface MatchScope {
+  collectionGuid: string;
+  preferredSetCodes?: string[];
+  preferredFoilType?: string | null;
+  matchGameKeys?: string[];
+}
+
+export interface OrientedPick {
+  pixels: RgbaImage;
+  orientation: Orientation;
+  embedding: number[];
+  result: CardSearchResult;
+  textResult?: CardTextSearchResult | null;
+  alternate: OrientedPick | null;
+}
+
+export interface ScanAttempt extends ScanAttemptResult {
+  contour: CardContour | null;
+  pixels: RgbaImage | null;
+}
+
+export interface IdentifyOptions {
+  scope: MatchScope;
+  matchesNeeded: number;
+  checkBothOrientations: boolean;
+  preferredOrientation?: Orientation | null;
+  ocrMode: ScanOcrMode;
+  gameKey: string | null;
+  minSharpness?: number;
+}
+
+export interface IdentifyOutcome {
+  card: PlayingCardWithDistance | null;
+  alternativeMatches: PlayingCardWithDistance[];
+  capturedImageUrl: string | null;
+  matchedOrientation: Orientation | null;
+  matched: MatchedScanDetails | null;
+  noMatch: UnmatchedScanDetails | null;
+}
+
+export type ScannerPhase =
+  | "idle"
+  | "loading-models"
+  | "ready"
+  | "feeding"
+  | "capturing"
+  | "identifying"
+  | "routing"
+  | "paused"
+  | "error";
+
+export type SorterCommandPhase = Extract<ScannerPhase, "feeding" | "routing">;
+
+export type ScannerPauseReason =
+  | "user"
+  | "emergency-stop"
+  | "feeder-empty"
+  | "no-card"
+  | "card-missing"
+  | "card-stuck-in-module-one"
+  | "feed-failed"
+  | "route-failed"
+  | "jam"
+  | "bin-full"
+  | "scan-limit"
+  | "sorter-limit"
+  | "collection-locked"
+  | "storage-unavailable"
+  | "save-failed"
+  | "sorter-disconnected"
+  | "no-match"
+  | "duplicate"
+  | "repack-complete"
+  | "order-sort-not-on-list"
+  | "order-sort-extra-copy"
+  | "bin-data-unavailable"
+  | "deploy"
+  | "control-card"
+  | "control-card-switch-failed"
+  | `control-card-${ScannerControlCommandProblem | "unreadable"}`;
+
+export interface RetainedScanSettingsNotice {
+  noticeId: string;
+  settings: PersistedScanSettings;
+}
+
+export type ForcedValuesAfterCollectionSwitch = Pick<
+  ScannerControlCommand,
+  "forcedFoilType" | "forcedSetCode"
+>;
+
+export interface PersistedScanSettingsState {
+  settings: PersistedScanSettings;
+  settingsRef: RefObject<PersistedScanSettings>;
+  setFoilType: (foilType: string | null) => void;
+  setPreferredSetCodes: (preferredSetCodes: string[]) => void;
+  setCondition: (condition: CardCondition) => void;
+  queueForcedValuesAfterCollectionSwitch: (
+    forcedValues: ForcedValuesAfterCollectionSwitch | null,
+  ) => void;
+  retainedSettingsNotice: RetainedScanSettingsNotice | null;
+  dismissRetainedSettingsNotice: () => void;
+  resetScanSettings: () => void;
+}
+
+export interface ControlCardNotice {
+  noticeId: string;
+  command: ScannerControlCommand;
+}
+
+export interface ScannerTip {
+  key: "holdCard" | "photoScan" | "qrCode" | "sorter";
+  icon: IconName;
+}
+
+export interface ScanTipsSheetProps {
+  visible: boolean;
+  onClose: () => void;
+}
+
+export interface ScanFeedEntry {
+  scanId: string;
+  scannedAt: number;
+  collectionGuid: string;
+  card: PlayingCardWithDistance | null;
+  binNumber?: number;
+  capturedImageUrl?: string;
+  lowConfidence?: boolean;
+  condition?: CardCondition;
+  isFoil?: boolean;
+  foilType?: string;
+  alternatives: PlayingCardWithDistance[];
+  saveState: ScanSaveState;
+}
+
+export type ScanFeedEntryPatch = Partial<
+  Pick<ScanFeedEntry, "card" | "lowConfidence" | "alternatives" | "saveState" | "binNumber">
+>;
+
+export interface PendingSaveCallbacks {
+  onQueued?: () => void;
+}
+
+export type ModelDownloadProgressListener = (bytesWritten: number, totalBytes: number) => void;
+
+export type ScanModelsDownloadListener = (downloadedPercent: number) => void;
+
+export interface ScanSessionState {
+  phase: ScannerPhase;
+  pauseReason: ScannerPauseReason | null;
+  pauseDetail: string | null;
+  feed: ScanFeedEntry[];
+  sessionCount: number;
+  modelError: string | null;
+  modelDownloadPercent: number | null;
+}
+
+export interface PendingCardSave {
+  kind: "card";
+  key: string;
+  userId?: string;
+  orgId: string | null;
+  collectionGuid: string;
+  deviceGuid?: string;
+  storageLocationGuid?: string;
+  record: ScannedCard;
+  attempts: number;
+}
+
+export interface PendingUnmatchedSave {
+  kind: "unmatched";
+  key: string;
+  userId?: string;
+  orgId: string | null;
+  collectionGuid: string;
+  deviceGuid?: string;
+  record: UnmatchedCard;
+  attempts: number;
+}
+
+export type PendingScanSave = PendingCardSave | PendingUnmatchedSave;
+
+export interface CardSaveResult {
+  success: boolean;
+  message?: string;
+  binLimitReached?: boolean;
+  sorterLimitReached?: boolean;
+  scanLimitReached?: boolean;
+  storageLocationUnavailable?: boolean;
+}
+
+export interface PendingSavesContextValue {
+  pendingCount: number;
+  saveCard: (
+    save: Omit<PendingCardSave, "kind" | "key" | "attempts" | "userId">,
+    callbacks?: PendingSaveCallbacks,
+  ) => Promise<CardSaveResult>;
+  saveUnmatched: (
+    save: Omit<PendingUnmatchedSave, "kind" | "key" | "attempts" | "userId">,
+    callbacks?: PendingSaveCallbacks,
+  ) => Promise<CardSaveResult>;
+}
+
+export interface ScanSessionInputs {
+  capture: () => Promise<CapturedFrame>;
+}
+
+export interface ScanSessionValue extends ScanSessionState {
+  retryModelLoad: () => void;
+  isRunning: boolean;
+  canStart: boolean;
+  start: () => void;
+  pause: () => void;
+  resume: () => void;
+  emergencyStop: () => Promise<void>;
+  resetAfterEmergencyStop: () => Promise<boolean>;
+  scanOnce: () => void;
+  feedOnce: () => Promise<void>;
+  autoFeed: boolean;
+  setAutoFeed: (value: boolean) => void;
+  allowDuplicates: boolean;
+  setAllowDuplicates: (value: boolean) => void;
+  handScan: boolean;
+  setHandScan: (value: boolean) => void;
+  handScanBins: boolean;
+  setHandScanBins: (value: boolean) => void;
+  handScanActive: boolean;
+  hasBinPreset: boolean;
+  binSet: BinSet | undefined;
+  orderSortProgress: OrderSortProgress | null;
+  pauseBinNumbers: number[];
+  sortsCards: boolean;
+  trackLiveCorners: (corners: LiveCorners | null) => void;
+  forcedFoilType: string | null;
+  setForcedFoilType: (foilType: string | null) => void;
+  forcedSetCodes: string[];
+  setForcedSetCodes: (setCodes: string[]) => void;
+  scanCondition: CardCondition;
+  setScanCondition: (condition: CardCondition) => void;
+  controlCardNotice: ControlCardNotice | null;
+  retainedSettingsNotice: RetainedScanSettingsNotice | null;
+  resetScanSettings: () => void;
+  fullBinNumbers: number[];
+  markFullBinsEmpty: () => Promise<boolean>;
+  binConfigs: BinConfig[];
+  removal: ScanRemovalValue;
+  holdStillProgress: number;
+  updateFeedEntry: (scanId: string, patch: ScanFeedEntryPatch) => void;
+}
+
+export type ScanRemovalNoticeKind = "no-match" | "lookup-failed" | "removed";
+
+export interface ScanRemovalNotice {
+  noticeId: string;
+  kind: ScanRemovalNoticeKind;
+  cardName?: string;
+  removedCount?: number;
+}
+
+export interface ScanRemovalInputs {
+  collectionGuid: string | null;
+  binConfigs: BinConfig[];
+}
+
+export interface ScanRemovalMatchedScan {
+  matchedCard: PlayingCardWithDistance;
+  alternativeMatches: PlayingCardWithDistance[];
+}
+
+export interface ScanRemovalValue {
+  isEnabled: boolean;
+  setIsEnabled: (value: boolean) => void;
+  isActive: boolean;
+  removalBinNumber: number | null;
+  setRemovalBinNumber: (binNumber: number) => void;
+  entries: ScanRemovalEntry[];
+  queueMatchedCardForRemoval: (
+    matchedCard: PlayingCardWithDistance,
+    alternativeMatches: PlayingCardWithDistance[],
+  ) => Promise<boolean>;
+  replaceQueueWithMatchedScans: (matchedScans: ScanRemovalMatchedScan[]) => Promise<number>;
+  showNoMatchNotice: () => void;
+  notice: ScanRemovalNotice | null;
+  selectCopyForEntry: (entryId: string, scanId: string) => void;
+  dropEntry: (entryId: string) => void;
+  isRemovingQueuedCopies: boolean;
+  removeQueuedCopies: () => Promise<void>;
+}
+
+export interface ScanRemovalQueueSheetProps {
+  visible: boolean;
+  removal: ScanRemovalValue;
+  collectionName: string;
+  onClose: () => void;
+  onRemoved?: (removedCount: number) => void;
+}
+
+export type StreamStatus = "connecting" | "connected" | "error";
+
+export interface MonitorState {
+  status: StreamStatus;
+  collectionName: string | null;
+  recentCards: ScannedCard[];
+  unmatchedCount: number;
+  viewerCount: number;
+  errors: string[];
+}
+
+export interface LiveCorners {
+  contour: CardContour;
+  frameWidth: number;
+  frameHeight: number;
+}
+
+export interface CoverTransform {
+  scale: number;
+  offsetX: number;
+  offsetY: number;
+}
+
+export interface SmoothedCorners extends LiveCorners {
+  opacity: number;
+}
+
+export interface HandScanTracker {
+  update: (corners: LiveCorners | null, canCapture: boolean) => boolean;
+  holdStillProgress: () => number;
+}
+
+export interface SessionScansSheetProps {
+  visible: boolean;
+  entries: ScanFeedEntry[];
+  collectionGuid: string | null;
+  onClose: () => void;
+}
+
+export interface ScannerControlsSheetProps {
+  visible: boolean;
+  running: boolean;
+  canEmergencyStop: boolean;
+  onEmergencyStop: () => void;
+  canScan: boolean;
+  onScanNow: () => void;
+  onFeedOne: () => Promise<void>;
+  autoFeed: boolean;
+  onClose: () => void;
+}
+
+export interface ScanOptionsSheetProps {
+  visible: boolean;
+  running: boolean;
+  autoFeed: boolean;
+  onAutoFeedChange: (value: boolean) => void;
+  allowDuplicates: boolean;
+  onAllowDuplicatesChange: (value: boolean) => void;
+  handScan: boolean;
+  onHandScanChange: (value: boolean) => void;
+  handScanBins: boolean;
+  onHandScanBinsChange: (value: boolean) => void;
+  hasBinPreset: boolean;
+  sortsCards: boolean;
+  removeMode: boolean;
+  onRemoveModeChange: (value: boolean) => void;
+  presetName: string | null;
+  showPreset: boolean;
+  cameraName: string | null;
+  showCamera: boolean;
+  setName: string;
+  onChoosePreset: () => void;
+  onChooseCamera: () => void;
+  onChooseSet: () => void;
+  onShowTips: () => void;
+  onClose: () => void;
+}
+
+export type ScannerControlAction = "feed" | "drop" | "retract" | "neutral";
+
+export interface CameraChoice {
+  devices: CameraDevice[];
+  device: CameraDevice | undefined;
+  select: (id: string) => void;
+}
+
+export interface PhoneCameraResponderOptions {
+  collectionGuid: string;
+  enabled: boolean;
+  capture: (request: PhoneCameraCaptureRequest) => Promise<string | null>;
+}
+
+export interface PhoneCameraCaptureRequest {
+  maxCardSettleWaitMs: number;
+  isSuperseded: () => boolean;
+}
+
+export interface PhoneCameraResponder {
+  connected: boolean;
+  sessionEnded: boolean;
+  capturedCount: number;
+  scanRegion: ScanRegion | null;
+}
+
+export type ScannerQrLink =
+  | { kind: "storage-label"; storageLabel: StorageLabelTarget }
+  | { kind: "order-pick"; orderPick: OrderPickLinkTarget }
+  | { kind: "share-link"; shareLink: ParsedShareLinkUrl }
+  | { kind: "public-share-link"; linkGuid: string }
+  | { kind: "short-link"; shortCode: string }
+  | { kind: "desktop-camera"; collectionGuid: string };
+
+export type LiveFrameInspector = (image: Image, isCardDetected: boolean) => Promise<void>;
+
+export interface ScannerQrWatcherOptions {
+  active: boolean;
+  onQrLink: (qrLink: ScannerQrLink) => void;
+}
+
+export interface ScannerQrWatcher {
+  outputs: CameraOutput[];
+  inspectLiveFrame?: LiveFrameInspector;
+}
+
+export interface HoldStillOutlineState {
+  holdStillProgress?: number | null;
+  isIdentifying?: boolean;
+}
+
+export interface LiveCardOutlineProps {
+  grabLiveFrame: () => Promise<Image>;
+  isActive: boolean;
+  isPaused: boolean;
+  color: string;
+  holdStillProgress: number | null;
+  isIdentifying: boolean;
+  onDetection?: (corners: LiveCorners | null) => void;
+  onLiveFrame?: LiveFrameInspector;
+}
+
+export interface RoutedCardTarget {
+  binNumber: number;
+  cardName?: string;
+}
+
+export type FeedCommand = Extract<SerialCommand, "feeder" | "auto-feed">;
+
+export type SorterEventDetails = Omit<SerialEventReport, "collectionGuid" | "deviceGuid">;
+
+export type BatchScanCardStatus = "pending" | "identifying" | "done" | "failed";
+export type BatchScanMode = "add" | "remove";
+
+export interface BatchScanCard {
+  key: string;
+  contour: CardContour;
+  status: BatchScanCardStatus;
+  outcome: IdentifyOutcome | null;
+  correctedCard: PlayingCard | null;
+  included: boolean;
+}
+
+export interface BatchScanProgress {
+  stage: "finding" | "identifying";
+  done: number;
+  total: number;
+}
+
+export interface BatchScanPhotoInfo {
+  uri: string;
+  width: number;
+  height: number;
+}
+
+export interface BatchScanPhotoProps {
+  photo: BatchScanPhotoInfo;
+  cards: BatchScanCard[];
+}
+
+export interface BatchScanRowProps {
+  index: number;
+  card: BatchScanCard;
+  isRemoveMode: boolean;
+  onToggleIncluded: () => void;
+  onCorrect: () => void;
+}
+
+export interface BatchScanCorrectionSheetProps {
+  card: BatchScanCard | null;
+  collectionGuid: string;
+  onSelect: (card: PlayingCard) => void;
+  onClose: () => void;
+}
+
+export type ReadOrientationText = (
+  orientation: OrientedPick["orientation"],
+  embedding: number[],
+  resolvedGameKey?: string,
+) => Promise<CardTextSearchResult | null>;
+
+export interface CameraTorch {
+  hasTorch: boolean;
+  isOn: boolean;
+  supportsStrength: boolean;
+  strengthPercent: number;
+  toggle: () => void;
+  setStrengthPercent: (percent: number) => void;
+  onCameraStarted: () => void;
+}
+
+export interface TorchControlProps {
+  torch: CameraTorch;
+}
+
+export interface LiveFrameSource {
+  liveFrameOutput: CameraFrameOutput | null;
+  grabLiveFrame: () => Promise<Image>;
+}
+
+export interface CameraPermissionEmptyStateProps {
+  canRequestPermission: boolean;
+  onRequestPermission: () => void;
+}
+
+export interface ScanResultPanelProps {
+  entry: ScanFeedEntry;
+  isVisible: boolean;
+  canRetry: boolean;
+  isSwapping: boolean;
+  showsAlternatives: boolean;
+  showsFinish: boolean;
+  onFix: () => void;
+  onUndo: () => void;
+  onRetry: () => void;
+  onSearchByName: () => void;
+  onPickAlternative: (card: PlayingCardWithDistance) => void;
+  onDismiss: () => void;
+}
+
+export interface ScanResultAlternativesProps {
+  alternatives: PlayingCardWithDistance[];
+  disabled: boolean;
+  onPick: (card: PlayingCardWithDistance) => void;
+  onSearch: () => void;
+}
+
+export interface ScanSaveStateLineProps {
+  entry: ScanFeedEntry;
+}
+
+export interface ScanSessionBarProps {
+  summary: ScanSessionSummary;
+  waitingToUploadCount: number;
+  formattedValue: string | null;
+  onPress: () => void;
+}
+
+export interface CameraNoticeStackProps {
+  notices: CameraNoticeStackItem[];
+}
+
+export interface CameraNoticeStackItem {
+  key: string;
+  element: ReactNode;
+}
+
+export interface ScanTargetSheetRow {
+  key: string;
+  icon: IconName;
+  title: string;
+  value?: string;
+  onPress?: () => void;
+}
+
+export interface ScanTargetSheetProps {
+  visible: boolean;
+  rows: ScanTargetSheetRow[];
+  onClose: () => void;
+}
+
+export interface CameraNoticeActionProps {
+  label: string;
+  accessibilityHint?: string;
+  disabled?: boolean;
+  onPress: () => void;
+}
+
+export interface CameraEmptyStateFrameProps {
+  children: ReactNode;
+}
+
+export interface ScanDestinationState {
+  destination: ScanDestination;
+  storageLocation: StorageLocation | null;
+  storageLocations: StorageLocation[];
+  canStore: boolean;
+  sortsCards: boolean;
+  storageLocationGuid: string | undefined;
+  setDestination: (destination: ScanDestination) => void;
+}
+
+export interface ScanDestinationSheetProps {
+  visible: boolean;
+  scanDestination: ScanDestinationState;
+  offersSortWithRules: boolean;
+  onClose: () => void;
+}
+
+export interface RetryUnmatchedCardsState {
+  progress: UnmatchedRetryProgress | null;
+  isRetrying: boolean;
+  start: (scanIds: string[]) => Promise<void>;
+  stop: () => void;
+}
+
+export interface UnmatchedCardsInGridSetting {
+  isEnabled: boolean;
+  isLoading: boolean;
+  setEnabled: (isEnabled: boolean) => void;
+}
+
+export interface UnmatchedScanSelectionState {
+  isSelecting: boolean;
+  selectedScanIds: string[];
+  isSelected: (scanId: string) => boolean;
+  startSelecting: () => void;
+  stopSelecting: () => void;
+  toggle: (scanId: string) => void;
+  selectMany: (scanIds: string[]) => void;
+  clear: () => void;
+}
+
+export interface ScanGiftWrapProps {
+  scanId: string | null;
+  isVisible: boolean;
+  children: ReactNode;
+}
+
+export interface ScanGiftWrapSparkleProps {
+  progress: SharedValue<number>;
+  offsetX: number;
+  offsetY: number;
+  sparkle: PixelSprite;
+}
+
+export interface CameraSessionChipProps {
+  label: string;
+  accessibilityLabel: string;
+  onPress: () => void;
+}
+
+export interface OrderSortProgressSheetProps {
+  visible: boolean;
+  binSet: BinSet;
+  bins: BinConfig[];
+  progress: OrderSortProgress;
+  isScanRunning: boolean;
+  onClose: () => void;
+}

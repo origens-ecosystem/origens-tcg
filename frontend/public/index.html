@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="ca" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10151f">
+<meta name="description" content="ORÍGENS TCG - Gestió integral de col·leccions Pokémon TCG">
+<title>ORÍGENS TCG | Application</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    --bg: #10151f;
+    --sidebar: #151c29;
+    --surface: #1b2534;
+    --surface2: #222e40;
+    --border: #303e51;
+    --text: #edf2f8;
+    --muted: #91a0b5;
+    --accent: #56d6c5;
+    --accent2: #b6e77b;
+    --warning: #e8bd68;
+    --danger: #ed8585;
+    --radius: 14px;
+    --shadow: 0 12px 35px rgba(0,0,0,.18);
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f2f5f8;
+    --sidebar: #ffffff;
+    --surface: #ffffff;
+    --surface2: #edf2f6;
+    --border: #dce4ec;
+    --text: #202b3a;
+    --muted: #68778b;
+    --accent: #168f82;
+    --accent2: #649c35;
+    --warning: #a87317;
+    --danger: #c44c4c;
+    --shadow: 0 12px 35px rgba(30,50,70,.07);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    display: grid;
+    grid-template-columns: 258px minmax(0,1fr);
+    min-height: 100vh;
+}
+
+.sidebar {
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 25px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 27px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 9px;
+}
+
+.brand-mark {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: #10151f;
+    font-size: 22px;
+    font-weight: 900;
+    background: linear-gradient(135deg,var(--accent),var(--accent2));
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.brand-sub {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.nav-label {
+    padding: 0 11px;
+    margin-bottom: 9px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nav-item {
+    width: 100%;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    text-align: left;
+    padding: 10px 11px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    transition: background .2s,color .2s;
+}
+
+.nav-item[hidden] {
+    display: none !important;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: var(--surface2);
+    color: var(--accent);
+}
+
+.nav-code {
+    min-width: 35px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.nav-name {
+    font-size: 12px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding: 18px 10px 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.main {
+    min-width: 0;
+    padding: 0 34px 40px;
+}
+
+.topbar {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 30px;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.topbar-title {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search {
+    width: min(270px,30vw);
+    padding: 10px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+}
+
+.search:focus {
+    border-color: var(--accent);
+}
+
+.icon-button {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 10px 13px;
+}
+
+.icon-button:hover {
+    border-color: var(--accent);
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 27px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 11px;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(25px,3vw,34px);
+    letter-spacing: -.8px;
+}
+
+.subtitle {
+    margin-top: 9px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 30px;
+    padding: 7px 11px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--warning);
+}
+
+.dot.green {
+    background: var(--accent);
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 15px;
+    margin-bottom: 29px;
+}
+
+.metric {
+    padding: 19px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius);
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.metric-value {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 13px 0 5px;
+}
+
+.metric-note {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 29px 0 16px;
+}
+
+.section-heading h2 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.section-heading span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 15px;
+}
+
+.module-card {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 19px;
+    text-align: left;
+    color: var(--text);
+    transition: transform .18s,border-color .18s;
+    min-height: 145px;
+}
+
+.module-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+.module-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.module-card-code {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.module-card-status {
+    color: var(--warning);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.module-card h3 {
+    margin: 18px 0 8px;
+    font-size: 14px;
+}
+
+.module-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.panel {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-top: 20px;
+}
+
+.panel h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+
+.panel p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid var(--border);
+    padding: 13px 0;
+    font-size: 12px;
+}
+
+.status-row:last-child {
+    border-bottom: 0;
+}
+
+.status-value {
+    color: var(--warning);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.status-value.active {
+    color: var(--accent);
+}
+
+.empty-state {
+    margin-top: 20px;
+    padding: 25px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.8;
+}
+
+.footer {
+    padding: 28px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+    text-align: center;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media(max-width:1100px) {
+    .metrics {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .module-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:760px) {
+    .app {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: none;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar.open {
+        display: flex;
+    }
+
+    .main {
+        padding: 0 17px 30px;
+    }
+
+    .topbar {
+        min-height: 68px;
+    }
+
+    .mobile-menu {
+        display: inline-block;
+    }
+
+    .search {
+        width: 145px;
+    }
+
+    .page-heading {
+        flex-direction: column;
+    }
+
+    .module-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Scanner preview - limitar mida */
+.scanner-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.scanner-preview > div {
+    position: relative;
+    aspect-ratio: 3/4;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.scanner-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.scanner-preview img:hover {
+    transform: scale(1.05);
+}
+
+.slot-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.7);
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transition: opacity 0.2s, background 0.2s;
+    z-index: 10;
+}
+
+.scanner-preview > div:hover .slot-btn {
+    opacity: 1;
+}
+
+.slot-btn:hover {
+    background: var(--accent);
+    color: var(--black);
+}
+
+/* Scanner results */
+.scanner-results {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.scanner-result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.scanner-result-image {
+    width: 80px;
+    aspect-ratio: 3/4;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.scanner-result-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.scanner-result-name {
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.scanner-result-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.scanner-result-confidence {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.confidence-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--bg-elevated);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #c03028, var(--accent), var(--grass));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.confidence-value {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    width: 44px;
+    text-align: right;
+}
+
+.scanner-result-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-sm {
+    padding: 8px 14px;
+    font-size: 11px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-mark">O</div>
+        <div>
+            <div class="brand-name">ORÍGENS TCG</div>
+            <div class="brand-sub">COLLECTION SYSTEM</div>
+        </div>
+    </div>
+
+    <nav aria-label="Navegació principal">
+        <div class="nav-label">ESPAI DE TREBALL</div>
+
+        <div class="nav-list">
+
+            <button class="nav-item active"
+                data-module="dashboard">
+                <span class="nav-code">⌂</span>
+                <span class="nav-name">Dashboard</span>
+            </button>
+
+            <div class="nav-label">MÒDULS</div>
+
+            <button class="nav-item" data-module="m01">
+                <span class="nav-code">M01</span>
+                <span class="nav-name">Catàleg i coneixement</span>
+            </button>
+
+            <button class="nav-item" data-module="m02">
+                <span class="nav-code">M02</span>
+                <span class="nav-name">Inventari i col·lecció</span>
+            </button>
+
+            <button class="nav-item" data-module="m03">
+                <span class="nav-code">M03</span>
+                <span class="nav-name">Smart Scanner</span>
+            </button>
+
+            <button class="nav-item" data-module="m04">
+                <span class="nav-code">M04</span>
+                <span class="nav-name">Photo Studio</span>
+            </button>
+
+            <button class="nav-item" data-module="m05">
+                <span class="nav-code">M05</span>
+                <span class="nav-name">Gestió física</span>
+            </button>
+
+            <button class="nav-item" data-module="m06">
+                <span class="nav-code">M06</span>
+                <span class="nav-name">Duplicate Management</span>
+            </button>
+
+            <button class="nav-item" data-module="m07">
+                <span class="nav-code">M07</span>
+                <span class="nav-name">Dashboard integral</span>
+            </button>
+
+            <button class="nav-item" data-module="m08">
+                <span class="nav-code">M08</span>
+                <span class="nav-name">Àlbums virtuals</span>
+            </button>
+
+            <button class="nav-item" data-module="m09">
+                <span class="nav-code">M09</span>
+                <span class="nav-name">Analítica i valoració</span>
+            </button>
+
+            <button class="nav-item" data-module="m10">
+                <span class="nav-code">M10</span>
+                <span class="nav-name">Exportació i recuperació</span>
+            </button>
+
+            <button class="nav-item" data-module="m11">
+                <span class="nav-code">M11</span>
+                <span class="nav-name">Web i Android</span>
+            </button>
+
+            <button class="nav-item" data-module="m12">
+                <span class="nav-code">M12</span>
+                <span class="nav-name">Seguretat i governança</span>
+            </button>
+
+        </div>
+    </nav>
+
+    <div class="sidebar-bottom">
+        ORÍGENS AI FACTORY<br>
+        APPLICATION V1.0<br>
+        LOCAL FIRST · OFFLINE
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+            <button class="icon-button mobile-menu"
+                id="mobile-menu" aria-label="Obrir menú">☰</button>
+
+            <span class="topbar-title">
+                ORÍGENS / TCG / APPLICATION
+            </span>
+        </div>
+
+        <div class="topbar-actions">
+
+            <input
+                class="search"
+                id="module-search"
+                type="search"
+                placeholder="Cercar mòdul..."
+                aria-label="Cercar mòdul">
+
+            <button class="icon-button"
+                id="theme-toggle"
+                aria-label="Canviar tema">
+                ☼
+            </button>
+
+        </div>
+
+    </header>
+
+    <section id="app-content" aria-live="polite">
+        <div class="empty-state">Carregant aplicació...</div>
+    </section>
+
+    <footer class="footer">
+        ORÍGENS TCG · LOCAL APPLICATION · V1.0
+        <br>
+        HTML5 · CSS3 · JAVASCRIPT
+    </footer>
+
+</main>
+
+</div>
+
+    <!-- M03 Smart Scanner Module -->
+    <section id="module-scanner" class="module hidden" data-module="scanner">
+      <div class="section-header">
+        <h2 class="section-title">M03 Smart Scanner</h2>
+        <p class="page-subtitle">Puja una foto de la targeta per identificar-la amb pokeum AI</p>
+      </div>
+      <div style="max-width:720px;">
+        <div class="scanner-dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept="image/*" capture="environment" multiple class="sr-only">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <h3>Arrossega i deixa anar les imatges</h3>
+          <p>JPG, PNG, WEBP · Màx 10MB · Múltiples imatges per mode burst</p>
+          <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Seleccionar fitxers
+          </button>
+        </div>
+        <div class="scanner-preview" id="previewGrid"></div>
+        <div class="scanner-results" id="resultsContainer"></div>
+      </div>
+    </section>
+
+    <!-- M02 Inventory Module -->
+    <section id="module-inventory" class="module hidden" data-module="inventory">
+      <div class="section-header">
+        <h2 class="section-title">M02 Inventari i Col·leccions</h2>
+        <div class="section-actions">
+          <button class="btn btn-primary" onclick="openModal('addItemModal')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Afegir Exemplar</button>
+          <button class="btn btn-secondary" onclick="openModal('addCollectionModal')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="12" y1="8" x2="12" y2="16"/></svg> Nova Col·lecció</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="inventoryGrid"></div>
+    </section>
+
+    <!-- M01 Catalog Module -->
+    <section id="module-catalog" class="module hidden" data-module="catalog">
+      <div class="section-header">
+        <h2 class="section-title">M01 Catàleg Pokémon</h2>
+        <div class="section-actions">
+          <div class="search-box" style="width:280px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" placeholder="Cercar targeta, set, número..." id="catalogSearch"></div>
+          <button class="btn btn-secondary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg> Filtres</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- M08 Albums Module -->
+    <section id="module-albums" class="module hidden" data-module="albums">
+      <div class="section-header">
+        <h2 class="section-title">M08 Àlbums Virtuals</h2>
+        <div class="section-actions">
+          <button class="btn btn-primary" onclick="openModal('addAlbumModal')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="12" y1="8" x2="12" y2="16"/></svg> Nou Àlbum</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="albumsGrid"></div>
+    </section>
+
+<script>
+"use strict";
+
+const MODULES = [
+    {
+        id:"m01",
+        code:"M01",
+        name:"Catàleg i coneixement de cartes",
+        description:"Catàleg, fitxes, edicions, col·leccions i identificació."
+    },
+    {
+        id:"m02",
+        code:"M02",
+        name:"Inventari i col·lecció",
+        description:"Exemplars, quantitats, propietat i organització."
+    },
+    {
+        id:"m03",
+        code:"M03",
+        name:"Smart Scanner",
+        description:"Captura i reconeixement de cartes."
+    },
+    {
+        id:"m04",
+        code:"M04",
+        name:"Photo Studio",
+        description:"Fotografies, tractament i evidències visuals."
+    },
+    {
+        id:"m05",
+        code:"M05",
+        name:"Conservació i gestió física",
+        description:"Estat de conservació, ubicacions i historial."
+    },
+    {
+        id:"m06",
+        code:"M06",
+        name:"Advanced Duplicate Management",
+        description:"Grups de duplicats, polítiques, propostes i conflictes."
+    },
+    {
+        id:"m07",
+        code:"M07",
+        name:"Dashboard i navegació",
+        description:"Visió central i accés als mòduls."
+    },
+    {
+        id:"m08",
+        code:"M08",
+        name:"Àlbums virtuals",
+        description:"Àlbums, llistes i col·leccions personalitzades."
+    },
+    {
+        id:"m09",
+        code:"M09",
+        name:"Analítica i valoració",
+        description:"Estadístiques i evolució de la col·lecció."
+    },
+    {
+        id:"m10",
+        code:"M10",
+        name:"Exportació i recuperació",
+        description:"Informes, còpies i restauració governada."
+    },
+    {
+        id:"m11",
+        code:"M11",
+        name:"Aplicació web i Android",
+        description:"Experiència multiplataforma."
+    },
+    {
+        id:"m12",
+        code:"M12",
+        name:"Seguretat i governança",
+        description:"Permisos, auditories i control d'operacions."
+    }
+];
+
+const content = document.getElementById("app-content");
+const search = document.getElementById("module-search");
+
+function renderDashboard(filter = "") {
+
+    const filtered = MODULES.filter(module =>
+        (module.name + module.code + module.description)
+            .toLowerCase()
+            .includes(filter.toLowerCase())
+    );
+
+    content.innerHTML = `
+        <div class="page-heading">
+            <div>
+                <div class="eyebrow">COLLECTION MANAGEMENT SYSTEM</div>
+                <h1>Centre de control</h1>
+                <div class="subtitle">
+                    Benvingut a ORÍGENS TCG.
+                    Gestiona la teva col·lecció des d'un únic entorn.
+                </div>
+            </div>
+
+            <div class="badges">
+                <span class="badge">
+                    <span class="dot green"></span>
+                    LOCAL
+                </span>
+                <span class="badge">
+                    <span class="dot"></span>
+                    MOTORS NO CONNECTATS
+                </span>
+            </div>
+        </div>
+
+        <div class="metrics">
+
+            <div class="metric">
+                <div class="metric-label">Cartes al catàleg</div>
+                <div class="metric-value">—</div>
+                <div class="metric-note">Font de dades pendent</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Exemplars inventariats</div>
+                <div class="metric-value">—</div>
+                <div class="metric-note">Inventari no connectat</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Duplicats identificats</div>
+                <div class="metric-value">—</div>
+                <div class="metric-note">Motor M06 pendent d'integració</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Mòduls disponibles</div>
+                <div class="metric-value">12</div>
+                <div class="metric-note">Navegació inicial construïda</div>
+            </div>
+
+        </div>
+
+        <div class="section-heading">
+            <h2>Els teus mòduls</h2>
+            <span>${filtered.length} mòduls</span>
+        </div>
+
+        <div class="module-grid">
+
+            ${filtered.map(module => `
+                <button class="module-card"
+                    data-open-module="${module.id}">
+
+                    <div class="module-card-head">
+                        <span class="module-card-code">
+                            ${module.code}
+                        </span>
+                        <span class="module-card-status">
+                            INTERFÍCIE BASE
+                        </span>
+                    </div>
+
+                    <h3>${module.name}</h3>
+                    <p>${module.description}</p>
+
+                </button>
+            `).join("")}
+
+        </div>
+
+        <div class="panel">
+            <h2>Estat de l'entorn</h2>
+
+            <div class="status-row">
+                <span>Interfície HTML</span>
+                <span class="status-value active">DISPONIBLE</span>
+            </div>
+
+            <div class="status-row">
+                <span>Backend Python</span>
+                <span class="status-value">PENDENT</span>
+            </div>
+
+            <div class="status-row">
+                <span>API local</span>
+                <span class="status-value">PENDENT</span>
+            </div>
+
+            <div class="status-row">
+                <span>Base de dades</span>
+                <span class="status-value">NO CONNECTADA</span>
+            </div>
+
+            <div class="status-row">
+                <span>Càmera física</span>
+                <span class="status-value">HOLD</span>
+            </div>
+
+        </div>
+    `;
+}
+
+function renderModule(id) {
+
+    const module = MODULES.find(item => item.id === id);
+
+    if (!module) return;
+
+    content.innerHTML = `
+        <div class="page-heading">
+            <div>
+                <div class="eyebrow">
+                    ORÍGENS TCG / ${module.code}
+                </div>
+                <h1>${module.name}</h1>
+                <div class="subtitle">
+                    ${module.description}
+                </div>
+            </div>
+
+            <span class="badge">
+                <span class="dot"></span>
+                EN CONSTRUCCIÓ
+            </span>
+        </div>
+
+        <div class="panel">
+
+            <h2>Estat del mòdul</h2>
+
+            <div class="status-row">
+                <span>Interfície de navegació</span>
+                <span class="status-value active">DISPONIBLE</span>
+            </div>
+
+            <div class="status-row">
+                <span>Funcionalitats de negoci</span>
+                <span class="status-value">PENDENTS</span>
+            </div>
+
+            <div class="status-row">
+                <span>Motor Python</span>
+                <span class="status-value">NO CONNECTAT</span>
+            </div>
+
+            <div class="status-row">
+                <span>Contracte API</span>
+                <span class="status-value">PENDENT</span>
+            </div>
+
+            <div class="status-row">
+                <span>Qualificació funcional</span>
+                <span class="status-value">NOT_VERIFIED</span>
+            </div>
+
+        </div>
+
+        <div class="empty-state">
+
+            <strong>${module.code} · BASE D'INTERFÍCIE</strong>
+
+            <br><br>
+
+            Aquesta secció està preparada per incorporar
+            les funcionalitats reals del mòdul.
+
+            <br>
+
+            No hi ha dades operatives ni motors connectats.
+
+            <br><br>
+
+            <button class="icon-button"
+                data-go-dashboard>
+                Tornar al dashboard
+            </button>
+
+        </div>
+    `;
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function navigate(id) {
+
+    document.querySelectorAll(".nav-item").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.module === id
+        );
+    });
+
+    // Mòduls amb HTML propi - NO cridar renderModule, només mostrar/amagar
+    const modulesWithOwnHTML = ['dashboard', 'catalog', 'inventory', 'scanner', 'albums'];
+    
+    if (modulesWithOwnHTML.includes(id)) {
+        // Amaga tots els mòduls
+        document.querySelectorAll(".module").forEach(m => m.classList.add("hidden"));
+        // Mostra el mòdul demanat
+        const moduleEl = document.getElementById("module-" + id);
+        if (moduleEl) {
+            moduleEl.classList.remove("hidden");
+        }
+        // Per al dashboard, actualitza stats
+        if (id === 'dashboard') {
+            renderDashboard();
+        }
+    } else {
+        // Mòduls sense HTML propi (placeholders) - usa renderModule
+        renderModule(id);
+    }
+
+    document.getElementById("sidebar").classList.remove("open");
+}
+
+document.addEventListener("click", event => {
+
+    const nav = event.target.closest("[data-module]");
+    const card = event.target.closest("[data-open-module]");
+    const dashboard = event.target.closest("[data-go-dashboard]");
+
+    if (nav) navigate(nav.dataset.module);
+
+    if (card) navigate(card.dataset.openModule);
+
+    if (dashboard) navigate("dashboard");
+});
+
+function normalizeModuleSearch(value) {
+    return String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+}
+
+function applyModuleSearch(value) {
+
+    const query = normalizeModuleSearch(value);
+
+    // Filter the twelve modules in the sidebar.
+    document.querySelectorAll(".nav-item").forEach(button => {
+
+        const id = button.dataset.module || "";
+
+        const module = MODULES.find(item => item.id === id);
+
+        const searchableText = module
+            ? `${module.code} ${module.name} ${module.description}`
+            : button.textContent;
+
+        const normalizedText = normalizeModuleSearch(
+            searchableText
+        );
+
+        button.hidden = query.length > 0 &&
+            !normalizedText.includes(query);
+    });
+
+    // Keep dashboard as the active search destination.
+    document.querySelectorAll(".nav-item").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.module === "dashboard"
+        );
+    });
+
+    // Filter dashboard cards using the same query.
+    renderDashboard(value);
+
+    document.getElementById("sidebar").classList.remove("open");
+}
+
+search.addEventListener("input", () => {
+    applyModuleSearch(search.value);
+});
+
+document.getElementById("theme-toggle")
+    .addEventListener("click", () => {
+
+        const html = document.documentElement;
+
+        html.dataset.theme =
+            html.dataset.theme === "dark" ? "light" : "dark";
+    });
+
+document.getElementById("mobile-menu")
+    .addEventListener("click", () => {
+
+        document.getElementById("sidebar")
+            .classList.toggle("open");
+    });
+
+window.ORIGENS_TCG = Object.freeze({
+    version:"1.0.0",
+    build:"TCG-HTML-001",
+    modules:MODULES.length,
+    backend:"NOT_CONNECTED",
+    database:"NOT_CONNECTED",
+    camera:"HOLD"
+});
+
+renderDashboard();
+
+// ==================== SCANNER FUNCTIONS ====================
+function initScanner() {
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const previewGrid = document.getElementById('previewGrid');
+    const resultsContainer = document.getElementById('resultsContainer');
+
+    ['dragenter','dragover','dragleave','drop'].forEach(evt => dropzone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); }));
+    ['dragenter','dragover'].forEach(evt => dropzone.addEventListener(evt, () => dropzone.classList.add('active')));
+    ['dragleave','drop'].forEach(evt => dropzone.addEventListener(evt, () => dropzone.classList.remove('active')));
+    dropzone.addEventListener('drop', e => { const files = e.dataTransfer.files; handleFiles(files); });
+    document.getElementById('fileInput').addEventListener('change', e => handleFiles(e.target.files));
+
+    function handleFiles(files) {
+        if (!files.length) return;
+        previewGrid.innerHTML = '';
+        previewGrid.style.display = 'grid';
+        resultsContainer.innerHTML = '';
+        resultsContainer.style.display = 'none';
+        Array.from(files).slice(0, 5).forEach((file, i) => {
+            if (!file.type.startsWith('image/')) return;
+            const url = URL.createObjectURL(file);
+            const div = document.createElement('div');
+            div.style.position = 'relative';
+            div.innerHTML = `<img src="${url}" alt="${file.name}" loading="lazy"><button class="slot-btn" onclick="this.parentElement.remove(); checkPreviewEmpty()" aria-label="Eliminar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+            previewGrid.appendChild(div);
+        });
+        previewGrid.style.display = 'grid';
+    }
+    window.checkPreviewEmpty = () => { if (previewGrid.children.length === 0) previewGrid.style.display = 'none'; };
+}
+
+document.getElementById('fileInput')?.addEventListener('change', async function() {
+    const files = this.files;
+    if (!files.length) return;
+    const resultsContainer = document.getElementById('resultsContainer');
+    resultsContainer.innerHTML = '';
+    resultsContainer.style.display = 'block';
+    for (const file of Array.from(files).slice(0, 5)) {
+        if (!file.type.startsWith('image/')) continue;
+        const fd = new FormData(); fd.append('file', file); fd.append('top_k', '5');
+        const card = document.createElement('div');
+        card.className = 'scanner-result-card';
+        card.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted)">Identificant...</div>';
+        resultsContainer.appendChild(card);
+        try {
+            const res = await fetch(`${POKEUM_BASE}/identify`, { method: 'POST', body: fd });
+            const data = await res.json();
+            renderScannerResult(card, data, file);
+        } catch (e) {
+            card.innerHTML = `<div style="padding:20px;color:#c03028">Error: ${e.message}</div>`;
+        }
+    }
+    this.value = '';
+});
+
+function renderScannerResult(card, data, file) {
+    const match = data.match;
+    const url = URL.createObjectURL(file);
+    card.innerHTML = `
+        <img class="scanner-result-image" src="${url}" alt="Scan">
+        <div class="scanner-result-info">
+            <div class="scanner-result-name">${match ? match.name : 'No identificada'}</div>
+            <div class="scanner-result-meta">
+                ${match ? `<span>${match.set?.name} ${match.number}</span>` : ''}
+                ${match ? `<span>${match.rarity}</span>` : ''}
+                ${data.status ? `<span class="${data.status === 'confident' ? 'stat-trend up' : 'stat-trend down'}">${data.status}</span>` : ''}
+            </div>
+            <div class="scanner-result-confidence">
+                <div class="confidence-bar"><div class="confidence-fill" style="width:${match?.confidence ? match.confidence * 100 : 0}%"></div></div>
+                <span class="confidence-value">${match?.confidence ? Math.round(match.confidence * 100) + '%' : '0%'}</span>
+            </div>
+            <div class="scanner-result-actions">
+                <button class="btn btn-primary btn-sm" onclick="addScanToInventory('${data.match?.card_id}')">Afegir a l'inventari</button>
+                <button class="btn btn-secondary btn-sm" onclick="this.closest('.scanner-result-card').remove()">Descartar</button>
+            </div>
+        </div>
+    `;
+}
+
+function addScanToInventory(cardId) {
+    if (!cardId) return toast('No hi ha card_id', 'warning');
+    toast(`Afegint ${cardId} a l'inventari...`, 'info');
+}
+
+// ==================== MODALS ====================
+function initModals() {
+    document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+}
+
+function openModal(modalId) {
+    const modalBody = document.getElementById('modalBody');
+    const modalFooter = document.getElementById('modalFooter');
+    const modalTitle = document.getElementById('modalTitle');
+
+    const templates = {
+        addItemModal: {
+            title: 'Afegir Exemplar',
+            body: `
+                <form id="addItemForm" onsubmit="submitAddItem(event)">
+                    <div class="form-row">
+                        <div class="form-group"><label class="form-label">Card ID *</label><input class="form-input" name="card_id" placeholder="base1-1" required></div>
+                        <div class="form-group"><label class="form-label">Quantitat *</label><input class="form-input" name="quantity" type="number" min="1" value="1" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label class="form-label">Condició</label><select class="form-select" name="condition"><option>Near Mint</option><option>Mint</option><option>Excellent</option><option>Good</option><option>Light Played</option><option>Played</option><option>Poor</option></select></div>
+                        <div class="form-group"><label class="form-label">Idioma</label><select class="form-select" name="language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="jp">日本語</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label class="form-label">Foil</label><div class="form-checkbox"><input type="checkbox" name="foil" id="foil"><label for="foil">Sí</label></div></div>
+                        <div class="form-group"><label class="form-label">Signed</label><div class="form-checkbox"><input type="checkbox" name="signed" id="signed"><label for="signed">Sí</label></div></div>
+                    </div>
+                    <div class="form-group"><label class="form-label">Col·lecció</label><select class="form-select" name="collection_id" id="itemCollectionId"><option value="">Cap</option></select></div>
+                    <div class="form-group"><label class="form-label">Ubicació</label><select class="form-select" name="location_id" id="itemLocationId"><option value="">Cap</option></select></div>
+                    <div class="form-group"><label class="form-label">Preu compra (€)</label><input class="form-input" name="purchase_price" type="number" step="0.01" min="0"></div>
+                    <div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" name="notes" rows="3" placeholder="Notes addicionals..."></textarea></div>
+                </form>
+            `,
+            footer: `<button class="btn btn-secondary" onclick="closeModal()">Cancel·lar</button><button class="btn btn-primary" onclick="submitAddItem(event)">Afegir Exemplar</button>`
+        },
+        addCollectionModal: {
+            title: 'Nova Col·lecció',
+            body: `
+                <form id="addCollectionForm" onsubmit="submitAddCollection(event)">
+                    <div class="form-group"><label class="form-label">Nom *</label><input class="form-input" name="name" placeholder="La meva col·lecció Base Set" required></div>
+                    <div class="form-group"><label class="form-label">Descripció</label><textarea class="form-textarea" name="description" rows="3" placeholder="Descripció opcional..."></textarea></div>
+                    <div class="form-group"><label class="form-label">Moneda</label><select class="form-select" name="currency"><option value="EUR">EUR (€)</option><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option></select></div>
+                    <div class="form-group"><label class="form-label">Pública</label><div class="form-checkbox"><input type="checkbox" name="is_public" id="collPublic"><label for="collPublic">Visible per altres usuaris</label></div></div>
+                </form>
+            `,
+            footer: `<button class="btn btn-secondary" onclick="closeModal()">Cancel·lar</button><button class="btn btn-primary" onclick="submitAddCollection(event)">Crear Col·lecció</button>`
+        },
+        addAlbumModal: {
+            title: 'Nou Àlbum Virtual',
+            body: `
+                <form id="addAlbumForm" onsubmit="submitAddAlbum(event)">
+                    <div class="form-group"><label class="form-label">Nom *</label><input class="form-input" name="name" placeholder="El meu àlbum Base Set" required></div>
+                    <div class="form-group"><label class="form-label">Descripció</label><textarea class="form-textarea" name="description" rows="3" placeholder="Descripció de l'àlbum..."></textarea></div>
+                    <div class="form-group"><label class="form-label">Imatge de portada (URL)</label><input class="form-input" name="cover_image_url" placeholder="https://..."></div>
+                    <div class="form-group"><label class="form-label">Pública</label><div class="form-checkbox"><input type="checkbox" name="is_public" id="albumPublic"><label for="albumPublic">Visible per altres usuaris</label></div></div>
+                    <div class="form-group"><label class="form-label">Tags (separats per comes)</label><input class="form-input" name="tags" placeholder="base-set, favorites, graded"></div>
+                </form>
+            `,
+            footer: `<button class="btn btn-secondary" onclick="closeModal()">Cancel·lar</button><button class="btn btn-primary" onclick="submitAddAlbum(event)">Crear Àlbum</button>`
+        }
+    };
+
+    const t = templates[modalId];
+    if (!t) return;
+    document.getElementById('modalTitle').textContent = t.title;
+    document.getElementById('modalBody').innerHTML = t.body;
+    document.getElementById('modalFooter').innerHTML = t.footer;
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (modalId === 'addItemModal') { populateCollectionSelects(); }
+}
+
+function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+async function submitAddItem(e) {
+    e.preventDefault();
+    const form = e.target;
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.quantity = parseInt(data.quantity);
+    data.foil = data.foil === 'on';
+    data.signed = data.signed === 'on';
+    data.collection_id = data.collection_id || null;
+    data.location_id = data.location_id || null;
+    try {
+        await apiFetch('/inventory', { method: 'POST', body: JSON.stringify(data) });
+        toast('Exemplar afegit correctament', 'success');
+        closeModal();
+        await loadInventory();
+    } catch (err) { toast(err.message, 'error'); }
+}
+
+async function submitAddCollection(e) {
+    e.preventDefault();
+    const form = e.target;
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.is_public = data.is_public === 'on';
+    try {
+        await apiFetch('/collections', { method: 'POST', body: JSON.stringify(data) });
+        toast('Col·lecció creada', 'success');
+        closeModal();
+        await loadInventory();
+    } catch (err) { toast(err.message, 'error'); }
+}
+
+async function submitAddAlbum(e) {
+    e.preventDefault();
+    const form = e.target;
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.is_public = data.is_public === 'on';
+    data.tags = data.tags ? data.tags.split(',').map(t => t.trim()).filter(Boolean) : [];
+    try {
+        await apiFetch('/albums', { method: 'POST', body: JSON.stringify(data) });
+        toast('Àlbum creat', 'success');
+        closeModal();
+        await loadAlbums();
+    } catch (err) { toast(err.message, 'error'); }
+}
+
+function populateCollectionSelects() {
+    document.querySelectorAll('[id$="CollectionId"], [id$="collectionId"]').forEach(sel => {
+        sel.innerHTML = '<option value="">Selecciona col·lecció</option>' + collectionsData.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    });
+}
+
+function populateLocationSelects() {
+    // TODO: load locations
+}
+
+function toast(message, type = 'info') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    const icons = { success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/>', error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>', info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>', warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>' };
+    toast.innerHTML = `<span class="toast-icon">${icons[type]}</span><span class="toast-message">${message}</span><button class="toast-close" onclick="this.parentElement.remove()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+    document.getElementById('toastContainer').appendChild(toast);
+    setTimeout(() => toast.remove(), 5000);
+}
+
+function showSetDetail(setId) { toast(`Detall del set ${setId} - en desenvolupament`, 'info'); }
+function openAlbum(albumId) { toast(`Obrint àlbum ${albumId} - en desenvolupament`, 'info'); }
+
+const POKEUM_BASE = 'http://127.0.0.1:8000/api';
+
+function handleFiles(files) {
+    const previewGrid = document.getElementById('previewGrid');
+    const resultsContainer = document.getElementById('resultsContainer');
+    if (!files || !files.length) return;
+    previewGrid.innerHTML = '';
+    previewGrid.style.display = 'grid';
+    const resultsContainerEl = document.getElementById('resultsContainer');
+    if (resultsContainerEl) {
+        resultsContainerEl.innerHTML = '';
+        resultsContainerEl.style.display = 'none';
+    }
+    Array.from(files).slice(0, 5).forEach((file, i) => {
+        if (!file.type.startsWith('image/')) return;
+        const url = URL.createObjectURL(file);
+        const div = document.createElement('div');
+        div.style.position = 'relative';
+        div.innerHTML = `<img src="${url}" alt="${file.name}" loading="lazy"><button class="slot-btn" onclick="this.parentElement.remove(); checkPreviewEmpty()" aria-label="Eliminar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+        previewGrid.appendChild(div);
+    });
+    previewGrid.style.display = 'grid';
+}
+
+function checkPreviewEmpty() {
+    const previewGrid = document.getElementById('previewGrid');
+    if (previewGrid && previewGrid.children.length === 0) previewGrid.style.display = 'none';
+}
+
+async function identifyImages(files) {
+    const resultsContainer = document.getElementById('resultsContainer');
+    if (!resultsContainer) return;
+    resultsContainer.innerHTML = '';
+    resultsContainer.style.display = 'block';
+    
+    for (const file of Array.from(files).slice(0, 5)) {
+        if (!file.type.startsWith('image/')) continue;
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('top_k', '5');
+        const card = document.createElement('div');
+        card.className = 'scanner-result-card';
+        card.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted)">Identificant...</div>';
+        resultsContainer.appendChild(card);
+        try {
+            const res = await fetch(`${POKEUM_BASE}/identify`, { method: 'POST', body: fd });
+            const data = await res.json();
+            renderScannerResult(card, data, file);
+        } catch (e) {
+            card.innerHTML = `<div style="padding:20px;color:#c03028">Error: ${e.message}</div>`;
+        }
+    }
+}
+
+function renderScannerResult(card, data, file) {
+    const match = data.match;
+    const url = URL.createObjectURL(file);
+    card.innerHTML = `
+        <img class="scanner-result-image" src="${url}" alt="Scan">
+        <div class="scanner-result-info">
+            <div class="scanner-result-name">${match ? match.name : 'No identificada'}</div>
+            <div class="scanner-result-meta">
+                ${match ? `<span>${match.set?.name} ${match.number}</span>` : ''}
+                ${match ? `<span>${match.rarity}</span>` : ''}
+                ${data.status ? `<span class="${data.status === 'confident' ? 'stat-trend up' : 'stat-trend down'}">${data.status}</span>` : ''}
+            </div>
+            <div class="scanner-result-confidence">
+                <div class="confidence-bar"><div class="confidence-fill" style="width:${match?.confidence ? match.confidence * 100 : 0}%"></div></div>
+                <span class="confidence-value">${match?.confidence ? Math.round(match.confidence * 100) + '%' : '0%'}</span>
+            </div>
+            <div class="scanner-result-actions">
+                <button class="btn btn-primary btn-sm" onclick="addScanToInventory('${data.match?.card_id}')">Afegir a l'inventari</button>
+                <button class="btn btn-secondary btn-sm" onclick="this.closest('.scanner-result-card').remove()">Descartar</button>
+            </div>
+        </div>
+    `;
+}
+
+function addScanToInventory(cardId) {
+    if (!cardId) return toast('No hi ha card_id', 'warning');
+    toast(`Afegint ${cardId} a l'inventari...`, 'info');
+}
+
+function initScanner() {
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const previewGrid = document.getElementById('previewGrid');
+    const resultsContainer = document.getElementById('resultsContainer');
+
+    ['dragenter','dragover','dragleave','drop'].forEach(evt => dropzone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); }));
+    ['dragenter','dragover'].forEach(evt => dropzone.addEventListener(evt, () => dropzone.classList.add('active')));
+    ['dragleave','drop'].forEach(evt => dropzone.addEventListener(evt, () => dropzone.classList.remove('active')));
+    dropzone.addEventListener('drop', e => { const files = e.dataTransfer.files; handleFiles(files); });
+    fileInput.addEventListener('change', e => identifyImages(e.target.files));
+    
+    window.checkPreviewEmpty = () => { 
+        const pg = document.getElementById('previewGrid');
+        if (pg && pg.children.length === 0) pg.style.display = 'none'; 
+    };
+}
+
+async function identifyImages(files) {
+    const resultsContainer = document.getElementById('resultsContainer');
+    if (!resultsContainer) return;
+    resultsContainer.innerHTML = '';
+    resultsContainer.style.display = 'block';
+    
+    for (const file of Array.from(files).slice(0, 5)) {
+        if (!file.type.startsWith('image/')) continue;
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('top_k', '5');
+        const card = document.createElement('div');
+        card.className = 'scanner-result-card';
+        card.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted)">Identificant...</div>';
+        resultsContainer.appendChild(card);
+        try {
+            const res = await fetch(`${POKEUM_BASE}/identify`, { method: 'POST', body: fd });
+            const data = await res.json();
+            renderScannerResult(card, data, file);
+        } catch (e) {
+            card.innerHTML = `<div style="padding:20px;color:#c03028">Error: ${e.message}</div>`;
+        }
+    }
+}
+
+function renderScannerResult(card, data, file) {
+    const match = data.match;
+    const url = URL.createObjectURL(file);
+    card.innerHTML = `
+        <img class="scanner-result-image" src="${url}" alt="Scan">
+        <div class="scanner-result-info">
+            <div class="scanner-result-name">${match ? match.name : 'No identificada'}</div>
+            <div class="scanner-result-meta">
+                ${match ? `<span>${match.set?.name} ${match.number}</span>` : ''}
+                ${match ? `<span>${match.rarity}</span>` : ''}
+                ${data.status ? `<span class="${data.status === 'confident' ? 'stat-trend up' : 'stat-trend down'}">${data.status}</span>` : ''}
+            </div>
+            <div class="scanner-result-confidence">
+                <div class="confidence-bar"><div class="confidence-fill" style="width:${match?.confidence ? match.confidence * 100 : 0}%"></div></div>
+                <span class="confidence-value">${match?.confidence ? Math.round(match.confidence * 100) + '%' : '0%'}</span>
+            </div>
+            <div class="scanner-result-actions">
+                <button class="btn btn-primary btn-sm" onclick="addScanToInventory('${data.match?.card_id}')">Afegir a l'inventari</button>
+                <button class="btn btn-secondary btn-sm" onclick="this.closest('.scanner-result-card').remove()">Descartar</button>
+            </div>
+        </div>
+    `;
+}
+
+function addScanToInventory(cardId) {
+    if (!cardId) return toast('No hi ha card_id', 'warning');
+    toast(`Afegint ${cardId} a l'inventari...`, 'info');
+}
+
+function initScanner() {
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const previewGrid = document.getElementById('previewGrid');
+    const resultsContainer = document.getElementById('resultsContainer');
+
+    ['dragenter','dragover','dragleave','drop'].forEach(evt => dropzone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); }));
+    ['dragenter','dragover'].forEach(evt => dropzone.addEventListener(evt, () => dropzone.classList.add('active')));
+    ['dragleave','drop'].forEach(evt => dropzone.addEventListener(evt, () => dropzone.classList.remove('active')));
+    dropzone.addEventListener('drop', e => { const files = e.dataTransfer.files; handleFiles(files); });
+    fileInput.addEventListener('change', e => identifyImages(e.target.files));
+    
+    window.checkPreviewEmpty = () => { 
+        const pg = document.getElementById('previewGrid');
+        if (pg && pg.children.length === 0) pg.style.display = 'none'; 
+    };
+}
+
+window.checkPreviewEmpty = () => { 
+    const pg = document.getElementById('previewGrid');
+    if (pg && pg.children.length === 0) pg.style.display = 'none'; 
+};
+
+function handleFiles(files) {
+    const previewGrid = document.getElementById('previewGrid');
+    const resultsContainer = document.getElementById('resultsContainer');
+    if (!files || !files.length) return;
+    previewGrid.innerHTML = '';
+    previewGrid.style.display = 'grid';
+    const resultsContainerEl = document.getElementById('resultsContainer');
+    if (resultsContainerEl) {
+        resultsContainerEl.innerHTML = '';
+        resultsContainerEl.style.display = 'none';
+    }
+    Array.from(files).slice(0, 5).forEach((file, i) => {
+        if (!file.type.startsWith('image/')) return;
+        const url = URL.createObjectURL(file);
+        const div = document.createElement('div');
+        div.style.position = 'relative';
+        div.innerHTML = `<img src="${url}" alt="${file.name}" loading="lazy"><button class="slot-btn" onclick="this.parentElement.remove(); checkPreviewEmpty()" aria-label="Eliminar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+        previewGrid.appendChild(div);
+    });
+    previewGrid.style.display = 'grid';
+}
+
+function checkPreviewEmpty() {
+    const previewGrid = document.getElementById('previewGrid');
+    if (previewGrid && previewGrid.children.length === 0) previewGrid.style.display = 'none';
+}
+
+async function identifyImages(files) {
+    const resultsContainer = document.getElementById('resultsContainer');
+    if (!resultsContainer) return;
+    resultsContainer.innerHTML = '';
+    resultsContainer.style.display = 'block';
+    
+    for (const file of Array.from(files).slice(0, 5)) {
+        if (!file.type.startsWith('image/')) continue;
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('top_k', '5');
+        const card = document.createElement('div');
+        card.className = 'scanner-result-card';
+        card.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted)">Identificant...</div>';
+        resultsContainer.appendChild(card);
+        try {
+            const res = await fetch(`${POKEUM_BASE}/identify`, { method: 'POST', body: fd });
+            const data = await res.json();
+            renderScannerResult(card, data, file);
+        } catch (e) {
+            card.innerHTML = `<div style="padding:20px;color:#c03028">Error: ${e.message}</div>`;
+        }
+    }
+}
+
+function renderScannerResult(card, data, file) {
+    const match = data.match;
+    const url = URL.createObjectURL(file);
+    card.innerHTML = `
+        <img class="scanner-result-image" src="${url}" alt="Scan">
+        <div class="scanner-result-info">
+            <div class="scanner-result-name">${match ? match.name : 'No identificada'}</div>
+            <div class="scanner-result-meta">
+                ${match ? `<span>${match.set?.name} ${match.number}</span>` : ''}
+                ${match ? `<span>${match.rarity}</span>` : ''}
+                ${data.status ? `<span class="${data.status === 'confident' ? 'stat-trend up' : 'stat-trend down'}">${data.status}</span>` : ''}
+            </div>
+            <div class="scanner-result-confidence">
+                <div class="confidence-bar"><div class="confidence-fill" style="width:${match?.confidence ? match.confidence * 100 : 0}%"></div></div>
+                <span class="confidence-value">${match?.confidence ? Math.round(match.confidence * 100) + '%' : '0%'}</span>
+            </div>
+            <div class="scanner-result-actions">
+                <button class="btn btn-primary btn-sm" onclick="addScanToInventory('${data.match?.card_id}')">Afegir a l'inventari</button>
+                <button class="btn btn-secondary btn-sm" onclick="this.closest('.scanner-result-card').remove()">Descartar</button>
+            </div>
+        </div>
+    `;
+}
+
+function addScanToInventory(cardId) {
+    if (!cardId) return toast('No hi ha card_id', 'warning');
+    toast(`Afegint ${cardId} a l'inventari...`, 'info');
+}
+
+function initScanner() {
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const previewGrid = document.getElementById('previewGrid');
+    const resultsContainer = document.getElementById('resultsContainer');
+
+    ['dragenter','dragover','dragleave','drop'].forEach(evt => dropzone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); }));
+    ['dragenter','dragover'].forEach(evt => dropzone.addEventListener(evt, () => dropzone.classList.add('active')));
+    ['dragleave','drop'].forEach(evt => dropzone.addEventListener(evt, () => dropzone.classList.remove('active')));
+    dropzone.addEventListener('drop', e => { const files = e.dataTransfer.files; handleFiles(files); });
+    fileInput.addEventListener('change', e => identifyImages(e.target.files));
+    
+    window.checkPreviewEmpty = () => { 
+        const pg = document.getElementById('previewGrid');
+        if (pg && pg.children.length === 0) pg.style.display = 'none'; 
+    };
+}
+
+window.checkPreviewEmpty = () => { 
+    const pg = document.getElementById('previewGrid');
+    if (pg && pg.children.length === 0) pg.style.display = 'none'; 
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+export const MAX_CONNECTED_SORTERS = 3;
+
+export const DEVICE_NAME_MAX_LENGTH = 50;
+export const SORTER_BLUETOOTH_NAME_MAX_BYTES = 29;
+export const SORTER_NAME_UNSAFE_CHARACTERS = /["\\\u0000-\u001f\u007f-\u009f]/g;
+export const RECENT_SORTERS_MAX = 5;
+
+export const STORAGE_LOCATION_NAME_MAX_LENGTH = 50;
+export const STORAGE_LOCATION_CAPACITY_MAX = 100_000;
+export const STORAGE_LOCATION_BATCH_SIZE_MAX = 10_000;
+export const STORAGE_LOCATION_SERIES_COUNT_MAX = 100;
+export const STORAGE_LOCATION_SERIES_START_MAX = 100_000;
+export const PRESET_FILL_STORAGE_LOCATIONS_MAX = 200;
+export const STORAGE_LOCATION_BULK_MAX = 500;
+export const STORAGE_LOCATION_NAME_TAKEN_MESSAGE = "That name is already used.";
+export const STORAGE_SEARCH_RESULT_LIMIT = 100;
+export const STORAGE_VERIFY_CARDS_MAX = 2_000;
+export const STORAGE_SEARCH_QUERY_MAX_LENGTH = 100;
+export const STORAGE_MOVE_CARDS_MAX = 10_000;
+export const STORAGE_CARDS_PAGE_SIZE = 50;
+export const STORAGE_CARDS_PAGE_SIZE_MAX = 200;
+
+export const CHAOS_BIN_SIZE_MAX = 10_000;
+export const STORAGE_LOCATION_SORTS = ["name", "recent", "fullest"] as const;
+export const STORAGE_LOCATION_SORT_PARAM = "sort";
+export const STORAGE_LOCATION_SUMMARY_PARAM = "includeSummary";

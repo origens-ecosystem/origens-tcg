@@ -1,0 +1,110 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: origens-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-origens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-origens}
+      POSTGRES_DB: ${POSTGRES_DB:-origens_tcg}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-origens} -d ${POSTGRES_DB:-origens_tcg}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - origens-network
+
+  # Redis
+  redis:
+    image: redis:7-alpine
+    container_name: origens-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - origens-network
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: origens-backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-origens}:${POSTGRES_PASSWORD:-origens}@postgres:5432/${POSTGRES_DB:-origens_tcg}
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: ${SECRET_KEY:-your-super-secret-key-change-in-production-min-32-chars}
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      REFRESH_TOKEN_EXPIRE_DAYS: 7
+      CORS_ORIGINS: http://localhost:5500,http://localhost:3000
+      POKEUM_BASE_URL: http://pokeum:8000/api
+      DEBUG: "true"
+      LOG_LEVEL: INFO
+    ports:
+      - "8001:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - origens-network
+    volumes:
+      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Pokeum Service (Scanner)
+  pokeum:
+    build:
+      context: ./pokeum
+      dockerfile: Dockerfile
+    container_name: origens-pokeum
+    environment:
+      POKEUM_HOST: 0.0.0.0
+      POKEUM_PORT: 8000
+      POKEUM_DEBUG: "true"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./pokeum:/app
+      - pokeum_data:/app/data
+    networks:
+      - origens-network
+    command: python main.py serve --host 0.0.0.0 --port 8000
+
+  # Frontend (Development)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: origens-frontend
+    ports:
+      - "5500:5500"
+    volumes:
+      - ./frontend/public:/app/public
+    networks:
+      - origens-network
+    command: http-server -p 5500 -a 0.0.0.0 -c-1
+
+volumes:
+  postgres_data:
+  redis_data:
+  pokeum_data:
+
+networks:
+  origens-network:
+    driver: bridge

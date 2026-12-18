@@ -1,0 +1,104 @@
+export const DECIMAL_INPUT_PATTERN = /^\d*\.?\d{0,2}$/;
+export const SIGNED_DECIMAL_INPUT_PATTERN = /^-?\d*\.?\d{0,2}$/;
+export const BUTTON_HEIGHTS = { sm: 34, md: 44, lg: 52 } as const;
+export const IOS_BUTTON_CONTROL_SIZES = { sm: "small", md: "large", lg: "extraLarge" } as const;
+export const IOS_BUTTON_LABEL_FONT_SIZES = { sm: 15, md: 17, lg: 17 } as const;
+export const IOS_BUTTON_ICON_SIZE = 17;
+export const IOS_BUTTON_STYLES = {
+  primary: "glassProminent",
+  secondary: "glass",
+  destructive: "glassProminent",
+  ghost: "borderless",
+  apple: "borderedProminent",
+} as const;
+export const IOS_ICON_BUTTON_STYLES = {
+  neutral: "glass",
+  primary: "glassProminent",
+  plain: "borderless",
+  camera: "glass",
+} as const;
+export const MIN_TOUCH_TARGET = 44;
+export const CAMERA_TEXT_ROW_PRESSABLE_HEIGHT = 36;
+export const CAMERA_TEXT_ROW_HIT_SLOP = (MIN_TOUCH_TARGET - CAMERA_TEXT_ROW_PRESSABLE_HEIGHT) / 2;
+export const CHIP_MIN_HEIGHT = 36;
+export const COMPACT_CONTROL_MIN_HEIGHT = 32;
+export const COUNT_BADGE_MIN_SIZE = 16;
+export const COUNT_BADGE_LINE_HEIGHT = 14;
+export const TOP_BAR_HEIGHT = 44;
+export const TOP_BAR_BRAND_ICON_SIZE = 34;
+export const TOP_BAR_SWITCHER_HEIGHT = 32;
+export const TOP_BAR_AVATAR_SIZE = 28;
+export const PRESSED_OPACITY = 0.7;
+export const QUICK_ACTION_ICON_SIZE = 52;
+export const INPUT_HEIGHT = 48;
+export const SEARCH_INPUT_CLEAR_BUTTON_HIT_SLOP = 12;
+export const SEARCH_INPUT_HEIGHT = 44;
+export const LIST_ROW_MIN_HEIGHT = 48;
+export const LIST_ROW_ICON_SIZE = 36;
+export const PAGE_HEADER_ICON_BUTTON_SIZE = 40;
+export const IOS_HEADER_BAR_ICON_BUTTON_SIZE = 36;
+export const SKELETON_PULSE_MS = 900;
+export const DISABLED_OPACITY = 0.5;
+export const PILL_STATUS_LETTER_SPACING = 0.3;
+export const SLIDER_THUMB_SIZE = 24;
+export const SLIDER_TRACK_HEIGHT = 4;
+export const SLIDER_HIT_HEIGHT = 40;
+export const ICON_BADGE_SIZE = 36;
+
+export const GRADIENT_BURST_SIZE = 360;
+export const GRADIENT_BURST_CENTER = 32;
+export const GRADIENT_BURST_STOPS = [
+  { offset: "0", opacity: 0.45 },
+  { offset: "0.35", opacity: 0.3 },
+  { offset: "1", opacity: 0 },
+] as const;
+
+export const THEME_PREFERENCES = ["light", "dark", "system"] as const;
+
+export const SHUTTER_SIZE = 64;
+export const SHUTTER_ICON_SIZE = 26;
+export const CAMERA_TOP_SCRIM_GRADIENT =
+  "linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.6) 65%, rgba(0, 0, 0, 0) 100%)";
+export const CAMERA_TEXT_SHADOW = {
+  textShadowColor: "rgba(0, 0, 0, 0.75)",
+  textShadowOffset: { width: 0, height: 1 },
+  textShadowRadius: 3,
+} as const;
+export const MULTILINE_INPUT_MIN_HEIGHT = 200;
+export const LIST_SKELETON_TITLE_WIDTHS = ["55%", "45%", "35%"] as const;
+export const LIST_SKELETON_SUBTITLE_WIDTHS = ["35%", "25%", "30%"] as const;
+export const SECTION_SKELETON_HEADER_MIN_HEIGHT = 28;
+export const SWITCH_ROW_SKELETON_SWITCH_SIZE = { width: 51, height: 31 } as const;
+export const PILL_MIN_HEIGHT = 20;
+export const SHEET_MAX_HEIGHT_RATIO = 0.85;
+export const IOS_SHEET_TOP_PADDING = 24;
+
+export const SHEET_HEADER_SIDE_MIN_WIDTH = 36;
+export const ANDROID_SHEET_TOP_PADDING = 0;
+export const SHEET_DISMISS_FALLBACK_MS = 1000;
+
+export const CALLOUT_ERROR_FADE_IN_MS = 200;
+export const TRANSIENT_ENTER_MS = 200;
+export const TRANSIENT_EXIT_MS = 140;
+export const CHECK_MARK_ENTER_MS = 120;
+export const PROGRESS_BAR_CHANGE_MS = 240;
+export const TOAST_DEFAULT_DURATION_MS = 4000;
+export const TOAST_UNDO_DURATION_MS = 6000;
+export const TOAST_SCREEN_READER_DURATION_MULTIPLIER = 3;
+export const TOAST_BOTTOM_OFFSET = 72;
+export const TOAST_FADE_MS = 160;
+export const EMPTY_STATE_ICON_SIZE = 56;
+export const PROGRESS_BAR_HEIGHT = 6;
+export const CHECKBOX_INDICATOR_SIZE = 24;
+
+export const FOIL_GRADIENT_STOPS = [
+  { offset: "0", color: "#e879f9" },
+  { offset: "0.5", color: "#22d3ee" },
+  { offset: "1", color: "#fcd34d" },
+] as const;
+
+export const FOIL_TEXT_COLOR = "#0a0a0a";
+
+export const FOIL_FRAME_WIDTH = 2;
+
+export const FOIL_PILL_OVER_CARD_ART_SHADOW = "0px 1px 4px rgba(0, 0, 0, 0.45)";

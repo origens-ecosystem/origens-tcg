@@ -1,0 +1,31 @@
+import type { CardReservationRequestGroup, MyCardReservation } from "@magic-vault/shared";
+import type { ScanLockInfo } from "@magic-vault/shared";
+import type { TradeOffer } from "@magic-vault/shared";
+import type { AnnouncementSeverity } from "@magic-vault/shared";
+
+export type { ScanLockInfo };
+
+export interface AppAlert {
+  id: string;
+  severity: AnnouncementSeverity;
+  message: string;
+  link?: string | null;
+}
+
+export interface AlertsSheetProps {
+  visible: boolean;
+  alerts: AppAlert[];
+  tradeOffers: TradeOffer[];
+  reservationAlerts: MyCardReservation[];
+  reservationRequestsToPull: CardReservationRequestGroup[];
+  onOpenTradeOffer: (guid: string) => void;
+  onOpenReservations: () => void;
+  onOpenReservationRequests: () => void;
+  onClose: () => void;
+}
+
+
+export interface AlertsRefresh {
+  refresh: () => Promise<boolean>;
+  isRefreshing: boolean;
+}

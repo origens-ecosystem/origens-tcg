@@ -1,0 +1,86 @@
+import type { SortOnlyScanRequest } from "@magic-vault/shared";
+import { Hono } from "hono";
+import { authQuery } from "../../db";
+import {
+  acquireDeviceLease,
+  UNIDENTIFIED_SORTER_LEASE_KEY,
+} from "../../lib/device-leases";
+import { recordDeviceSorted } from "../../lib/device-alerts";
+import {
+  consumeDailyScan,
+  dailyScanLimitForPlan,
+  dailyScanLimitMessage,
+  getScansToday,
+} from "../../lib/scan-usage";
+import {
+  markRequestAsCardWrite,
+  rejectWhileImpersonating,
+  requireAuth,
+  requireOrg,
+  type AppEnv,
+} from "../../middleware/auth";
+import { loadOrgPlan } from "./scan-limit";
+import { sorterLimitMessage } from "../../lib/plan-limit-messages";
+import { connectedSorterLimitForPlan } from "../../lib/plan-config";
+
+export const sortOnlyScanRoute = new Hono<AppEnv>().post(
+  "/:guid/cards/sorted",
+  requireAuth,
+  requireOrg,
+  markRequestAsCardWrite,
+  rejectWhileImpersonating,
+  async (c) => {
+    const orgId = c.get("orgId");
+    const {
+      scanId,
+      card,
+      scannedAt,
+      hasAlternatives,
+      vectorizedOn,
+      deviceGuid,
+    } = await c.req.json<SortOnlyScanRequest>();
+    const result = await authQuery(c.get("jwtClaims"), async (tx) => {
+      const plan = await loadOrgPlan(tx, orgId);
+      const dailyLimit = dailyScanLimitForPlan(plan);
+      const scanLimitReached = {
+        success: false as const,
+        message: dailyScanLimitMessage(dailyLimit),
+        scanLimitReached: true,
+      };
+      if (
+        dailyLimit != null &&
+        (await getScansToday(tx, orgId)) >= dailyLimit
+      ) {
+        return scanLimitReached;
+      }
+      const sorterLimit = connectedSorterLimitForPlan(plan);
+      if (
+        !acquireDeviceLease(
+          orgId,
+          deviceGuid ?? UNIDENTIFIED_SORTER_LEASE_KEY,
+          sorterLimit,
+        )
+      ) {
+        return {
+          success: false as const,
+          message: sorterLimitMessage(sorterLimit),
+          sorterLimitReached: true,
+        };
+      }
+      if (!(await consumeDailyScan(orgId, plan))) return scanLimitReached;
+      return { success: true as const };
+    });
+    if (!result.success) return c.json(result, 402);
+    void recordDeviceSorted(orgId, deviceGuid, {
+      orgId,
+      scanId,
+      card,
+      hasAlternatives,
+      scannedAt,
+      vectorizedOn,
+      scannedByUserId: c.get("userId"),
+      deviceGuid,
+    });
+    return c.json(result);
+  },
+);

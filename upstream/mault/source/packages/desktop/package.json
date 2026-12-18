@@ -1,0 +1,24 @@
+{
+  "name": "@magic-vault/desktop",
+  "version": "1.0.8",
+  "private": true,
+  "description": "Mault desktop app",
+  "author": "Mault LLC",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsup",
+    "start": "tsup && electron .",
+    "scanner-helper": "node scripts/build-scanner-helper.mjs",
+    "dist": "tsup && node scripts/stage-koffi.mjs && node scripts/build-scanner-helper.mjs && electron-builder --config electron-builder.config.js"
+  },
+  "devDependencies": {
+    "@magic-vault/shared": "workspace:*",
+    "@types/node": "^24",
+    "electron": "^44.0.0",
+    "electron-builder": "^26.0.12",
+    "electron-updater": "^6.6.2",
+    "koffi": "^3.3.3",
+    "tsup": "^8.4.0",
+    "typescript": "^5"
+  }
+}

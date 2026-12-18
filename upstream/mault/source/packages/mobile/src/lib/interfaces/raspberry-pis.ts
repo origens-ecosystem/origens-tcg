@@ -1,0 +1,26 @@
+import type {
+  PiHostScanAction,
+  PiHostSummary,
+  PiScanSessionSettingsBody,
+} from "@magic-vault/shared";
+
+export interface RaspberryPiList {
+  hosts: PiHostSummary[];
+  canManage: boolean;
+}
+
+export type RaspberryPiScanRequest =
+  | { kind: "settings"; body: PiScanSessionSettingsBody }
+  | { kind: "stop" }
+  | { kind: "action"; action: PiHostScanAction };
+
+export interface RaspberryPiUpdateStatusProps {
+  host: PiHostSummary;
+  canManage: boolean;
+}
+
+export interface RaspberryPiCardProps {
+  host: PiHostSummary;
+  canManage: boolean;
+  onRemove: (host: PiHostSummary) => void;
+}

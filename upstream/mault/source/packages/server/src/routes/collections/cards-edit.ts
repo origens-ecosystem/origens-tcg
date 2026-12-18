@@ -1,0 +1,210 @@
+import {
+  correctedScanFoilType,
+  isCardCondition,
+  isCardLanguage,
+  pickedCardLanguage,
+  type CardCondition,
+  type PlayingCardWithDistance,
+} from "@magic-vault/shared";
+import { eq } from "drizzle-orm";
+import { Hono } from "hono";
+import { auditedQuery } from "../../lib/audit/audited-query";
+import { withCardAudit } from "../../lib/audit/card-changes";
+import { logActivity } from "../../lib/activity-log";
+import { collectionCards } from "../../db/schema";
+import { markScanCorrected } from "../../lib/scan-stats";
+import { emitToSession } from "../../lib/session-stream";
+import { requireAuth, requireOrg, type AppEnv } from "../../middleware/auth";
+import { toScannedCard } from "./shared";
+import { databaseErrorResponse } from "../../lib/database-error-response";
+import { findFoilPrintings } from "../../lib/card-search/foil-printing";
+import { findLanguagePrinting } from "../../lib/card-search/language-printing";
+import { resolveGameKeyAndLang } from "../../lib/card-search/resolve";
+import { hydrateSavedCards, toSavedCardSnapshots } from "../../lib/saved-cards";
+
+export const editCollectionCardRoute = new Hono<AppEnv>().put(
+  "/:guid/cards/:scanId",
+  requireAuth,
+  requireOrg,
+  async (c) => {
+    const orgId = c.get("orgId");
+    const { guid, scanId } = c.req.param();
+    const {
+      card,
+      binNumber,
+      isFoil,
+      foilType,
+      stamp,
+      condition,
+      language,
+      confirmed,
+      reviewed,
+    } = await c.req.json<{
+      confirmed?: boolean;
+      reviewed?: boolean;
+      card?: PlayingCardWithDistance;
+      binNumber?: number;
+      isFoil?: boolean;
+      foilType?: string | null;
+      stamp?: string | null;
+      condition?: CardCondition;
+      language?: string;
+    }>();
+    if (condition !== undefined && !isCardCondition(condition)) {
+      return c.json({ success: false, message: "Invalid condition." }, 400);
+    }
+    if (language !== undefined && !isCardLanguage(language)) {
+      return c.json({ success: false, message: "Invalid language." }, 400);
+    }
+    const savedCardScope = await resolveGameKeyAndLang(c.get("jwtClaims"), guid);
+    const foilPrintingScope =
+      card === undefined && foilType !== undefined ? savedCardScope : null;
+    try {
+      const result = await auditedQuery(c, async (tx, audit) => {
+        const existing = await tx.query.collectionCards.findFirst({
+          where: (t, { eq, and }) => and(eq(t.guid, scanId), eq(t.orgId, orgId)),
+          columns: {
+            id: true,
+            scannedAt: true,
+            card: true,
+            binNumber: true,
+            binEmptiedAt: true,
+            isFoil: true,
+            foilType: true,
+            stamp: true,
+            condition: true,
+            language: true,
+            isCorrected: true,
+            lowConfidenceMatch: true,
+            routeReason: true,
+            isReviewed: true,
+            isAutoReviewed: true,
+          },
+        });
+        if (!existing) return { success: false, message: "Card not found." };
+
+        const scope = {
+          gameKey: savedCardScope?.gameKey ?? null,
+          lang: savedCardScope?.lang ?? "en",
+        };
+        const [existingCard] = await hydrateSavedCards(
+          [{ ...scope, card: existing.card as PlayingCardWithDistance }],
+          { includeRaw: true },
+        );
+        const foilPrinting =
+          foilPrintingScope && foilType !== undefined
+            ? (
+                await findFoilPrintings(
+                  tx,
+                  foilPrintingScope.gameKey,
+                  [existingCard],
+                  foilType,
+                )
+              )[0]
+            : null;
+        const languagePrinting =
+          card === undefined && language !== undefined && scope.gameKey
+            ? await findLanguagePrinting(
+                tx,
+                scope.gameKey,
+                foilPrinting ?? existingCard,
+                existingCard.lang ?? scope.lang,
+                language,
+              )
+            : null;
+        const swappedPrinting = languagePrinting ?? foilPrinting;
+
+        const updates: Partial<typeof collectionCards.$inferInsert> = {};
+        if (swappedPrinting) {
+          updates.card = (await toSavedCardSnapshots(scope, swappedPrinting, null)).card;
+          updates.cardId = swappedPrinting.id;
+        }
+        if (card !== undefined) {
+          updates.card = (await toSavedCardSnapshots(scope, card, null)).card;
+          updates.cardId = card.id;
+          if (binNumber !== undefined) updates.binNumber = binNumber;
+          updates.isCorrected = true;
+        } else if (binNumber !== undefined) {
+          updates.binNumber = binNumber;
+        }
+        if (confirmed) updates.isCorrected = true;
+        const clearsRouteReason = binNumber !== undefined;
+        if (clearsRouteReason) updates.routeReason = null;
+        const resolvesReview = card !== undefined || !!confirmed || !!reviewed;
+        if (resolvesReview) {
+          updates.isReviewed = true;
+          updates.isAutoReviewed = false;
+          updates.lowConfidenceMatch = false;
+        }
+        const correctedFoilType =
+          card !== undefined && isFoil === undefined && foilType === undefined
+            ? correctedScanFoilType(card, existing, scope.gameKey)
+            : undefined;
+        if (correctedFoilType !== undefined) {
+          updates.isFoil = correctedFoilType !== null;
+          updates.foilType = correctedFoilType;
+        }
+        if (isFoil !== undefined) updates.isFoil = isFoil;
+        if (foilType !== undefined) updates.foilType = foilType;
+        if (stamp !== undefined) updates.stamp = stamp;
+        if (condition !== undefined) updates.condition = condition;
+        if (language !== undefined) updates.language = language;
+        else if (card !== undefined) updates.language = pickedCardLanguage(card);
+
+        await withCardAudit(tx, audit, [existing.id], () =>
+          tx
+            .update(collectionCards)
+            .set(updates)
+            .where(eq(collectionCards.id, existing.id)),
+        );
+        if (card !== undefined) {
+          await logActivity(audit, {
+            action: "card.corrected",
+            summary: card.name,
+            details: {
+              scanId,
+              collectionGuid: guid,
+              from: (existing.card as PlayingCardWithDistance).name,
+              to: card.name,
+            },
+          });
+        }
+
+        return {
+          success: true,
+          data: toScannedCard({
+            guid: scanId,
+            card: card ?? swappedPrinting ?? existingCard,
+            scannedAt: existing.scannedAt,
+            binNumber: binNumber !== undefined ? binNumber : existing.binNumber,
+            isBinEmptied: binNumber === undefined && existing.binEmptiedAt != null,
+            isFoil: updates.isFoil ?? existing.isFoil,
+            foilType: updates.foilType !== undefined ? updates.foilType : existing.foilType,
+            stamp: stamp !== undefined ? stamp : existing.stamp,
+            condition: condition ?? existing.condition,
+            language:
+              language ??
+              (card !== undefined ? pickedCardLanguage(card) : existing.language),
+            isCorrected:
+              card !== undefined || confirmed ? true : existing.isCorrected,
+            lowConfidenceMatch: resolvesReview ? false : existing.lowConfidenceMatch,
+            routeReason: clearsRouteReason ? null : existing.routeReason,
+            isReviewed: resolvesReview ? true : existing.isReviewed,
+            isAutoReviewed: resolvesReview ? false : existing.isAutoReviewed,
+          }),
+        };
+      });
+      if (result.success) {
+        if (card !== undefined) void markScanCorrected(scanId);
+        emitToSession(orgId, guid, "card_updated", result.data);
+      }
+      return c.json(result);
+    } catch (err) {
+      emitToSession(orgId, guid, "scan_error", {
+        message: "Failed to update card.",
+        timestamp: Date.now(),
+      });
+      return databaseErrorResponse(c, err);
+    }
+  },
+);

@@ -1,0 +1,20 @@
+# Development stage
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install http-server globally
+RUN npm install -g http-server
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci
+
+# Copy source code
+COPY . .
+
+EXPOSE 5500
+
+CMD ["http-server", "-p", "5500", "-a", "0.0.0.0", "-c-1"]

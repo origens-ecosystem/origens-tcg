@@ -1,0 +1,108 @@
+import { FIRST_EDITION_STAMP } from "./card-stamps.constant";
+import type {
+  ConditionField,
+  ConditionOperator,
+} from "../interfaces/sort-bins.interface";
+
+export const SCAN_RULE_ROOT = "$scan";
+
+export const SCAN_RULE_FOIL_FIELD = "isFoil";
+export const SCAN_RULE_FOIL_TYPE_FIELD = "foilType";
+export const SCAN_RULE_MATCH_PERCENT_FIELD = "matchPercent";
+export const SCAN_RULE_MARKET_VALUE_USD_FIELD = "marketValueUsd";
+export const SCAN_RULE_MARKET_VALUE_EUR_FIELD = "marketValueEur";
+export const SCAN_RULE_PRICE_CURRENCY_BY_FIELD: Readonly<Record<string, string>> = {
+  [SCAN_RULE_MARKET_VALUE_USD_FIELD]: "USD",
+  [SCAN_RULE_MARKET_VALUE_EUR_FIELD]: "EUR",
+};
+export const SCAN_RULE_COLLECTOR_NUMBER_FIELD = "collectorNumberValue";
+export const SCAN_RULE_GAME_FIELD = "scanGame";
+export const SCAN_RULE_STAMP_FIELD = "scanStamp";
+export const SCAN_RULE_LANGUAGE_FIELD = "scanLanguage";
+export const SCAN_RULE_COLLECTION_PRINTING_COPIES_FIELD = "collectionPrintingCopies";
+export const SCAN_RULE_COLLECTION_NAME_COPIES_FIELD = "collectionNameCopies";
+export const SCAN_RULE_COLLECTION_COPY_FIELDS: ConditionField[] = [
+  SCAN_RULE_COLLECTION_PRINTING_COPIES_FIELD,
+  SCAN_RULE_COLLECTION_NAME_COPIES_FIELD,
+];
+
+export const SCAN_RULE_FOIL_VALUE = "foil";
+export const SCAN_RULE_NON_FOIL_VALUE = "nonfoil";
+
+export const SCAN_RULE_FOIL_OPERATORS: {
+  value: ConditionOperator;
+  label: string;
+}[] = [
+  { value: "equals", label: "is" },
+  { value: "not_equals", label: "is not" },
+];
+
+export const SCAN_RULE_GAME_OPERATORS = SCAN_RULE_FOIL_OPERATORS;
+
+export const SCAN_RULE_FOIL_TYPE_OPERATORS: {
+  value: ConditionOperator;
+  label: string;
+}[] = [
+  { value: "in", label: "is any of" },
+  { value: "not_in", label: "is none of" },
+  { value: "is_null", label: "is empty" },
+  { value: "is_not_null", label: "is not empty" },
+];
+
+export const SCAN_RULE_LANGUAGE_OPERATORS = SCAN_RULE_FOIL_TYPE_OPERATORS.filter(
+  (operator) => operator.value === "in" || operator.value === "not_in",
+);
+
+export const SCAN_RULE_NUMERIC_OPERATORS: {
+  value: ConditionOperator;
+  label: string;
+}[] = [
+  { value: "lt", label: "less than" },
+  { value: "lte", label: "less than or equal" },
+  { value: "gt", label: "greater than" },
+  { value: "gte", label: "greater than or equal" },
+];
+
+export const SCAN_RULE_COLLECTOR_NUMBER_OPERATORS: {
+  value: ConditionOperator;
+  label: string;
+}[] = [
+  { value: "equals", label: "equals" },
+  { value: "not_equals", label: "does not equal" },
+  ...SCAN_RULE_NUMERIC_OPERATORS,
+];
+
+export const SCAN_RULE_COLLECTOR_NUMBER_GAME_KEYS: string[] = ["mtg"];
+
+export const SCAN_RULE_STAMP_OPTIONS_BY_GAME_KEY: Record<string, string[]> = {
+  pokemon: [FIRST_EDITION_STAMP],
+};
+
+export const DEFAULT_SCAN_RULE_FIELD_LABELS = {
+  foil: "Foil",
+  foilType: "Foil type",
+  matchPercent: "Match %",
+  marketValueUsd: "Market value (USD)",
+  marketValueEur: "Market value (EUR)",
+  collectorNumber: "Collector number (numeric)",
+  foilOption: "Foil",
+  nonFoilOption: "Non-foil",
+  game: "Game",
+  stamp: "Stamp",
+  language: "Language",
+  collectionPrintingCopies: "Copies in collection (same printing)",
+  collectionNameCopies: "Copies in collection (same name)",
+};
+
+export const SCAN_RULE_FIELDS: ConditionField[] = [
+  SCAN_RULE_FOIL_FIELD,
+  SCAN_RULE_FOIL_TYPE_FIELD,
+  SCAN_RULE_MATCH_PERCENT_FIELD,
+  SCAN_RULE_MARKET_VALUE_USD_FIELD,
+  SCAN_RULE_MARKET_VALUE_EUR_FIELD,
+  SCAN_RULE_COLLECTOR_NUMBER_FIELD,
+  SCAN_RULE_GAME_FIELD,
+  SCAN_RULE_STAMP_FIELD,
+  SCAN_RULE_LANGUAGE_FIELD,
+  ...SCAN_RULE_COLLECTION_COPY_FIELDS,
+];

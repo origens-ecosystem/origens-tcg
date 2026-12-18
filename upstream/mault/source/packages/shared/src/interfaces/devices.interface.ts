@@ -1,0 +1,59 @@
+import type { SerialReply } from "./serial-session.interface";
+import type { ChannelLayout } from "./module-configs.interface";
+import type { ScanRegion } from "./scanner.interface";
+
+export interface DevicePatch {
+  name?: string;
+  hardwareId?: string | null;
+  scanRegion?: ScanRegion | null;
+  captureSettleDelayMs?: number | null;
+  matchesNeeded?: number | null;
+  feederStopPulse?: number | null;
+  checkBothOrientations?: boolean | null;
+  flipCamera?: boolean;
+  moduleCount?: number;
+  channelLayout?: ChannelLayout;
+  setupCompleted?: boolean;
+  pipelinedFeed?: boolean;
+  autoConnect?: boolean;
+  testOnConnect?: boolean;
+  ledBrightness?: number;
+}
+
+export interface Device {
+  guid: string;
+  name: string;
+  hardwareId: string | null;
+  scanRegion: ScanRegion;
+  captureSettleDelayMs: number;
+  matchesNeeded: number;
+  feederStopPulse: number | null;
+  checkBothOrientations: boolean;
+  flipCamera: boolean;
+  moduleCount: number;
+  channelLayout: ChannelLayout;
+  setupCompletedAt: string | null;
+  pipelinedFeed: boolean;
+  autoConnect: boolean;
+  testOnConnect: boolean;
+  ledBrightness?: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type RecentSorterTransport = "bluetooth" | "usb";
+
+export interface RecentSorter {
+  id: string;
+  deviceGuid: string;
+  name: string;
+  connectedAt: string;
+  transport?: RecentSorterTransport;
+}
+
+export interface SorterIdleCommandLink {
+  runWhenIdle: <T>(task: () => Promise<T>) => Promise<T | null>;
+  sendParsed: (command: object) => Promise<SerialReply | null>;
+}
+
+export type SorterNameSyncLink = SorterIdleCommandLink;
