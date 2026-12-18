@@ -1,6 +1,8 @@
+from typing import Annotated
 from fastapi import APIRouter, Depends
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
+from redis.asyncio import Redis
 
 from app.database import get_session, get_redis
 from app.config import settings

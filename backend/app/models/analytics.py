@@ -1,7 +1,7 @@
 import uuid
 from datetime import date, datetime, timezone
 from decimal import Decimal
-from typing import Optional
+from typing import List, Optional
 
 from sqlalchemy import (
     String, Integer, DateTime, Date, ForeignKey, Index, UniqueConstraint, Numeric

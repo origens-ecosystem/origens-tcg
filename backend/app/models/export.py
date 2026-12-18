@@ -78,12 +78,12 @@ class ExportJob(BaseModel):
     )
 
     format: Mapped[str] = mapped_column(
-        Enum(ExportFormat, name="export_format"),
+        SQLEnum(ExportFormat, name="export_format"),
         nullable=False,
     )
 
     scope: Mapped[str] = mapped_column(
-        Enum(ExportScope, name="export_scope"),
+        SQLEnum(ExportScope, name="export_scope"),
         default="all",
         nullable=False,
     )
@@ -107,7 +107,7 @@ class ExportJob(BaseModel):
     )
 
     status: Mapped[str] = mapped_column(
-        Enum(ExportStatus, name="export_status"),
+        SQLEnum(ExportStatus, name="export_status"),
         default="pending",
         nullable=False,
         index=True,
@@ -165,7 +165,7 @@ class ImportJob(BaseModel):
     )
 
     format: Mapped[str] = mapped_column(
-        Enum(ImportFormat, name="import_format"),
+        SQLEnum(ImportFormat, name="import_format"),
         nullable=False,
     )
 
@@ -176,7 +176,7 @@ class ImportJob(BaseModel):
     )
 
     conflict_resolution: Mapped[str] = mapped_column(
-        Enum(ConflictResolution, name="conflict_resolution"),
+        SQLEnum(ConflictResolution, name="conflict_resolution"),
         default="skip",
         nullable=False,
     )
@@ -187,7 +187,7 @@ class ImportJob(BaseModel):
     )
 
     status: Mapped[str] = mapped_column(
-        Enum(ImportStatus, name="import_status"),
+        SQLEnum(ImportStatus, name="import_status"),
         default="pending",
         nullable=False,
         index=True,
@@ -266,7 +266,7 @@ class BackupJob(BaseModel):
     )
 
     status: Mapped[str] = mapped_column(
-        Enum(BackupStatus, name="backup_status"),
+        SQLEnum(BackupStatus, name="backup_status"),
         default=BackupStatus.PENDING,
         nullable=False,
         index=True,

@@ -50,7 +50,7 @@ services:
       ALGORITHM: HS256
       ACCESS_TOKEN_EXPIRE_MINUTES: 30
       REFRESH_TOKEN_EXPIRE_DAYS: 7
-      CORS_ORIGINS: http://localhost:5500,http://localhost:3000
+      CORS_ORIGINS: '["http://localhost:5500", "http://localhost:3000"]'
       POKEUM_BASE_URL: http://pokeum:8000/api
       DEBUG: "true"
       LOG_LEVEL: INFO
@@ -80,7 +80,7 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - ./pokeum:/app
+      - ./pokeum/pokeum/source:/app
       - pokeum_data:/app/data
     networks:
       - origens-network

@@ -520,3 +520,12 @@ async def list_condition_assessments(
         .order_by(ConditionAssessment.created_at.desc())
     )
     return result.scalars().all()
+
+
+# Combined router for all inventory endpoints
+router = APIRouter()
+router.include_router(router_collections, prefix="/collections", tags=["M02 - Col·leccions"])
+router.include_router(router_items, prefix="/items", tags=["M02 - Inventari"])
+router.include_router(router_locations, prefix="/locations", tags=["M05 - Gestió Física"])
+router.include_router(router_movements, prefix="/movements", tags=["M05 - Gestió Física"])
+router.include_router(router_condition, prefix="/condition", tags=["M04 - Estudi Fotogràfic"])

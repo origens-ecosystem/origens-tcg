@@ -143,6 +143,42 @@ def upgrade() -> None:
     )
     op.create_index("ix_collections_owner_name", "collections", ["owner_id", "name"])
 
+    # --- locations ---
+    op.create_table(
+        "locations",
+        sa.Column("id", postgresql.UUID(as_uuid=True), primary_key=True, default=sa.text("gen_random_uuid()")),
+        sa.Column("name", sa.String(100), nullable=False),
+        sa.Column("type", sa.Enum("binder", "box", "sleeve", "toploader", "display", "safe", "other", name="location_type", create_type=False), nullable=False),
+        sa.Column("parent_id", postgresql.UUID(as_uuid=True), sa.ForeignKey("locations.id", ondelete="SET NULL"), nullable=True, index=True),
+        sa.Column("capacity", sa.Integer, nullable=True),
+        sa.Column("description", sa.Text, nullable=True),
+        sa.Column("owner_id", postgresql.UUID(as_uuid=True), sa.ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True),
+        sa.Column("is_deleted", sa.Boolean, default=False, nullable=False),
+        sa.Column("deleted_at", sa.DateTime(timezone=True), nullable=True),
+        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
+        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), onupdate=sa.func.now(), nullable=False),
+    )
+    op.create_index("ix_locations_owner_parent", "locations", ["owner_id", "parent_id"])
+
+    # --- albums ---
+    op.create_table(
+        "albums",
+        sa.Column("id", postgresql.UUID(as_uuid=True), primary_key=True, default=sa.text("gen_random_uuid()")),
+        sa.Column("name", sa.String(200), nullable=False),
+        sa.Column("description", sa.Text, nullable=True),
+        sa.Column("cover_image_url", sa.String(500), nullable=True),
+        sa.Column("is_public", sa.Boolean, default=False, nullable=False),
+        sa.Column("tags", postgresql.JSONB, default=[], nullable=False),
+        sa.Column("total_cards", sa.Integer, default=0, nullable=False),
+        sa.Column("total_value", sa.Numeric(12, 2), default=0, nullable=False),
+        sa.Column("owner_id", postgresql.UUID(as_uuid=True), sa.ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True),
+        sa.Column("is_deleted", sa.Boolean, default=False, nullable=False),
+        sa.Column("deleted_at", sa.DateTime(timezone=True), nullable=True),
+        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
+        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), onupdate=sa.func.now(), nullable=False),
+    )
+    op.create_index("ix_albums_owner_name", "albums", ["owner_id", "name"])
+
     # --- inventory_items ---
     op.create_table(
         "inventory_items",
@@ -179,23 +215,6 @@ def upgrade() -> None:
     op.create_index("ix_inventory_collection_card", "inventory_items", ["collection_id", "card_id"])
     op.create_index("ix_inventory_location_card", "inventory_items", ["location_id", "card_id"])
     op.create_check_constraint("ck_inventory_quantity_positive", "inventory_items", "quantity > 0")
-
-    # --- locations ---
-    op.create_table(
-        "locations",
-        sa.Column("id", postgresql.UUID(as_uuid=True), primary_key=True, default=sa.text("gen_random_uuid()")),
-        sa.Column("name", sa.String(100), nullable=False),
-        sa.Column("type", sa.Enum("binder", "box", "sleeve", "toploader", "display", "safe", "other", name="location_type", create_type=False), nullable=False),
-        sa.Column("parent_id", postgresql.UUID(as_uuid=True), sa.ForeignKey("locations.id", ondelete="SET NULL"), nullable=True, index=True),
-        sa.Column("capacity", sa.Integer, nullable=True),
-        sa.Column("description", sa.Text, nullable=True),
-        sa.Column("owner_id", postgresql.UUID(as_uuid=True), sa.ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True),
-        sa.Column("is_deleted", sa.Boolean, default=False, nullable=False),
-        sa.Column("deleted_at", sa.DateTime(timezone=True), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), onupdate=sa.func.now(), nullable=False),
-    )
-    op.create_index("ix_locations_owner_parent", "locations", ["owner_id", "parent_id"])
 
     # --- movement_records ---
     op.create_table(
@@ -238,25 +257,6 @@ def upgrade() -> None:
     op.create_check_constraint("ck_corners_range", "condition_assessments", "corners BETWEEN 0 AND 100")
     op.create_check_constraint("ck_edges_range", "condition_assessments", "edges BETWEEN 0 AND 100")
     op.create_check_constraint("ck_surface_range", "condition_assessments", "surface BETWEEN 0 AND 100")
-
-    # --- albums ---
-    op.create_table(
-        "albums",
-        sa.Column("id", postgresql.UUID(as_uuid=True), primary_key=True, default=sa.text("gen_random_uuid()")),
-        sa.Column("name", sa.String(200), nullable=False),
-        sa.Column("description", sa.Text, nullable=True),
-        sa.Column("cover_image_url", sa.String(500), nullable=True),
-        sa.Column("is_public", sa.Boolean, default=False, nullable=False),
-        sa.Column("tags", postgresql.JSONB, default=[], nullable=False),
-        sa.Column("total_cards", sa.Integer, default=0, nullable=False),
-        sa.Column("total_value", sa.Numeric(12, 2), default=0, nullable=False),
-        sa.Column("owner_id", postgresql.UUID(as_uuid=True), sa.ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True),
-        sa.Column("is_deleted", sa.Boolean, default=False, nullable=False),
-        sa.Column("deleted_at", sa.DateTime(timezone=True), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), onupdate=sa.func.now(), nullable=False),
-    )
-    op.create_index("ix_albums_owner_name", "albums", ["owner_id", "name"])
 
     # --- album_cards ---
     op.create_table(

@@ -9,6 +9,7 @@ from sqlalchemy.orm import selectinload
 from app.database import get_session
 from app.models.album import Album, AlbumCard
 from app.models.inventory import InventoryItem
+from app.models.user import User
 from app.api.v1.auth import get_current_user
 from app.schemas.album import (
     AlbumCreate,

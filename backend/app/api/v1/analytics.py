@@ -14,6 +14,7 @@ from app.models.analytics import (
     SetCompletionStats,
 )
 from app.models.inventory import Collection, InventoryItem
+from app.models.user import User
 from app.api.v1.auth import get_current_user
 from app.schemas.analytics import (
     CollectionValueHistoryResponse,

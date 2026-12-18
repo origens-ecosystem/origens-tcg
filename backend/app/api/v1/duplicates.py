@@ -16,6 +16,7 @@ from app.models.duplicate import (
     ResolutionAction,
 )
 from app.models.inventory import InventoryItem
+from app.models.user import User
 from app.api.v1.auth import get_current_user
 from app.schemas.duplicate import (
     DuplicateGroupResponse,
@@ -127,7 +128,7 @@ async def resolve_duplicate_group(
                 item.is_deleted = True
                 item.deleted_at = datetime.now(timezone.utc)
 
-    elif action == ResolutionAction.MOVE_TO_ALBUM:
+    if action == ResolutionAction.MOVE_TO_ALBUM:
         if not request.target_album_id:
             raise HTTPException(status_code=400, detail="target_album_id requerit per move_to_album")
 

@@ -4,7 +4,7 @@ from typing import List, Optional
 
 from sqlalchemy import (
     String, Text, Integer, DateTime, Enum as SQLEnum,
-    ForeignKey, Index, JSON
+    ForeignKey, Index, JSON, UniqueConstraint
 )
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
